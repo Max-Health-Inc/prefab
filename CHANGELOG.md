@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+### Fixed
+
+- **The `requestDisplayMode` action reaches the host.** It only fired a DOM event nothing listened to, so `RequestDisplayMode('fullscreen')` never sent `ui/request-display-mode` (or `prefab:request-mode`). The bridge transport now carries it, and a mode outside `inline`, `fullscreen` and `pip` is logged and dropped.
+
+### Added
+
+- **`DISPLAY_MODES` and `isDisplayMode`** from `@maxhealth.tech/prefab/renderer`, the one list the renderer, the bridge and the `RequestDisplayMode` action share. `McpTransport` gains an optional `requestDisplayMode(mode)`.
+
 ## [0.3.25] — 2026-11-26
 
 ### Added

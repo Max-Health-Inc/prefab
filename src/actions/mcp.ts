@@ -5,6 +5,7 @@
 import type { Action, ActionJSON } from './types.js'
 import { serializeCallbacks } from './types.js'
 import { serializeValue } from '../core/component.js'
+import type { DisplayMode } from '../core/display-mode.js'
 
 // ── CallTool ─────────────────────────────────────────────────────────────────
 
@@ -56,8 +57,6 @@ export class UpdateContext implements Action {
 }
 
 // ── RequestDisplayMode ───────────────────────────────────────────────────────
-
-export type DisplayMode = 'inline' | 'fullscreen' | 'pip'
 
 export class RequestDisplayMode implements Action {
   constructor(readonly mode: DisplayMode) {}

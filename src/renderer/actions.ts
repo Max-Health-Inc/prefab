@@ -12,6 +12,7 @@ import { toCamelCase } from '../core/component.js'
 import { stringifyValue } from '../core/stringify.js'
 import { log } from '../core/logger.js'
 import { isRecord, optionalNumber, optionalRecord, optionalString, recordList, recordOrList, scalarStringRecord } from '../core/guards.js'
+import { isDisplayMode, type DisplayMode } from '../core/display-mode.js'
 
 /**
  * Recursively normalise action JSON keys from snake_case to camelCase.
@@ -48,6 +49,8 @@ export interface McpTransport {
   updateModelContext?(update: ModelContextUpdate): Promise<void>
   /** Subscribe to a resource URI for push updates; `onError` hears a refused subscription. Returns an unsubscribe function. */
   subscribe?(uri: string, onData: (data: unknown) => void, onError?: (error: unknown) => void): () => void
+  /** Ask the host to show this view in another display mode. */
+  requestDisplayMode?(mode: DisplayMode): void
   /** Transport capabilities discovered during handshake. */
   readonly capabilities?: { subscriptions?: boolean }
 }
@@ -382,11 +385,15 @@ async function handleCallHandler(action: ActionJSON, ctx: DispatchContext): Prom
   await callTransportTool('callHandler', handler, action, ctx, ctx.transport)
 }
 
-function handleRequestDisplayMode(action: ActionJSON, _ctx: DispatchContext): void {
+function handleRequestDisplayMode(action: ActionJSON, ctx: DispatchContext): void {
+  const mode = action.mode
+  if (!isDisplayMode(mode)) {
+    log.warn(`requestDisplayMode: unknown mode ${stringifyValue(mode)}`)
+    return
+  }
+  ctx.transport?.requestDisplayMode?.(mode)
   if (typeof document !== 'undefined') {
-    document.dispatchEvent(new CustomEvent('prefab:request-display-mode', {
-      detail: { mode: action.mode },
-    }))
+    document.dispatchEvent(new CustomEvent('prefab:request-display-mode', { detail: { mode } }))
   }
 }
 
