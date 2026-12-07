@@ -1,8 +1,8 @@
 import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
-import type { BridgeMessage, DisplayMode, HostContext, HostTheme } from './bridge.js'
+import type { BridgeMessage, HostContext, HostTheme } from './bridge.js'
+import { DISPLAY_MODES, type DisplayMode } from '../core/display-mode.js'
 
 const COLOR_SCHEMES: readonly NonNullable<HostTheme['colorScheme']>[] = ['light', 'dark', 'auto']
-const DISPLAY_MODES: readonly DisplayMode[] = ['inline', 'fullscreen', 'pip']
 
 export function isBridgeMessage(msg: unknown): msg is BridgeMessage {
   return isRecord(msg)

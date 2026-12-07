@@ -25,8 +25,8 @@ import type {
   HostContext,
   HostCapabilities,
   HostTheme,
-  DisplayMode,
 } from './bridge.js'
+import type { DisplayMode } from '../core/display-mode.js'
 import { createHttpTransport, createNoopTransport } from './transport.js'
 import type { McpTransportOptions } from './transport.js'
 import type { McpTransport } from './actions.js'

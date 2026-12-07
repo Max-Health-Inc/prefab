@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+### Fixed
+
+- **The `requestDisplayMode` action reaches the host.** It only fired a DOM event nothing listened to, so `RequestDisplayMode('fullscreen')` never sent `ui/request-display-mode` (or `prefab:request-mode`). The bridge transport now carries it, and a mode outside `inline`, `fullscreen` and `pip` is logged and dropped.
+
+### Added
+
+- **`@maxhealth.tech/prefab/gestures`**: the PdfViewer's pan, pinch, wheel zoom, double-tap and keyboard handling as a subpath that imports nothing else from Prefab, so a page with its own zoomable view bundles only that module. `attachGestures(container, host, options)` wires a scroll container to a `GestureHost`; `clampScale`, `anchorAt`, `anchorScrollDelta`, `wheelZoomFactor`, `isDoubleTap` and `keyCommand` are the pure pieces. `pannableClass` and `panningClass` options rename the classes it toggles. PdfViewer uses the same module.
+- **`DISPLAY_MODES` and `isDisplayMode`** from `@maxhealth.tech/prefab/renderer`, the one list the renderer, the bridge and the `RequestDisplayMode` action share. `McpTransport` gains an optional `requestDisplayMode(mode)`.
+
 ## [0.3.25] — 2026-11-26
 
 ### Added
