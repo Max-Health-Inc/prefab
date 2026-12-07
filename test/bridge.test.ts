@@ -11,6 +11,8 @@ import { Bridge, isIframe, applyHostTheme } from '../src/renderer/bridge'
 import type { HostTheme, BridgeMessage } from '../src/renderer/bridge'
 import { app } from '../src/renderer/app'
 import { VERSION } from '../src/core/version'
+import { dispatchActions } from '../src/renderer/actions'
+import { makeDispatchCtx } from './helpers/render'
 
 // ── Bridge (prefab:* protocol) ───────────────────────────────────────────────
 
@@ -1183,5 +1185,38 @@ describe('Bridge model context and chat messages', () => {
         resolve()
       }, 50)
     })
+  })
+})
+
+describe('requestDisplayMode action', () => {
+  let bridge: Bridge
+
+  beforeEach(() => { bridge = new Bridge('*') })
+  afterEach(() => { bridge.disconnect() })
+
+  it('asks the host for the mode with ui/request-display-mode', async () => {
+    bridge.connect()
+    const asked: unknown[] = []
+    const host = (event: MessageEvent): void => {
+      const msg = event.data
+      if (msg?.jsonrpc !== '2.0' || msg.id == null || !msg.method) return
+      if (msg.method === 'ui/request-display-mode') asked.push(msg.params)
+      window.postMessage({ jsonrpc: '2.0', id: msg.id, result: msg.method === 'ui/initialize' ? { hostInfo: { name: 'Host' } } : { mode: 'fullscreen' } }, '*')
+    }
+    window.addEventListener('message', host)
+
+    await bridge.initialize({})
+    await dispatchActions({ action: 'requestDisplayMode', mode: 'fullscreen' }, makeDispatchCtx({}, bridge.createTransport()))
+    await new Promise((resolve) => setTimeout(resolve, 20))
+
+    expect(asked).toEqual([{ mode: 'fullscreen' }])
+    window.removeEventListener('message', host)
+  })
+
+  it('sends nothing for a mode the spec does not define', async () => {
+    const requested: string[] = []
+    const transport = { callTool: () => Promise.resolve(undefined), sendMessage: () => Promise.resolve(), requestDisplayMode: (mode: string) => { requested.push(mode) } }
+    await dispatchActions({ action: 'requestDisplayMode', mode: 'maximized' }, makeDispatchCtx({}, transport))
+    expect(requested).toEqual([])
   })
 })

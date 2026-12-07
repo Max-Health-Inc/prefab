@@ -27,6 +27,7 @@
 import type { McpTransport, ModelContextUpdate } from './actions.js'
 import { VERSION } from '../core/version.js'
 import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
+import type { DisplayMode } from '../core/display-mode.js'
 import { availableDisplayModes, isBridgeMessage, parseHostTheme, prefabHostContext } from './host-context.js'
 import { stringifyValue } from '../core/stringify.js'
 
@@ -52,8 +53,6 @@ export interface HostCapabilities {
   displayModes?: DisplayMode[]
   messaging?: boolean
 }
-
-export type DisplayMode = 'inline' | 'fullscreen' | 'pip'
 
 export interface HostContext {
   hostName?: string
@@ -407,6 +406,7 @@ export class Bridge {
       subscribe: (uri: string, onData: (data: unknown) => void, onError?: (error: unknown) => void): (() => void) => {
         return this.subscribe(uri, onData, onError)
       },
+      requestDisplayMode: (mode: DisplayMode): void => { this.requestMode(mode) },
       capabilities: { subscriptions: this._hostSupportsSubscriptions },
     }
   }
@@ -576,6 +576,7 @@ export class Bridge {
       subscribe: (uri: string, onData: (data: unknown) => void, onError?: (error: unknown) => void): (() => void) => {
         return this.subscribe(uri, onData, onError)
       },
+      requestDisplayMode: (mode: DisplayMode): void => { this.requestMode(mode) },
       capabilities: { subscriptions: this._hostSupportsSubscriptions },
     }
   }

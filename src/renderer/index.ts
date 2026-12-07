@@ -63,9 +63,10 @@ export type {
   HostCapabilities,
   HostContext,
   HostTheme,
-  DisplayMode,
   BridgeMessage,
 } from './bridge.js'
+export { DISPLAY_MODES, isDisplayMode } from '../core/display-mode.js'
+export type { DisplayMode } from '../core/display-mode.js'
 export { createThemeToggle } from './theme.js'
 export type { ThemeToggleOptions } from './theme.js'
 export type { McpTransport, ModelContextUpdate } from './actions.js'
