@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 jobs:
   deploy:
@@ -24,7 +25,12 @@ jobs:
         with:
           bun-version: latest
 
-      - run: bun install --frozen-lockfile
+      - name: Install dependencies
+        uses: max-network/.github/.github/actions/install@main
+        with:
+          command: bun install --frozen-lockfile
+          pat: ${{ secrets.GH_PACKAGES_TOKEN }}
+          workflow-token: ${{ github.token }}
 
       - name: Build docs
         run: bun run docs:build
