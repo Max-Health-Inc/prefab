@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+## [0.3.26] — 2026-12-07
+
 ### Fixed
 
 - **The `requestDisplayMode` action reaches the host.** It only fired a DOM event nothing listened to, so `RequestDisplayMode('fullscreen')` never sent `ui/request-display-mode` (or `prefab:request-mode`). The bridge transport now carries it, and a mode outside `inline`, `fullscreen` and `pip` is logged and dropped.
