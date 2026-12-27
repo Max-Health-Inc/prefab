@@ -70,7 +70,7 @@ const FURNISHED_OVERRIDES: Record<string, Record<string, unknown>> = {
  *     conditionals have no A2UI equivalent at all and are always diagnosed.
  */
 const NEEDS_SPECIFIC_CHILDREN = new Set([
-  'Select', 'RadioGroup', 'Combobox', 'Table', 'Tabs',
+  'Select', 'RadioGroup', 'Combobox', 'Table', 'Tabs', 'DropdownMenu',
   'ForEach', 'Use',
   'Define', 'If', 'Elif', 'Else', 'Condition', 'Match', 'Case',
 ])

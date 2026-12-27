@@ -15,6 +15,8 @@ import { registerMediaComponents } from './media.js'
 import { registerPdfComponents } from './pdf/index.js'
 import { registerChartComponents } from './charts/index.js'
 import { registerTableComponents } from './table.js'
+import { registerTreeComponents } from './navigation/tree.js'
+import { registerMenuComponents } from './navigation/menu.js'
 import { registeredComponentTypes, setBuiltinComponentTypes } from '../engine.js'
 
 let registered = false
@@ -41,6 +43,8 @@ export function registerAllComponents(): void {
   registerPdfComponents()
   registerChartComponents()
   registerTableComponents()
+  registerTreeComponents()
+  registerMenuComponents()
 
   setBuiltinComponentTypes(registeredComponentTypes().filter(t => !before.has(t)))
 }

@@ -5,6 +5,13 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return value != null && typeof value === 'object' && !Array.isArray(value)
 }
 
+/** Whether a serialized value holds a `{{ … }}` binding anywhere, nested lists and objects included. */
+export function containsBinding(value: unknown): boolean {
+  if (typeof value === 'string') return value.includes('{{') && value.includes('}}')
+  if (Array.isArray(value)) return value.some(containsBinding)
+  return isRecord(value) && Object.values(value).some(containsBinding)
+}
+
 export function optionalString(value: unknown): string | undefined {
   return typeof value === 'string' ? value : undefined
 }

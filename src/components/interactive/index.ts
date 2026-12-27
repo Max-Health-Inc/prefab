@@ -1,11 +1,14 @@
 /**
- * Interactive components — Tabs, Accordion, Dialog, Popover, Tooltip, etc.
+ * Interactive components — Tabs, Accordion, Dialog, Popover, DropdownMenu, Tree, Tooltip, etc.
  */
 
-import { ContainerComponent, type Component } from '../../core/component.js'
-import type { ContainerProps, RxStr } from '../../core/component.js'
+import { Component, ContainerComponent, mergeCssClass } from '../../core/component.js'
+import type { ComponentProps, ContainerProps, RxStr } from '../../core/component.js'
 import type { Action } from '../../actions/types.js'
 import { serializeCallbacks } from '../../actions/types.js'
+
+/** Preferred side of the trigger for a floating surface. */
+export type OverlaySide = 'top' | 'right' | 'bottom' | 'left'
 
 // ── Tabs + Tab ───────────────────────────────────────────────────────────────
 
@@ -86,7 +89,7 @@ export function Dialog(props: DialogProps): ContainerComponent {
 export interface PopoverProps extends ContainerProps {
   title?: string
   description?: string
-  side?: 'top' | 'right' | 'bottom' | 'left'
+  side?: OverlaySide
 }
 
 export function Popover(props: PopoverProps): ContainerComponent {
@@ -95,6 +98,119 @@ export function Popover(props: PopoverProps): ContainerComponent {
     ...(props.title && { title: props.title }),
     ...(props.description && { description: props.description }),
     ...(props.side && { side: props.side }),
+  })
+  return c
+}
+
+// ── DropdownMenu + DropdownMenuItem ──────────────────────────────────────────
+
+export interface DropdownMenuProps extends ContainerProps {
+  /** Preferred side of the trigger for the menu. Defaults to the bottom. */
+  side?: OverlaySide
+}
+
+/** A button-triggered menu of contextual actions: the first child is the trigger, then `DropdownMenuItem`s. */
+export function DropdownMenu(props?: DropdownMenuProps): ContainerComponent {
+  const c = new ContainerComponent('DropdownMenu', props)
+  c.getProps = () => ({ ...(props?.side && { side: props.side }) })
+  return c
+}
+
+export interface DropdownMenuItemProps extends ComponentProps {
+  /** Optional Lucide icon name. */
+  icon?: string
+  /** Whether the item can be activated. Accepts a reactive expression. */
+  disabled?: boolean | RxStr
+}
+
+/** An action in a DropdownMenu; selecting it runs `onClick` and closes the menu. */
+export function DropdownMenuItem(label: RxStr, props?: DropdownMenuItemProps): Component {
+  const c = new Component('DropdownMenuItem', props)
+  c.getProps = () => ({
+    label,
+    ...(props?.icon && { icon: props.icon }),
+    disabled: props?.disabled ?? false,
+  })
+  return c
+}
+
+// ── Tree ─────────────────────────────────────────────────────────────────────
+
+/** A labeled record in a tree, identified independently of its position. */
+export interface TreeNode {
+  /** Unique ID within the tree. */
+  id: string
+  /** Text shown for the row. Sibling labels can repeat. */
+  label: RxStr
+  /** ID of the parent. Omit for a root. */
+  parentId?: string
+  /** Lucide icon name. Defaults to folders for branches and documents for leaves. */
+  icon?: string
+  /** Set to false for a branch that only opens and closes. */
+  selectable?: boolean
+}
+
+export interface TreeProps extends ComponentProps {
+  /** Flat parent and child records, or a reactive list of them. */
+  nodes: TreeNode[] | RxStr
+  /** State key that holds the selected node ID. */
+  name?: string
+  /** Initial selected node ID. */
+  value?: RxStr
+  /** IDs of branches open on first render. */
+  defaultExpanded?: string[]
+  /** Set to false to keep every branch open. */
+  collapsible?: boolean
+  /** Show expansion carets. When hidden, activating a branch toggles it. */
+  showCarets?: boolean
+  /** Show folder, document and custom icons. */
+  showIcons?: boolean
+  /** Draw connecting lines between parents and children. */
+  showLines?: boolean
+  /** Actions to run when the selection changes; `$event` is the selected ID. */
+  onChange?: Action | Action[]
+}
+
+/** Throws on duplicate IDs, empty labels, unknown parents and cycles; parents may follow their children. */
+function validateTreeNodes(nodes: TreeNode[]): void {
+  const parents = new Map<string, string | undefined>()
+  for (const node of nodes) {
+    if (!node.id) throw new Error('Tree node IDs must not be empty')
+    if (typeof node.label === 'string' && !node.label.trim()) throw new Error('Tree labels must contain text')
+    if (parents.has(node.id)) throw new Error('Tree node IDs must be unique')
+    parents.set(node.id, node.parentId)
+  }
+  const checked = new Set<string>()
+  for (const id of parents.keys()) {
+    const path = new Set<string>()
+    let current: string | undefined = id
+    while (current !== undefined && !checked.has(current)) {
+      if (!parents.has(current)) throw new Error(`Unknown tree parent "${current}"`)
+      if (path.has(current)) throw new Error(`Cycle in tree at "${current}"`)
+      path.add(current)
+      current = parents.get(current)
+    }
+    for (const visited of path) checked.add(visited)
+  }
+}
+
+/** Browse a hierarchy of records and select one by ID. */
+export function Tree(props: TreeProps): Component {
+  if (Array.isArray(props.nodes)) validateTreeNodes(props.nodes)
+  const cssClass = mergeCssClass(
+    props.showIcons === false && 'pf-tree-no-icons',
+    props.showLines === false && 'pf-tree-no-lines',
+    props.cssClass,
+  )
+  const c = new Component('Tree', { ...props, cssClass })
+  c.getProps = () => ({
+    nodes: props.nodes,
+    ...(props.name !== undefined && { name: props.name }),
+    ...(props.value !== undefined && { value: props.value }),
+    ...(props.defaultExpanded !== undefined && { defaultExpanded: props.defaultExpanded }),
+    ...(props.collapsible !== undefined && { collapsible: props.collapsible }),
+    ...(props.showCarets !== undefined && { showCarets: props.showCarets }),
+    ...(props.onChange && { onChange: serializeCallbacks(props.onChange) }),
   })
   return c
 }

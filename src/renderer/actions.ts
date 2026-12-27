@@ -16,6 +16,7 @@ import { isRecord, optionalNumber, optionalRecord, optionalString, recordOrList,
 import { isDisplayMode, type DisplayMode } from '../core/display-mode.js'
 import { extractPrefabPayload, extractPrefabUpdate, toolResultData } from './tools/result.js'
 import { InactiveAppToolError, type AppToolInvoker } from './tools/registry.js'
+import { downloadHostFile, readHostResource, type DownloadContent, type DownloadFileRequest } from './mcp/host-files.js'
 
 /** Callback keys (`onSuccess`, `onClick`, ...) hold actions; every other value is data and keeps its keys. */
 export function isCallbackKey(key: string): boolean {
@@ -52,8 +53,12 @@ export interface McpTransport {
   subscribe?(uri: string, onData: (data: unknown) => void, onError?: (error: unknown) => void): () => void
   /** Ask the host to show this view in another display mode. */
   requestDisplayMode?(mode: DisplayMode): void
+  /** Read a server resource through the host (`resources/read`), resolving to its content blocks. */
+  readResource?(uri: string): Promise<unknown[]>
+  /** Ask the host to save files (`ui/download-file`); rejects when the host declines. */
+  downloadFile?(contents: DownloadContent[]): Promise<void>
   /** Transport capabilities discovered during handshake. */
-  readonly capabilities?: { subscriptions?: boolean }
+  readonly capabilities?: { subscriptions?: boolean; serverResources?: boolean; downloadFile?: boolean }
 }
 
 /** Toast event — emitted for showToast actions */
@@ -201,6 +206,10 @@ async function dispatchOne(raw: ActionJSON, ctx: DispatchContext): Promise<boole
       return handleCallHandler(action, ctx)
     case 'requestDisplayMode':
       handleRequestDisplayMode(action, ctx); break
+    case 'readResource':
+      return runHostAction('readResource', action, ctx, () => readHostResource(ctx.transport, resolveStr(action.uri, ctx)))
+    case 'downloadFile':
+      return runHostAction('downloadFile', action, ctx, () => downloadHostFile(ctx.transport, downloadRequest(action, ctx)))
     case 'subscribe':
       handleSubscribe(action, ctx); break
     case 'unsubscribe':
@@ -458,6 +467,37 @@ function handleRequestDisplayMode(action: ActionJSON, ctx: DispatchContext): voi
   ctx.transport?.requestDisplayMode?.(mode)
   if (typeof document !== 'undefined') {
     document.dispatchEvent(new CustomEvent('prefab:request-display-mode', { detail: { mode } }))
+  }
+}
+
+async function runHostAction(label: string, action: ActionJSON, ctx: DispatchContext, run: () => Promise<unknown>): Promise<boolean> {
+  try {
+    const result = await run()
+    if (isInactive(ctx)) return fail(ctx, new InactiveAppToolError().message)
+    const resultKey = optionalString(action.resultKey)
+    if (resultKey !== undefined) {
+      ctx.store.set(resultKey, result)
+      ctx.rerender()
+    }
+    return await succeed(action, ctx, result)
+  } catch (err) {
+    return reportActionError(label, err, action.onError, ctx)
+  }
+}
+
+function optionalResolved(value: unknown, ctx: DispatchContext): string | undefined {
+  return value == null ? undefined : resolveStr(value, ctx)
+}
+
+function downloadRequest(action: ActionJSON, ctx: DispatchContext): DownloadFileRequest {
+  const mimeType = optionalResolved(action.mimeType, ctx)
+  const data = optionalResolved(action.data, ctx)
+  const url = optionalResolved(action.url, ctx)
+  return {
+    filename: resolveStr(action.filename, ctx),
+    ...(mimeType !== undefined && { mimeType }),
+    ...(data !== undefined && { data }),
+    ...(url !== undefined && { url }),
   }
 }
 

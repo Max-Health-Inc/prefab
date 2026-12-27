@@ -2,7 +2,7 @@
  * Layout components — Column, Row, Grid, Container, Div, Span, etc.
  */
 
-import { ContainerComponent, type Component } from '../../core/component.js'
+import { ContainerComponent, mergeCssClass, type Component } from '../../core/component.js'
 import type { ContainerProps, RxStr } from '../../core/component.js'
 import type { Ref } from '../../rx/collection.js'
 
@@ -40,7 +40,7 @@ export interface ColumnProps extends ContainerProps {
 export function Column(props: ColumnProps & { children?: Component[] }): ContainerComponent {
   const numGap = resolveGap(props.gap)
   const gapClass = numGap !== undefined ? `gap-${numGap}` : undefined
-  const mergedCss = [props.cssClass, gapClass].filter(Boolean).join(' ') || undefined
+  const mergedCss = mergeCssClass(props.cssClass, gapClass)
   const c = new ContainerComponent('Column', { ...props, cssClass: mergedCss })
   Object.assign(c, { _gap: props.gap, _align: props.align })
   const origGetProps = c.getProps.bind(c)
@@ -61,7 +61,7 @@ export interface RowProps extends ContainerProps {
 export function Row(props: RowProps & { children?: Component[] }): ContainerComponent {
   const numGap = resolveGap(props.gap)
   const gapClass = numGap !== undefined ? `gap-${numGap}` : undefined
-  const mergedCss = [props.cssClass, gapClass].filter(Boolean).join(' ') || undefined
+  const mergedCss = mergeCssClass(props.cssClass, gapClass)
   const c = new ContainerComponent('Row', { ...props, cssClass: mergedCss })
   c.getProps = () => ({
     ...(props.align && { align: props.align }),

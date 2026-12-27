@@ -56,7 +56,8 @@ export {
 export type { FormProps, InputProps, ButtonVariant, ButtonSize } from './components/form/index.js'
 
 // ── Interactive ──────────────────────────────────────────────────────────────
-export { Tabs, Tab, Accordion, AccordionItem, Dialog, Popover, Tooltip, HoverCard, Carousel } from './components/interactive/index.js'
+export { Tabs, Tab, Accordion, AccordionItem, Dialog, Popover, DropdownMenu, DropdownMenuItem, Tree, Tooltip, HoverCard, Carousel } from './components/interactive/index.js'
+export type { OverlaySide, DropdownMenuProps, DropdownMenuItemProps, TreeNode, TreeProps } from './components/interactive/index.js'
 
 // ── Control Flow ─────────────────────────────────────────────────────────────
 export { ForEach, If, Elif, Else, Define, Use, Slot } from './components/control/index.js'
@@ -72,8 +73,8 @@ export { PdfViewer } from './components/pdf/index.js'
 export type { PdfViewerProps, PdfZoom } from './components/pdf/index.js'
 
 // ── Charts ───────────────────────────────────────────────────────────────────
-export { BarChart, LineChart, AreaChart, PieChart, RadarChart, ScatterChart, Sparkline, RadialChart, Histogram } from './components/charts/index.js'
-export type { ChartSeries, BaseChartProps, BarChartProps, CategoricalChartProps, PieChartProps, ScatterChartProps, RadarChartProps, SparklineProps, RadialChartProps, HistogramProps } from './components/charts/index.js'
+export { BarChart, LineChart, AreaChart, PieChart, RadarChart, ScatterChart, WaterfallChart, Sparkline, RadialChart, Histogram } from './components/charts/index.js'
+export type { ChartSeries, ChartData, ChartHeight, BaseChartProps, AxisLabelProps, BarChartProps, LineChartProps, CategoricalChartProps, PieChartProps, ScatterChartProps, RadarChartProps, WaterfallChartProps, SparklineProps, RadialChartProps, HistogramProps } from './components/charts/index.js'
 
 // ── Auto-rendering ───────────────────────────────────────────────────────────
 export { autoDetail, autoTable, statusVariant, registerStatusVariants } from './auto/index.js'
@@ -121,6 +122,8 @@ export { CallTool, SendMessage, UpdateContext, RequestDisplayMode } from './acti
 export { InvokeAppTool } from './actions/app-tool.js'
 export { Subscribe, Unsubscribe } from './actions/subscribe.js'
 export type { SubscribeOpts } from './actions/subscribe.js'
+export { ReadResource, DownloadFile } from './actions/mcp.js'
+export type { HostActionOpts, DownloadFileOpts } from './actions/mcp.js'
 export { set, toggle, append, pop } from './actions/sugar.js'
 export type { StateTarget } from './actions/sugar.js'
 export type { Action, ActionJSON } from './actions/types.js'

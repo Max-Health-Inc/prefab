@@ -33,17 +33,28 @@ export interface ChartLayout {
   plotHeight: number
 }
 
-/** Compute chart layout accounting for optional Y-axis label space. */
+/** Room an axis title takes beside its tick labels. */
+const AXIS_TITLE_SPACE = 18
+
+export interface AxisTitles {
+  /** Title under the category axis. */
+  bottom?: string
+  /** Title left of the value axis, read bottom to top. */
+  left?: string
+}
+
+/** Compute chart layout accounting for optional Y-axis label space and axis titles. */
 export function chartLayout(
   svgWidth: number,
   svgHeight: number,
   hasYAxis: boolean,
   hasYAxisRight = false,
+  titles: AxisTitles = {},
 ): ChartLayout {
-  const plotLeft = hasYAxis ? 44 : 0
+  const plotLeft = (hasYAxis ? 44 : 0) + (titles.left ? AXIS_TITLE_SPACE : 0)
   const plotRight = svgWidth - (hasYAxisRight ? 44 : 0)
   const plotTop = 10
-  const plotBottom = svgHeight - 24
+  const plotBottom = svgHeight - 24 - (titles.bottom ? AXIS_TITLE_SPACE : 0)
   return {
     plotLeft,
     plotRight,
@@ -150,6 +161,19 @@ export function drawXAxisLabels(
     })
     label.textContent = texts[i]
     svg.appendChild(label)
+  }
+}
+
+/** Draw the axis titles a layout made room for. */
+export function drawAxisTitles(svg: SVGSVGElement, layout: ChartLayout, svgHeight: number, titles: AxisTitles): void {
+  const attrs = { 'text-anchor': 'middle', 'font-size': AXIS_FONT, fill: AXIS_COLOR, class: 'pf-chart-axis-title' }
+  if (titles.bottom) {
+    svg.appendChild(svgText({ ...attrs, x: (layout.plotLeft + layout.plotRight) / 2, y: svgHeight - 4 }, titles.bottom))
+  }
+  if (titles.left) {
+    const x = 12
+    const y = (layout.plotTop + layout.plotBottom) / 2
+    svg.appendChild(svgText({ ...attrs, x, y, transform: `rotate(-90 ${String(x)} ${String(y)})` }, titles.left))
   }
 }
 

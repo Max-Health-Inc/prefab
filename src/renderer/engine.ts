@@ -20,17 +20,20 @@ import { isActionValue, nodeList } from './node-guard.js'
 
 // ── Key normalisation ────────────────────────────────────────────────────────
 
+/** Props holding the app's own records, whose keys are data and stay as written. */
+const RECORD_PROPS = new Set(['data', 'rows'])
+
 /**
  * Recursively normalise object keys from snake_case to camelCase.
  * Accepts both formats so the renderer works with TS and Python output.
- * Keys starting with '$' are left unchanged. Actions (`onClick`, ...) pass
+ * Keys starting with '$' or '_' and the records under `data` and `rows` are left unchanged. Actions (`onClick`, ...) pass
  * through as written: the dispatcher normalises their own keys, not their data.
  */
 export function normalizeNode(node: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(node)) {
-    const key = k.startsWith('$') ? k : toCamelCase(k)
-    if (isCallbackKey(key)) {
+    const key = k.startsWith('$') || k.startsWith('_') ? k : toCamelCase(k)
+    if (isCallbackKey(key) || RECORD_PROPS.has(key)) {
       result[key] = v
     } else if (Array.isArray(v)) {
       result[key] = v.map((item: unknown) =>

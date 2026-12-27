@@ -1,6 +1,6 @@
 import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
-import type { BridgeMessage, HostContext, HostTheme } from './bridge.js'
-import { DISPLAY_MODES, type DisplayMode } from '../core/display-mode.js'
+import type { AppCapabilities, BridgeMessage, HostContext, HostTheme } from './bridge.js'
+import { DISPLAY_MODES, DISPLAY_MODES_META, declaredDisplayModes, type DisplayMode } from '../core/display-mode.js'
 
 const COLOR_SCHEMES: readonly NonNullable<HostTheme['colorScheme']>[] = ['light', 'dark', 'auto']
 
@@ -65,6 +65,14 @@ function prefabTheme(theme: Record<string, unknown>): HostTheme {
     ...parseHostTheme({ theme: theme.colorScheme, styles: { variables: theme.variables } }),
     ...(fontCss != null && { fontCss }),
   }
+}
+
+/** The capabilities with the display modes the page head declares, unless they already name some. */
+export function withDeclaredDisplayModes(capabilities: AppCapabilities): AppCapabilities {
+  if (capabilities.displayModes !== undefined || typeof document === 'undefined') return capabilities
+  const meta = document.querySelector(`meta[name="${DISPLAY_MODES_META}"]`)
+  const displayModes = declaredDisplayModes(meta?.getAttribute('content'))
+  return displayModes.length > 0 ? { ...capabilities, displayModes } : capabilities
 }
 
 export function availableDisplayModes(value: unknown): DisplayMode[] {

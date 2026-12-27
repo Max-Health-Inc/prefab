@@ -5,6 +5,7 @@ import { createLogger } from '../core/logger.js'
 import { escapeHtml } from '../core/escape.js'
 import type { McpCacheHint, McpCacheScope, McpResourceReadResult, McpTextResourceContents } from './types.js'
 import { themeBridgeCss, type ThemeBridge } from './theme-bridge.js'
+import { DISPLAY_MODES, DISPLAY_MODES_META, declaredDisplayModes, type DisplayMode } from '../core/display-mode.js'
 
 const log = createLogger('mcp')
 
@@ -149,6 +150,28 @@ export interface RendererHtmlOptions {
   cdnBase?: string
   /** Theme bridge stylesheet after `prefab.css` (before `stylesheets`); `'vscode'` follows the editor theme. */
   themeBridge?: ThemeBridge
+  /** Display modes the app announces in `ui/initialize` before its first tool result. Omit to leave the capability unset. */
+  displayModes?: DisplayMode[]
+  /** Page icon for hosts that label the view from the HTML head. Must be an image data URI. */
+  icon?: string
+}
+
+const IMAGE_DATA_URI = /^data:image\/[a-zA-Z0-9.+-]+(?:;[^,]*)?,/
+
+function rendererHeadTags(options?: RendererHtmlOptions): string {
+  const tags: string[] = []
+  if (options?.icon !== undefined) {
+    if (!IMAGE_DATA_URI.test(options.icon)) throw new Error('Expected an image data URI for icon')
+    tags.push(`  <link rel="icon" href="${escapeHtml(options.icon)}">`)
+  }
+  if (options?.displayModes !== undefined) {
+    const modes = declaredDisplayModes(options.displayModes)
+    if (modes.length === 0 || modes.length !== new Set(options.displayModes).size) {
+      throw new Error(`Expected one or more of ${DISPLAY_MODES.join(', ')}`)
+    }
+    tags.push(`  <meta name="${DISPLAY_MODES_META}" content="${modes.join(',')}">`)
+  }
+  return tags.map(tag => `${tag}\n`).join('')
 }
 
 /**
@@ -166,6 +189,7 @@ export interface RendererHtmlOptions {
  */
 export function rendererHtml(options?: RendererHtmlOptions): string {
   const title = options?.title ?? 'Prefab'
+  const headTags = rendererHeadTags(options)
   const base = options?.cdnBase ?? cdnBase()
   // Order matters: prefab.css, then the bridge, then the caller's stylesheets.
   const bridge = options?.themeBridge
@@ -184,7 +208,7 @@ export function rendererHtml(options?: RendererHtmlOptions): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
-  <link rel="stylesheet" crossorigin href="${base}/prefab.css">
+${headTags}  <link rel="stylesheet" crossorigin href="${base}/prefab.css">
 ${bridge}${extraStyles}</head>
 <body>
   <div id="root"></div>
@@ -212,6 +236,10 @@ export interface ViewerResourceOptions {
   cdnBase?: string
   /** See {@link RendererHtmlOptions.themeBridge}. */
   themeBridge?: ThemeBridge
+  /** See {@link RendererHtmlOptions.displayModes}. */
+  displayModes?: DisplayMode[]
+  /** See {@link RendererHtmlOptions.icon}. */
+  icon?: string
   /** Cache fields for the `resources/read` result (SEP-2549). @default { ttlMs: 86_400_000, cacheScope: 'public' } */
   cache?: McpCacheHint
   /** Declare the `io.modelcontextprotocol/ui` capability (SEP-2133); only works before the server connects. @default true */
@@ -321,6 +349,8 @@ export function registerViewerResource(server: McpServerLike, options?: ViewerRe
     stylesheets: options?.stylesheets,
     cdnBase: options?.cdnBase,
     themeBridge: options?.themeBridge,
+    displayModes: options?.displayModes,
+    icon: options?.icon,
   })
 
   if (options?.declareCapability !== false) declareAppsExtension(server)
