@@ -16,12 +16,12 @@
  */
 
 import type { ComponentJSON } from '../core/component.js'
-import { textOf, toComponentJSON } from '../core/guards.js'
+import { textOf } from '../core/guards.js'
 import type { A2uiComponentProps, A2uiAction, A2uiDiagnosticKind, A2uiDynamicString, A2uiFunctionCall } from './types.js'
 import type { BindingResult } from './expr.js'
 import { a2uiIconName } from './icons.js'
 import { CONTROL_MAPPERS } from './control.js'
-import { MENU_MAPPERS } from './menu.js'
+import { MODAL_MAPPERS } from './modal.js'
 import { mapTable, mapDataTable, TABLE_PART_TYPES } from './table.js'
 
 /** A2UI properties for one component, before the emitter assigns its id. */
@@ -484,21 +484,6 @@ const COMPOSITE_MAPPERS: Record<string, Mapper> = {
     }
     return { component: 'Tabs', tabs }
   },
-  Dialog: (node, ctx) => {
-    const content = ctx.single(node.children)
-    if (content == null) {
-      ctx.note('unsupported', 'Dialog', 'no dialog body to render')
-      return undefined
-    }
-    // A trigger Button has no onClick, which the Button mapper refuses; its label as Text keeps the Modal.
-    const triggerNode = toComponentJSON(node.trigger)
-    const label = triggerNode != null
-      ? textOf(triggerNode, 'label', 'content') ?? textOf(node, 'title') ?? 'Open'
-      : textOf(node, 'title') ?? 'Open'
-    const trigger = (triggerNode != null ? ctx.child(triggerNode) : undefined)
-      ?? ctx.push({ component: 'Text', text: ctx.dyn(label) ?? label })
-    return { component: 'Modal', trigger, content }
-  },
   AccordionItem: (node, ctx) => {
     const parts: string[] = []
     const title = textOf(node, 'title')
@@ -522,7 +507,7 @@ const MAPPERS: Record<string, Mapper> = {
   ...FORM_MAPPERS,
   ...COMPOSITE_MAPPERS,
   ...CONTROL_MAPPERS,
-  ...MENU_MAPPERS,
+  ...MODAL_MAPPERS,
   Image: media('Image'),
   Video: media('Video'),
   Audio: media('AudioPlayer'),
