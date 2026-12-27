@@ -473,6 +473,20 @@ that failed to load or a selection the user made, stays invisible to it unless t
 it with `ui/update-model-context`. The host keeps the latest update and hands it to the model
 with the next user message, without starting a turn of its own.
 
+From the component tree, the `UpdateContext` action sends it. Its text and data take `{{ }}`
+templates, so a button can report what the user just did:
+
+```ts
+import { Button, UpdateContext } from '@maxhealth.tech/prefab'
+
+Button('Play e4', {
+  onClick: new UpdateContext({
+    content: 'The user played {{ lastMove }}. It is your move.',
+    structuredContent: { fen: '{{ fen }}', turn: '{{ turn }}' },
+  }),
+})
+```
+
 A custom component reaches it through the transport on its render context:
 
 <!-- doccheck: skip — companion-script code, running against the renderer's browser global rather than the package types -->

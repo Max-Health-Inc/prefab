@@ -37,7 +37,7 @@ const FULLY_POPULATED: Action[] = [
   { toJSON: () => withToolResolver(() => ({ name: 't', unwrapResult: true }), () => new CallTool('t', { arguments: { a: 1 }, resultKey: 'r' }).toJSON()) },
   new InvokeAppTool('t', { a: 1 }),
   new SendMessage('m'),
-  new UpdateContext({ a: 1 }),
+  new UpdateContext({ content: 'c', structuredContent: { a: 1 } }),
   new RequestDisplayMode('fullscreen'),
   new Subscribe('u', { stateKey: 's', push: false, fallbackInterval: 1, fallbackTool: 't', fallbackArgs: { a: 1 }, onData: done }),
   new Unsubscribe('u'),

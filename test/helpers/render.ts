@@ -2,7 +2,7 @@ import { Store } from '../../src/renderer/state'
 import { renderNode } from '../../src/renderer/engine'
 import type { ComponentNode, RenderContext } from '../../src/renderer/engine'
 import { isComponentNode } from '../../src/renderer/node-guard'
-import type { DispatchContext, McpTransport, ToastEvent } from '../../src/renderer/actions'
+import type { DispatchContext, McpTransport, ModelContextUpdate, ToastEvent } from '../../src/renderer/actions'
 import { createNoopTransport } from '../../src/renderer/transport'
 import { isRecord, recordList } from '../../src/core/guards'
 
@@ -43,12 +43,18 @@ export function makeDispatchCtx(
   return ctx
 }
 
-export function mockTransport(result: unknown = { ok: true }): McpTransport & { calls: ToolCall[]; messages: string[] } {
+export function mockTransport(result: unknown = { ok: true }): McpTransport & { calls: ToolCall[]; messages: string[]; contexts: ModelContextUpdate[] } {
   const calls: ToolCall[] = []
   const messages: string[] = []
+  const contexts: ModelContextUpdate[] = []
   return {
     calls,
     messages,
+    contexts,
+    updateModelContext: (update: ModelContextUpdate) => {
+      contexts.push(update)
+      return Promise.resolve()
+    },
     callTool: (name: string, args: Record<string, unknown>) => {
       calls.push({ name, args })
       return Promise.resolve(result)
