@@ -284,7 +284,9 @@ Button('Save', { onClick: new ShowToast('Saved!', { variant: 'success' }) })
 
 **Client actions:** `SetState`, `ToggleState`, `AppendState`, `PopState`, `ShowToast`, `CloseOverlay`, `OpenLink`, `SetInterval`, `Fetch`, `OpenFilePicker`, `CallHandler`
 
-**MCP actions:** `CallTool`, `SendMessage`, `UpdateContext`, `RequestDisplayMode`
+**MCP actions:** `CallTool`, `SendMessage`, `UpdateContext`, `RequestDisplayMode`, `InvokeAppTool`
+
+**App tools:** `AppTool` exposes an operation the model can list and call on the running view (MCP Apps `tools/list` / `tools/call`), and `appTool.invoke(args)` drives the same definition from a button. See [App Tools](https://maxhealth.tech/prefab/guide/app-tools).
 
 **Real-time:** `Subscribe`, `Unsubscribe` — resource subscriptions with automatic polling fallback
 

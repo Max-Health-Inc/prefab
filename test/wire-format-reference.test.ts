@@ -6,11 +6,12 @@ import { COMPONENT_TYPES } from '../src/core/component-types.js'
 import { isRecord } from '../src/core/guards.js'
 import { BUILTIN_PIPES } from '../src/renderer/rx.js'
 import {
-  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, OpenFilePicker, OpenLink, PopState,
+  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, InvokeAppTool, OpenFilePicker, OpenLink, PopState,
   RequestDisplayMode, SendMessage, SetInterval, SetState, ShowToast, Subscribe, ToggleState,
   Unsubscribe, UpdateContext,
 } from '../src/actions/index.js'
 import type { Action } from '../src/actions/index.js'
+import { withToolResolver } from '../src/tool-resolver.js'
 
 const ROOT = join(import.meta.dir, '..')
 const REFERENCES = ['docs/reference/wire-format.md']
@@ -31,7 +32,8 @@ const FULLY_POPULATED: Action[] = [
   new Fetch('u', { method: 'POST', headers: { a: 'b' }, body: 1, resultKey: 'r' }),
   new OpenFilePicker({ accept: '*', multiple: true, resultKey: 'r' }),
   new CallHandler('h', { arguments: { a: 1 }, resultKey: 'r' }),
-  new CallTool('t', { arguments: { a: 1 }, resultKey: 'r' }),
+  { toJSON: () => withToolResolver(() => ({ name: 't', unwrapResult: true }), () => new CallTool('t', { arguments: { a: 1 }, resultKey: 'r' }).toJSON()) },
+  new InvokeAppTool('t', { a: 1 }),
   new SendMessage('m'),
   new UpdateContext({ a: 1 }),
   new RequestDisplayMode('fullscreen'),

@@ -22,7 +22,8 @@ Every prefab UI is wrapped in a top-level envelope:
   "mode": "dark",
   "defs": { ... },
   "keyBindings": { ... },
-  "onMount": { ... }
+  "onMount": { ... },
+  "tools": [ ... ]
 }
 ```
 
@@ -37,6 +38,7 @@ Every prefab UI is wrapped in a top-level envelope:
 | `defs` | `Record<string, ComponentJSON>` | No | Reusable component templates |
 | `keyBindings` | `Record<string, ActionJSON>` | No | Keyboard shortcut → action |
 | `onMount` | `ActionJSON \| ActionJSON[]` | No | Action(s) to run when the UI renders |
+| `tools` | `AppToolJSON[]` | No | [App tools](#app-tools) the host can list and call on the running view |
 
 > **Protocol 0.3 (upstream PR #431).** The theme moved off the wire: instead of a structured `theme` object, `PrefabApp.toJSON()` compiles it into the `css` array and emits `mode`. `stylesheets` now means external URLs. The renderer still accepts `0.2` payloads (a structured `theme` object, and inline CSS in `stylesheets`) for backward compatibility.
 
@@ -121,14 +123,17 @@ Actions are serialized as objects with an `action` field:
 | `fetch` | HTTP request | `url`, `method?`, `headers?`, `body?`, `resultKey?` |
 | `openFilePicker` | File picker | `accept?`, `multiple?`, `resultKey?` |
 | `callHandler` | Client handler | `handler`, `arguments?`, `resultKey?` |
-| `toolCall` | MCP tool call | `tool`, `arguments?`, `resultKey?` |
+| `toolCall` | MCP tool call | `tool`, `arguments?` (object, or one expression resolving to an object), `resultKey?`, `unwrapResult?` |
+| `invokeAppTool` | Run one of this view's [app tools](#app-tools) | `tool`, `arguments?` |
 | `sendMessage` | Chat message | `message` |
 | `updateContext` | Host context update | `context` |
 | `requestDisplayMode` | Display mode | `mode` |
 | `subscribe` | Resource subscription, polling fallback | `uri`, `stateKey`, `push?`, `fallbackInterval?`, `fallbackTool?`, `fallbackArgs?`, `onData?` |
 | `unsubscribe` | End a subscription | `uri` |
 
-All actions support optional `onSuccess` and `onError` callbacks (single action or array). The renderer also accepts `callTool` as an alias of `toolCall`.
+All actions support optional `onSuccess` and `onError` callbacks (single action or array). The renderer also accepts `callTool` as an alias of `toolCall`. A list of actions stops at the first one that fails.
+
+A `toolCall` answered with `isError: true` runs `onError`. Otherwise `onSuccess` sees the result's `structuredContent` as `$result` (with `unwrapResult`, the `result` field of a `{ result }` envelope), or its text content parsed as JSON. `resultKey` stores the same value. A tool resolver with a gateway serializes the call as `{ "tool": "<gateway>", "arguments": { "tool_id": "<backend tool>", "arguments": { ... } } }`.
 
 Actions attach to `onClick`, `onChange`, `onSubmit` and `onMount`. To run several on one event, pass an array:
 
@@ -142,6 +147,32 @@ Actions attach to `onClick`, `onChange`, `onSubmit` and `onMount`. To run severa
   ]
 }
 ```
+
+## App Tools
+
+Each entry of `tools` is an MCP `Tool` plus how to run it:
+
+```json
+{
+  "name": "increment",
+  "description": "Increment this counter",
+  "inputSchema": { "type": "object", "properties": { "amount": { "type": "integer", "default": 1 } }, "required": [], "additionalProperties": false },
+  "bind": { "counter_id": "{{ counter_id }}" },
+  "actions": { "action": "toolCall", "tool": "counters_increment", "arguments": "{{ $event }}" },
+  "result": { "count": "{{ count }}" }
+}
+```
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `name` | **Yes** | 1-128 characters of `[a-zA-Z0-9_.-]`, unique in the payload |
+| `description` | No | Shown to the model |
+| `inputSchema` | **Yes** | JSON Schema with `"type": "object"`; arguments are validated against it without coercion |
+| `bind` | No | Arguments filled from state at call time; a caller supplying one is rejected |
+| `actions` | No | Action or list run with the arguments (plus bindings) as `$event` |
+| `result` | **Yes** | Evaluated after the actions; returned as `structuredContent` and JSON text |
+
+`tools/list` returns only `name`, `description` and `inputSchema`. A button runs a tool with `{ "action": "invokeAppTool", "tool": "increment", "arguments": { "amount": 1 } }`, through the same queue as host calls; its `onSuccess` sees the tool's result as `$result`.
 
 ## Reactive Expressions
 

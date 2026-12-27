@@ -15,6 +15,8 @@ import { escapeHtml } from './core/escape.js'
 import { VERSION, PROTOCOL_VERSION } from './core/version.js'
 import { emitA2UI } from './a2ui/emit.js'
 import type { A2uiEmitOptions, A2uiEmitResult } from './a2ui/emit.js'
+import type { AppTool, AppToolJSON } from './app-tools.js'
+import { withToolResolver, type SerializeOptions } from './tool-resolver.js'
 
 // Version constants live in ./core/version.ts (single source of truth, updated
 // at release time). Re-exported so existing `from './app.js'` imports and the
@@ -80,6 +82,8 @@ export type PrefabWireFormat = {
   pipes?: Record<string, string>
   /** Size hints for the host container. */
   layout?: LayoutHints
+  /** App-provided tools the host can list and call on this view. */
+  tools?: AppToolJSON[]
 }
 
 // ── PrefabApp ────────────────────────────────────────────────────────────────
@@ -104,6 +108,13 @@ export interface PrefabAppOptions {
   pipes?: Record<string, PipeFn>
   /** Size hints for the host container. */
   layout?: LayoutHints
+  /** Operations the host can list and call on the running view (MCP Apps app-provided tools). */
+  appTools?: AppTool[]
+}
+
+function assertUniqueNames(names: (string | undefined)[], message: string): void {
+  const defined = names.filter(name => name !== undefined)
+  if (new Set(defined).size !== defined.length) throw new Error(message)
 }
 
 export class PrefabApp {
@@ -121,6 +132,7 @@ export class PrefabApp {
   readonly cssClass?: string
   readonly pipes?: Record<string, PipeFn>
   readonly layout?: LayoutHints
+  readonly appTools?: AppTool[]
 
   constructor(opts: PrefabAppOptions) {
     this.title = opts.title ?? 'Prefab'
@@ -144,13 +156,21 @@ export class PrefabApp {
     this.cssClass = opts.cssClass
     this.pipes = opts.pipes
     this.layout = opts.layout
+    this.appTools = opts.appTools
+    assertUniqueNames((opts.appTools ?? []).map(tool => tool.name), 'App tool names must be unique')
   }
 
   /**
    * Serialize to the $prefab wire format (JSON).
    * This is what gets sent over MCP or stored as a resource.
+   * `toolResolver` resolves `CallTool` and `AppTool` tool references for this call.
    */
-  toJSON(): PrefabWireFormat {
+  toJSON(options?: SerializeOptions): PrefabWireFormat {
+    const resolver = typeof options === 'object' ? options.toolResolver : undefined
+    return withToolResolver(resolver, () => this.serialize())
+  }
+
+  private serialize(): PrefabWireFormat {
     // Wrap view in a root Div with pf-app-root class
     const rootCssClass = this.cssClass ? `pf-app-root ${this.cssClass}` : 'pf-app-root'
     const rootView: ComponentJSON = {
@@ -207,6 +227,11 @@ export class PrefabApp {
 
     if (this.layout) wire.layout = this.layout
 
+    if (this.appTools && this.appTools.length > 0) {
+      wire.tools = this.appTools.map(tool => tool.toJSON())
+      assertUniqueNames(wire.tools.map(tool => tool.name), 'App tool names must be unique after resolution')
+    }
+
     return wire
   }
 
@@ -225,8 +250,8 @@ export class PrefabApp {
    * if (diagnostics.some(d => d.kind === 'unsupported')) rethinkTheView()
    * ```
    */
-  toA2UI(options?: A2uiEmitOptions): A2uiEmitResult {
-    return emitA2UI(this.toJSON(), options)
+  toA2UI(options?: A2uiEmitOptions & SerializeOptions): A2uiEmitResult {
+    return emitA2UI(this.toJSON(options), options)
   }
 
   /**
@@ -240,8 +265,8 @@ export class PrefabApp {
    * mcp.registerTool('browse', schema, async (args) => app.toMcpResult())
    * ```
    */
-  toMcpResult(): { content: { type: 'text'; text: string }[]; structuredContent: Record<string, unknown> } {
-    const wire = this.toJSON()
+  toMcpResult(options?: SerializeOptions): { content: { type: 'text'; text: string }[]; structuredContent: Record<string, unknown> } {
+    const wire = this.toJSON(options)
     return {
       content: [{ type: 'text', text: JSON.stringify(wire) }],
       structuredContent: wire,
@@ -256,13 +281,13 @@ export class PrefabApp {
    * @param opts.includeStyles  Inject a `<link>` to the prefab base theme CSS
    *   from the CDN.  Defaults to `true`.  Set `false` to BYO CSS.
    */
-  toHTML(opts?: { cdnVersion?: string; pretty?: boolean; includeStyles?: boolean }): string {
+  toHTML(opts?: { cdnVersion?: string; pretty?: boolean; includeStyles?: boolean } & SerializeOptions): string {
     const cdnVersion = opts?.cdnVersion ?? VERSION
     const includeStyles = opts?.includeStyles !== false
 
     // css / stylesheets / mode are emitted into <head> below, so strip them
     // from the embedded wire data to avoid the renderer injecting them twice.
-    const wire = this.toJSON()
+    const wire = this.toJSON(opts)
     const { css: cssBlocks, stylesheets, mode, ...embedded } = wire
     const jsonStr = opts?.pretty
       ? JSON.stringify(embedded, null, 2)

@@ -29,6 +29,8 @@ Button('Save & Notify', {
 })
 ```
 
+A tool resolver passed to `toJSON()` can address `CallTool` by the registered server function instead of its name, and route every call through one dispatcher tool. `InvokeAppTool` (usually `appTool.invoke(args)`) runs one of the view's own [app tools](/guide/app-tools). In a list, the first action that fails stops the rest.
+
 ## Lifecycle: running on mount
 
 Actions are not limited to user gestures. Pass `onMount` to `display()` to run an action the moment the UI first renders — perfect for loading initial data or opening a real-time subscription so the view arrives already populated.

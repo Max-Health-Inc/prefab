@@ -4,6 +4,27 @@ import { DISPLAY_MODES, type DisplayMode } from '../core/display-mode.js'
 
 const COLOR_SCHEMES: readonly NonNullable<HostTheme['colorScheme']>[] = ['light', 'dark', 'auto']
 
+export interface JsonRpcRequest {
+  jsonrpc: '2.0'
+  id?: number | string
+  method: string
+  params?: Record<string, unknown>
+}
+
+export interface JsonRpcResponse {
+  jsonrpc: '2.0'
+  id: number | string
+  result?: unknown
+  error?: { code: number; message: string }
+}
+
+export type JsonRpcMessage = JsonRpcRequest | JsonRpcResponse
+
+/** Type guard: is this a JSON-RPC 2.0 envelope? */
+export function isJsonRpcEnvelope(msg: unknown): msg is JsonRpcMessage {
+  return isRecord(msg) && msg.jsonrpc === '2.0'
+}
+
 export function isBridgeMessage(msg: unknown): msg is BridgeMessage {
   return isRecord(msg)
     && typeof msg.type === 'string'
@@ -66,4 +87,61 @@ export function parseHostTheme(context: Record<string, unknown>): HostTheme {
   const fonts = optionalString(optionalRecord(styles?.css)?.fonts)
   if (fonts != null) theme.fontCss = fonts
   return theme
+}
+
+// ── Host Theme → CSS Variables ───────────────────────────────────────────────
+
+export function applyHostTheme(root: HTMLElement, hostTheme: HostTheme): void {
+  if (hostTheme.variables) {
+    for (const [key, value] of Object.entries(hostTheme.variables)) {
+      root.style.setProperty(key.startsWith('--') ? key : `--${key}`, value)
+    }
+  }
+
+  if (hostTheme.colorScheme && hostTheme.colorScheme !== 'auto') {
+    root.setAttribute('data-theme', hostTheme.colorScheme)
+  }
+
+  if (hostTheme.fontCss) {
+    applyHostFonts(hostTheme.fontCss)
+  }
+}
+
+/** Inject host-provided @font-face / @import CSS (idempotent). */
+function applyHostFonts(fontCss: string): void {
+  const styleId = '__prefab-host-fonts'
+  if (document.getElementById(styleId)) return
+  const style = document.createElement('style')
+  style.id = styleId
+  style.textContent = fontCss
+  document.head.appendChild(style)
+}
+
+// ── Environment Detection ────────────────────────────────────────────────────
+
+export function isIframe(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.self !== window.top
+  } catch {
+    return true
+  }
+}
+
+/** Detect VS Code webview API (acquireVsCodeApi). Returns the API object or undefined. */
+export function detectVsCodeApi(): { postMessage: (msg: unknown) => void } | undefined {
+  if (typeof window === 'undefined') return undefined
+  const acquire: unknown = Reflect.get(window, 'acquireVsCodeApi')
+  if (typeof acquire === 'function') {
+    try {
+      const api: unknown = Reflect.apply(acquire, undefined, [])
+      if (isRecord(api) && typeof api.postMessage === 'function') {
+        const post = api.postMessage
+        return { postMessage: (msg: unknown) => { Reflect.apply(post, api, [msg]) } }
+      }
+    } catch {
+      return undefined
+    }
+  }
+  return undefined
 }

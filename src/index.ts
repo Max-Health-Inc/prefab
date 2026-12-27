@@ -18,6 +18,10 @@ export type { LogLevel, Logger } from './core/logger.js'
 // ── App ──────────────────────────────────────────────────────────────────────
 export { PrefabApp, PROTOCOL_VERSION } from './app.js'
 export type { PrefabAppOptions, PrefabWireFormat, Theme, LayoutHints, ColorMode } from './app.js'
+export { AppTool, exposedSchema } from './app-tools.js'
+export type { AppToolOptions, AppToolJSON } from './app-tools.js'
+export { ToolGateway } from './tool-resolver.js'
+export type { ResolvedTool, ToolResolver, ToolRef, ToolFunction, SerializeOptions } from './tool-resolver.js'
 export { compileThemeCss } from './core/theme-css.js'
 export type { ThemeVars } from './core/theme-css.js'
 
@@ -114,6 +118,7 @@ export { rx, Rx, ITEM, INDEX, EVENT, ERROR, RESULT, STATE, signal, Signal, colle
 export type { SignalValue, SignalOptions, PipeFn } from './rx/index.js'
 export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, OpenLink, SetInterval, Fetch, OpenFilePicker, CallHandler } from './actions/client.js'
 export { CallTool, SendMessage, UpdateContext, RequestDisplayMode } from './actions/mcp.js'
+export { InvokeAppTool } from './actions/app-tool.js'
 export { Subscribe, Unsubscribe } from './actions/subscribe.js'
 export type { SubscribeOpts } from './actions/subscribe.js'
 export { set, toggle, append, pop } from './actions/sugar.js'

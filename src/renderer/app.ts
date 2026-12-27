@@ -19,7 +19,8 @@
 
 import { PrefabRenderer } from './index.js'
 import type { PrefabWireData, MountOptions, MountedApp } from './index.js'
-import { Bridge, isIframe, applyHostTheme } from './bridge.js'
+import { Bridge } from './bridge.js'
+import { isIframe, applyHostTheme } from './host-context.js'
 import type {
   AppCapabilities,
   HostContext,
@@ -32,9 +33,10 @@ import type { McpTransportOptions } from './transport.js'
 import type { McpTransport } from './actions.js'
 import { registerAllComponents } from './components/index.js'
 import { Store } from './state.js'
-import { optionalRecord } from '../core/guards.js'
+import { optionalRecord, optionalString } from '../core/guards.js'
 import { renderNode } from './engine.js'
 import type { ComponentNode, RenderContext } from './engine.js'
+import { AppToolRegistry } from './tools/registry.js'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -97,6 +99,8 @@ export interface PrefabApp {
   theme: HostTheme | undefined
   /** The underlying MCP transport. */
   transport: McpTransport
+  /** The tools of the mounted view, as the host lists and calls them. */
+  appTools: AppToolRegistry
   /** Destroy the app and clean up. */
   destroy: () => void
 }
@@ -128,10 +132,15 @@ export async function app(options?: AppOptions): Promise<PrefabApp> {
   let bridge: Bridge | undefined
   let hostContext: HostContext = { capabilities: {} }
 
+  const appTools = new AppToolRegistry(() => bridge?.notifyToolListChanged())
+
   if (useBridge) {
     bridge = new Bridge(options?.hostOrigin)
     bridge.connect()
-    hostContext = await bridge.initialize(options?.capabilities ?? { toolInput: true })
+    bridge.serve('tools/list', () => ({ tools: appTools.list() }))
+    bridge.serve('tools/call', (params, signal) => appTools.call(optionalString(params.name) ?? '', params.arguments ?? {}, { signal }))
+    const capabilities = options?.capabilities ?? { toolInput: true }
+    hostContext = await bridge.initialize({ ...capabilities, tools: capabilities.tools ?? { listChanged: true } })
     transport = bridge.createTransport()
   } else if (options?.transport) {
     transport = createHttpTransport(options.transport)
@@ -256,6 +265,7 @@ export async function app(options?: AppOptions): Promise<PrefabApp> {
       const root = resolveTarget(target)
       return PrefabRenderer.mount(root, data, {
         transport,
+        appTools,
         ...opts,
       })
     },
@@ -282,7 +292,11 @@ export async function app(options?: AppOptions): Promise<PrefabApp> {
     capabilities: hostContext.capabilities,
     theme: hostContext.theme,
     transport,
-    destroy: () => bridge?.disconnect(),
+    appTools,
+    destroy: () => {
+      appTools.clear()
+      bridge?.disconnect()
+    },
   }
 
   return api
