@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/classes/InactiveAppToolError.md
 
 # Class: InactiveAppToolError
 
-Defined in: [renderer/tools/registry.ts:42](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L42)
+Defined in: [renderer/tools/registry.ts:42](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L42)
 
 ## Extends
 
@@ -19,7 +19,7 @@ Defined in: [renderer/tools/registry.ts:42](https://github.com/Max-Health-Inc/pr
 new InactiveAppToolError(): InactiveAppToolError;
 ```
 
-Defined in: [renderer/tools/registry.ts:43](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L43)
+Defined in: [renderer/tools/registry.ts:43](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L43)
 
 #### Returns
 

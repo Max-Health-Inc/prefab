@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/UpdateContext.md
 
 # Class: UpdateContext
 
-Defined in: [actions/mcp.ts:66](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L66)
+Defined in: [actions/mcp.ts:66](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L66)
 
 Replace what this view has told the model, without starting a turn (MCP Apps `ui/update-model-context`).
 
@@ -21,7 +21,7 @@ Replace what this view has told the model, without starting a turn (MCP Apps `ui
 new UpdateContext(opts): UpdateContext;
 ```
 
-Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L67)
+Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L67)
 
 #### Parameters
 
@@ -41,7 +41,7 @@ Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/27
 readonly opts: UpdateContextOpts;
 ```
 
-Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L67)
+Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L67)
 
 ## Methods
 
@@ -51,7 +51,7 @@ Defined in: [actions/mcp.ts:67](https://github.com/Max-Health-Inc/prefab/blob/27
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:69](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L69)
+Defined in: [actions/mcp.ts:69](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L69)
 
 #### Returns
 

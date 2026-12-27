@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/Logger.md
 
 # Interface: Logger
 
-Defined in: [core/logger.ts:28](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L28)
+Defined in: [core/logger.ts:28](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L28)
 
 ## Methods
 
@@ -15,7 +15,7 @@ Defined in: [core/logger.ts:28](https://github.com/Max-Health-Inc/prefab/blob/27
 error(message, ...args): void;
 ```
 
-Defined in: [core/logger.ts:29](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L29)
+Defined in: [core/logger.ts:29](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L29)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [core/logger.ts:29](https://github.com/Max-Health-Inc/prefab/blob/27
 warn(message, ...args): void;
 ```
 
-Defined in: [core/logger.ts:30](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L30)
+Defined in: [core/logger.ts:30](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L30)
 
 #### Parameters
 
@@ -57,7 +57,7 @@ Defined in: [core/logger.ts:30](https://github.com/Max-Health-Inc/prefab/blob/27
 info(message, ...args): void;
 ```
 
-Defined in: [core/logger.ts:31](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L31)
+Defined in: [core/logger.ts:31](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L31)
 
 #### Parameters
 
@@ -78,7 +78,7 @@ Defined in: [core/logger.ts:31](https://github.com/Max-Health-Inc/prefab/blob/27
 debug(message, ...args): void;
 ```
 
-Defined in: [core/logger.ts:32](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L32)
+Defined in: [core/logger.ts:32](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L32)
 
 #### Parameters
 

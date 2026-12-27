@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpDisplayResult.md
 type McpDisplayResult<S> = McpToolResult<S> & object;
 ```
 
-Defined in: [mcp/types.ts:61](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L61)
+Defined in: [mcp/types.ts:61](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L61)
 
 A tool result whose `structuredContent` is always present, as every prefab display helper returns.
 

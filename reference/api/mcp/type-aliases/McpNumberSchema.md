@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpNumberSchema.md
 type McpNumberSchema = object;
 ```
 
-Defined in: [mcp/types.ts:100](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L100)
+Defined in: [mcp/types.ts:100](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L100)
 
 ## Properties
 
@@ -19,7 +19,7 @@ Defined in: [mcp/types.ts:100](https://github.com/Max-Health-Inc/prefab/blob/277
 type: "number" | "integer";
 ```
 
-Defined in: [mcp/types.ts:101](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L101)
+Defined in: [mcp/types.ts:101](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L101)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [mcp/types.ts:101](https://github.com/Max-Health-Inc/prefab/blob/277
 optional title?: string;
 ```
 
-Defined in: [mcp/types.ts:102](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L102)
+Defined in: [mcp/types.ts:102](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L102)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [mcp/types.ts:102](https://github.com/Max-Health-Inc/prefab/blob/277
 optional description?: string;
 ```
 
-Defined in: [mcp/types.ts:103](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L103)
+Defined in: [mcp/types.ts:103](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L103)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [mcp/types.ts:103](https://github.com/Max-Health-Inc/prefab/blob/277
 optional minimum?: number;
 ```
 
-Defined in: [mcp/types.ts:104](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L104)
+Defined in: [mcp/types.ts:104](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L104)
 
 ***
 
@@ -59,7 +59,7 @@ Defined in: [mcp/types.ts:104](https://github.com/Max-Health-Inc/prefab/blob/277
 optional maximum?: number;
 ```
 
-Defined in: [mcp/types.ts:105](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L105)
+Defined in: [mcp/types.ts:105](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L105)
 
 ***
 
@@ -69,4 +69,4 @@ Defined in: [mcp/types.ts:105](https://github.com/Max-Health-Inc/prefab/blob/277
 optional default?: number;
 ```
 
-Defined in: [mcp/types.ts:106](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L106)
+Defined in: [mcp/types.ts:106](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L106)

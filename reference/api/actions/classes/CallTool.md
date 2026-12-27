@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/CallTool.md
 
 # Class: CallTool
 
-Defined in: [actions/mcp.ts:28](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L28)
+Defined in: [actions/mcp.ts:28](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L28)
 
 Invoke an MCP tool from the UI.
 Used in Form.onSubmit or Button.onClick to call backend tools.
@@ -26,7 +26,7 @@ ToolGateway as one call to the gateway tool.
 new CallTool(tool, opts?): CallTool;
 ```
 
-Defined in: [actions/mcp.ts:29](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L29)
+Defined in: [actions/mcp.ts:29](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L29)
 
 #### Parameters
 
@@ -47,7 +47,7 @@ Defined in: [actions/mcp.ts:29](https://github.com/Max-Health-Inc/prefab/blob/27
 readonly tool: ToolRef;
 ```
 
-Defined in: [actions/mcp.ts:30](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L30)
+Defined in: [actions/mcp.ts:30](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L30)
 
 ## Methods
 
@@ -57,7 +57,7 @@ Defined in: [actions/mcp.ts:30](https://github.com/Max-Health-Inc/prefab/blob/27
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:34](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L34)
+Defined in: [actions/mcp.ts:34](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/mcp.ts#L34)
 
 #### Returns
 

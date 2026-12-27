@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/functions/formSchema.md
 function formSchema(fields): McpRestrictedSchema;
 ```
 
-Defined in: [mcp/input-required.ts:135](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/input-required.ts#L135)
+Defined in: [mcp/input-required.ts:135](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/input-required.ts#L135)
 
 Derive the restricted elicitation schema from form fields.
 

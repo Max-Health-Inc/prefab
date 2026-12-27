@@ -9,7 +9,7 @@ url: /prefab/reference/api/renderer/functions/isDisplayMode.md
 function isDisplayMode(value): value is "inline" | "fullscreen" | "pip";
 ```
 
-Defined in: [core/display-mode.ts:9](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/display-mode.ts#L9)
+Defined in: [core/display-mode.ts:9](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/display-mode.ts#L9)
 
 ## Parameters
 

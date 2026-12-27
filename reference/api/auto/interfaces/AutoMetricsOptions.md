@@ -5,7 +5,7 @@ url: /prefab/reference/api/auto/interfaces/AutoMetricsOptions.md
 
 # Interface: AutoMetricsOptions
 
-Defined in: [auto/metrics.ts:31](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/metrics.ts#L31)
+Defined in: [auto/metrics.ts:31](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/metrics.ts#L31)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [auto/metrics.ts:31](https://github.com/Max-Health-Inc/prefab/blob/2
 optional title?: string;
 ```
 
-Defined in: [auto/metrics.ts:33](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/metrics.ts#L33)
+Defined in: [auto/metrics.ts:33](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/metrics.ts#L33)
 
 Dashboard heading.
 
@@ -27,7 +27,7 @@ Dashboard heading.
 optional subtitle?: string;
 ```
 
-Defined in: [auto/metrics.ts:35](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/metrics.ts#L35)
+Defined in: [auto/metrics.ts:35](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/metrics.ts#L35)
 
 Optional subtitle.
 
@@ -39,6 +39,6 @@ Optional subtitle.
 optional columns?: number;
 ```
 
-Defined in: [auto/metrics.ts:37](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/metrics.ts#L37)
+Defined in: [auto/metrics.ts:37](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/metrics.ts#L37)
 
 Number of grid columns. Default 4.

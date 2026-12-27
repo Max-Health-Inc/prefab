@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/BridgeMessage.md
 
 # Interface: BridgeMessage\<T>
 
-Defined in: [renderer/host-context.ts:4](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L4)
+Defined in: [renderer/host-context.ts:4](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L4)
 
 ## Type Parameters
 
@@ -21,7 +21,7 @@ Defined in: [renderer/host-context.ts:4](https://github.com/Max-Health-Inc/prefa
 type: T;
 ```
 
-Defined in: [renderer/host-context.ts:5](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L5)
+Defined in: [renderer/host-context.ts:5](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L5)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [renderer/host-context.ts:5](https://github.com/Max-Health-Inc/prefa
 optional id?: string;
 ```
 
-Defined in: [renderer/host-context.ts:6](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L6)
+Defined in: [renderer/host-context.ts:6](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L6)
 
 ***
 
@@ -41,4 +41,4 @@ Defined in: [renderer/host-context.ts:6](https://github.com/Max-Health-Inc/prefa
 optional payload?: Record<string, unknown>;
 ```
 
-Defined in: [renderer/host-context.ts:7](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L7)
+Defined in: [renderer/host-context.ts:7](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L7)

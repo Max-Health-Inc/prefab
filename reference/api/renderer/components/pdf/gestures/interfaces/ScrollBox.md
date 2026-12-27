@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/components/pdf/gestures/interfaces/ScrollBox
 
 # Interface: ScrollBox
 
-Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L87)
+Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L87)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Heal
 scrollWidth: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L87)
+Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L87)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Heal
 scrollHeight: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L87)
+Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L87)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Heal
 clientWidth: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L87)
+Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L87)
 
 ***
 
@@ -45,4 +45,4 @@ Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Heal
 clientHeight: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L87)
+Defined in: [renderer/components/pdf/gestures.ts:87](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L87)

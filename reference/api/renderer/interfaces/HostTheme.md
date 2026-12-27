@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/HostTheme.md
 
 # Interface: HostTheme
 
-Defined in: [renderer/host-context.ts:36](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L36)
+Defined in: [renderer/host-context.ts:36](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L36)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/host-context.ts:36](https://github.com/Max-Health-Inc/pref
 optional variables?: Record<string, string>;
 ```
 
-Defined in: [renderer/host-context.ts:37](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L37)
+Defined in: [renderer/host-context.ts:37](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L37)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [renderer/host-context.ts:37](https://github.com/Max-Health-Inc/pref
 optional colorScheme?: "light" | "dark" | "auto";
 ```
 
-Defined in: [renderer/host-context.ts:38](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L38)
+Defined in: [renderer/host-context.ts:38](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L38)
 
 ***
 
@@ -35,4 +35,4 @@ Defined in: [renderer/host-context.ts:38](https://github.com/Max-Health-Inc/pref
 optional fontCss?: string;
 ```
 
-Defined in: [renderer/host-context.ts:40](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/host-context.ts#L40)
+Defined in: [renderer/host-context.ts:40](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/host-context.ts#L40)

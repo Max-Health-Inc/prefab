@@ -9,7 +9,7 @@ url: /prefab/reference/api/auto/functions/statusColor.md
 function statusColor(status): string;
 ```
 
-Defined in: [auto/status.ts:84](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/status.ts#L84)
+Defined in: [auto/status.ts:84](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/status.ts#L84)
 
 The theme color for a status, so dots and badges for the same status agree.
 

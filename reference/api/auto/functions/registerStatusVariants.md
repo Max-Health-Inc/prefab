@@ -9,7 +9,7 @@ url: /prefab/reference/api/auto/functions/registerStatusVariants.md
 function registerStatusVariants(mappings): void;
 ```
 
-Defined in: [auto/status.ts:62](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/status.ts#L62)
+Defined in: [auto/status.ts:62](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/status.ts#L62)
 
 Register additional status→variant mappings.
 

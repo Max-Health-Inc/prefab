@@ -23,6 +23,6 @@ type DownloadContent =
 };
 ```
 
-Defined in: [renderer/mcp/host-files.ts:13](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/mcp/host-files.ts#L13)
+Defined in: [renderer/mcp/host-files.ts:13](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/mcp/host-files.ts#L13)
 
 One `ui/download-file` content block: an embedded base64 resource or a link the host fetches.

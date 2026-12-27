@@ -5,7 +5,7 @@ url: /prefab/reference/api/mcp/interfaces/VsCodeTokenSource.md
 
 # Interface: VsCodeTokenSource
 
-Defined in: [mcp/theme-bridge.ts:7](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/theme-bridge.ts#L7)
+Defined in: [mcp/theme-bridge.ts:7](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/theme-bridge.ts#L7)
 
 How one prefab token is sourced from the VS Code webview.
 
@@ -17,7 +17,7 @@ How one prefab token is sourced from the VS Code webview.
 vscode: string;
 ```
 
-Defined in: [mcp/theme-bridge.ts:9](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/theme-bridge.ts#L9)
+Defined in: [mcp/theme-bridge.ts:9](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/theme-bridge.ts#L9)
 
 VS Code webview variable supplying the value.
 
@@ -29,7 +29,7 @@ VS Code webview variable supplying the value.
 light: string;
 ```
 
-Defined in: [mcp/theme-bridge.ts:11](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/theme-bridge.ts#L11)
+Defined in: [mcp/theme-bridge.ts:11](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/theme-bridge.ts#L11)
 
 Static fallback when VS Code does not define it (light scheme).
 
@@ -41,6 +41,6 @@ Static fallback when VS Code does not define it (light scheme).
 optional dark?: string;
 ```
 
-Defined in: [mcp/theme-bridge.ts:13](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/theme-bridge.ts#L13)
+Defined in: [mcp/theme-bridge.ts:13](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/theme-bridge.ts#L13)
 
 Dark-scheme fallback. Omitted for scheme-independent tokens (fonts).

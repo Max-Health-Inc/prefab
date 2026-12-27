@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/PopState.md
 
 # Class: PopState
 
-Defined in: [actions/client.ts:68](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L68)
+Defined in: [actions/client.ts:68](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L68)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new PopState(key, index): PopState;
 ```
 
-Defined in: [actions/client.ts:69](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L69)
+Defined in: [actions/client.ts:69](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L69)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:69](https://github.com/Max-Health-Inc/prefab/blob
 readonly key: string;
 ```
 
-Defined in: [actions/client.ts:70](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L70)
+Defined in: [actions/client.ts:70](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L70)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [actions/client.ts:70](https://github.com/Max-Health-Inc/prefab/blob
 readonly index: string | number;
 ```
 
-Defined in: [actions/client.ts:71](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L71)
+Defined in: [actions/client.ts:71](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L71)
 
 ## Methods
 
@@ -62,7 +62,7 @@ Defined in: [actions/client.ts:71](https://github.com/Max-Health-Inc/prefab/blob
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:74](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L74)
+Defined in: [actions/client.ts:74](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L74)
 
 #### Returns
 

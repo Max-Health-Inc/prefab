@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/ShowToast.md
 
 # Class: ShowToast
 
-Defined in: [actions/client.ts:89](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L89)
+Defined in: [actions/client.ts:89](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L89)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new ShowToast(message, opts?): ShowToast;
 ```
 
-Defined in: [actions/client.ts:90](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L90)
+Defined in: [actions/client.ts:90](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L90)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:90](https://github.com/Max-Health-Inc/prefab/blob
 readonly message: string;
 ```
 
-Defined in: [actions/client.ts:91](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L91)
+Defined in: [actions/client.ts:91](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L91)
 
 ## Methods
 
@@ -52,7 +52,7 @@ Defined in: [actions/client.ts:91](https://github.com/Max-Health-Inc/prefab/blob
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:95](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L95)
+Defined in: [actions/client.ts:95](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L95)
 
 #### Returns
 

@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/interfaces/AppToolName.md
 
 # Interface: AppToolName
 
-Defined in: [actions/app-tool.ts:11](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L11)
+Defined in: [actions/app-tool.ts:11](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/app-tool.ts#L11)
 
 A tool definition whose final name is known only at serialization (an `AppTool`).
 
@@ -17,7 +17,7 @@ A tool definition whose final name is known only at serialization (an `AppTool`)
 resolveName(): string;
 ```
 
-Defined in: [actions/app-tool.ts:12](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L12)
+Defined in: [actions/app-tool.ts:12](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/app-tool.ts#L12)
 
 #### Returns
 

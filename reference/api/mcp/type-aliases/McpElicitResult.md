@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpElicitResult.md
 type McpElicitResult = object;
 ```
 
-Defined in: [mcp/types.ts:176](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L176)
+Defined in: [mcp/types.ts:176](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L176)
 
 What the client sends back for one request, keyed the same way.
 
@@ -21,7 +21,7 @@ What the client sends back for one request, keyed the same way.
 action: "accept" | "decline" | "cancel";
 ```
 
-Defined in: [mcp/types.ts:177](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L177)
+Defined in: [mcp/types.ts:177](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L177)
 
 ***
 
@@ -31,4 +31,4 @@ Defined in: [mcp/types.ts:177](https://github.com/Max-Health-Inc/prefab/blob/277
 optional content?: Record<string, string | number | boolean | string[]>;
 ```
 
-Defined in: [mcp/types.ts:178](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L178)
+Defined in: [mcp/types.ts:178](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L178)

@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/CallHandler.md
 
 # Class: CallHandler
 
-Defined in: [actions/client.ts:215](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L215)
+Defined in: [actions/client.ts:215](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L215)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new CallHandler(handler, opts?): CallHandler;
 ```
 
-Defined in: [actions/client.ts:216](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L216)
+Defined in: [actions/client.ts:216](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L216)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:216](https://github.com/Max-Health-Inc/prefab/blo
 readonly handler: string;
 ```
 
-Defined in: [actions/client.ts:217](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L217)
+Defined in: [actions/client.ts:217](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L217)
 
 ## Methods
 
@@ -52,7 +52,7 @@ Defined in: [actions/client.ts:217](https://github.com/Max-Health-Inc/prefab/blo
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:221](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L221)
+Defined in: [actions/client.ts:221](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/client.ts#L221)
 
 #### Returns
 

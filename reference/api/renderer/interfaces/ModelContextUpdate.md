@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/ModelContextUpdate.md
 
 # Interface: ModelContextUpdate
 
-Defined in: [renderer/actions.ts:40](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L40)
+Defined in: [renderer/actions.ts:40](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/actions.ts#L40)
 
 What the host adds to the model's context for its next turn (MCP Apps `ui/update-model-context`).
 
@@ -17,7 +17,7 @@ What the host adds to the model's context for its next turn (MCP Apps `ui/update
 optional content?: object[];
 ```
 
-Defined in: [renderer/actions.ts:42](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L42)
+Defined in: [renderer/actions.ts:42](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/actions.ts#L42)
 
 Text the model reads.
 
@@ -41,6 +41,6 @@ text: string;
 optional structuredContent?: Record<string, unknown>;
 ```
 
-Defined in: [renderer/actions.ts:44](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L44)
+Defined in: [renderer/actions.ts:44](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/actions.ts#L44)
 
 Machine-readable data for the host.

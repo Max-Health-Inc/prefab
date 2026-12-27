@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/classes/AppToolRegistry.md
 
 # Class: AppToolRegistry
 
-Defined in: [renderer/tools/registry.ts:83](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L83)
+Defined in: [renderer/tools/registry.ts:83](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L83)
 
 Runs app tools for `invokeAppTool` actions. Rejects with [InactiveAppToolError](InactiveAppToolError.md) once the view is replaced.
 
@@ -21,7 +21,7 @@ Runs app tools for `invokeAppTool` actions. Rejects with [InactiveAppToolError](
 new AppToolRegistry(onChange?): AppToolRegistry;
 ```
 
-Defined in: [renderer/tools/registry.ts:90](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L90)
+Defined in: [renderer/tools/registry.ts:90](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L90)
 
 `onChange` hears every change to the tool set, for `notifications/tools/list_changed`.
 
@@ -43,7 +43,7 @@ Defined in: [renderer/tools/registry.ts:90](https://github.com/Max-Health-Inc/pr
 list(): ToolDefinition[];
 ```
 
-Defined in: [renderer/tools/registry.ts:93](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L93)
+Defined in: [renderer/tools/registry.ts:93](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L93)
 
 The current tools, as `tools/list` answers them.
 
@@ -62,7 +62,7 @@ call(
 options?): Promise<ToolCallResult>;
 ```
 
-Defined in: [renderer/tools/registry.ts:100](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L100)
+Defined in: [renderer/tools/registry.ts:100](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L100)
 
 Run a tool after every invocation queued before it, as `tools/call` does. Never rejects.
 
@@ -89,7 +89,7 @@ invoke(
 options?): Promise<ToolCallResult>;
 ```
 
-Defined in: [renderer/tools/registry.ts:110](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L110)
+Defined in: [renderer/tools/registry.ts:110](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L110)
 
 #### Parameters
 
@@ -115,7 +115,7 @@ Defined in: [renderer/tools/registry.ts:110](https://github.com/Max-Health-Inc/p
 replace(raw, context): void;
 ```
 
-Defined in: [renderer/tools/registry.ts:119](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L119)
+Defined in: [renderer/tools/registry.ts:119](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L119)
 
 Install the tools of a newly mounted payload, dropping every earlier one. Invalid sets install nothing.
 
@@ -138,7 +138,7 @@ Install the tools of a newly mounted payload, dropping every earlier one. Invali
 clear(): void;
 ```
 
-Defined in: [renderer/tools/registry.ts:137](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L137)
+Defined in: [renderer/tools/registry.ts:137](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L137)
 
 Drop every tool and abort pending invocations, as unmounting does.
 

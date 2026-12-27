@@ -5,7 +5,7 @@ url: /prefab/reference/api/rx/classes/Signal.md
 
 # Class: Signal\<T>
 
-Defined in: [rx/signal.ts:24](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L24)
+Defined in: [rx/signal.ts:24](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L24)
 
 A state key with an initial value, usable wherever a prop takes an rx expression.
 
@@ -26,7 +26,7 @@ new Signal<T>(
 options?): Signal<T>;
 ```
 
-Defined in: [rx/signal.ts:29](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L29)
+Defined in: [rx/signal.ts:29](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L29)
 
 #### Parameters
 
@@ -48,7 +48,7 @@ Defined in: [rx/signal.ts:29](https://github.com/Max-Health-Inc/prefab/blob/2772
 readonly key: string;
 ```
 
-Defined in: [rx/signal.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L25)
+Defined in: [rx/signal.ts:25](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L25)
 
 ***
 
@@ -58,7 +58,7 @@ Defined in: [rx/signal.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772
 readonly initial: T;
 ```
 
-Defined in: [rx/signal.ts:26](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L26)
+Defined in: [rx/signal.ts:26](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L26)
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: [rx/signal.ts:26](https://github.com/Max-Health-Inc/prefab/blob/2772
 readonly optional options?: SignalOptions;
 ```
 
-Defined in: [rx/signal.ts:27](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L27)
+Defined in: [rx/signal.ts:27](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L27)
 
 ## Methods
 
@@ -78,7 +78,7 @@ Defined in: [rx/signal.ts:27](https://github.com/Max-Health-Inc/prefab/blob/2772
 toRx(): Rx;
 ```
 
-Defined in: [rx/signal.ts:36](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L36)
+Defined in: [rx/signal.ts:36](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L36)
 
 Rx expression referencing this signal's value: `{{ key }}`
 
@@ -94,7 +94,7 @@ Rx expression referencing this signal's value: `{{ key }}`
 toString(): string;
 ```
 
-Defined in: [rx/signal.ts:41](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L41)
+Defined in: [rx/signal.ts:41](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L41)
 
 Serialize to the rx template string
 
@@ -110,7 +110,7 @@ Serialize to the rx template string
 toJSON(): string;
 ```
 
-Defined in: [rx/signal.ts:45](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L45)
+Defined in: [rx/signal.ts:45](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L45)
 
 #### Returns
 
@@ -124,7 +124,7 @@ Defined in: [rx/signal.ts:45](https://github.com/Max-Health-Inc/prefab/blob/2772
 toState(): Record<string, T>;
 ```
 
-Defined in: [rx/signal.ts:50](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L50)
+Defined in: [rx/signal.ts:50](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/rx/signal.ts#L50)
 
 State entry for PrefabApp: `{ key: initial }`
 

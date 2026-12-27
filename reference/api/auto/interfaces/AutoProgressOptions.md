@@ -5,7 +5,7 @@ url: /prefab/reference/api/auto/interfaces/AutoProgressOptions.md
 
 # Interface: AutoProgressOptions
 
-Defined in: [auto/progress.ts:30](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/progress.ts#L30)
+Defined in: [auto/progress.ts:30](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/progress.ts#L30)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [auto/progress.ts:30](https://github.com/Max-Health-Inc/prefab/blob/
 optional title?: string;
 ```
 
-Defined in: [auto/progress.ts:32](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/progress.ts#L32)
+Defined in: [auto/progress.ts:32](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/progress.ts#L32)
 
 Progress tracker heading.
 
@@ -27,6 +27,6 @@ Progress tracker heading.
 optional subtitle?: string;
 ```
 
-Defined in: [auto/progress.ts:34](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/auto/progress.ts#L34)
+Defined in: [auto/progress.ts:34](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/auto/progress.ts#L34)
 
 Optional subtitle.

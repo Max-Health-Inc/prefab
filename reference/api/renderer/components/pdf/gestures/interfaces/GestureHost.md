@@ -6,7 +6,7 @@ url: >-
 
 # Interface: GestureHost
 
-Defined in: [renderer/components/pdf/gestures.ts:93](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L93)
+Defined in: [renderer/components/pdf/gestures.ts:93](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L93)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [renderer/components/pdf/gestures.ts:93](https://github.com/Max-Heal
 canvas: () => HTMLElement;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:95](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L95)
+Defined in: [renderer/components/pdf/gestures.ts:95](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L95)
 
 The canvas currently on screen.
 
@@ -32,7 +32,7 @@ The canvas currently on screen.
 renderedScale: () => number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:97](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L97)
+Defined in: [renderer/components/pdf/gestures.ts:97](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L97)
 
 The scale that canvas was drawn at.
 
@@ -48,7 +48,7 @@ The scale that canvas was drawn at.
 preview: (scale) => void;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:99](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L99)
+Defined in: [renderer/components/pdf/gestures.ts:99](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L99)
 
 Show `scale` in the toolbar while a gesture previews it.
 
@@ -70,7 +70,7 @@ Show `scale` in the toolbar while a gesture previews it.
 zoomTo: (scale, anchor) => void;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:101](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L101)
+Defined in: [renderer/components/pdf/gestures.ts:101](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L101)
 
 Re-render at `scale`, then scroll so the anchor stays put.
 
@@ -93,7 +93,7 @@ Re-render at `scale`, then scroll so the anchor stays put.
 doubleTap: (anchor) => void;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:103](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L103)
+Defined in: [renderer/components/pdf/gestures.ts:103](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L103)
 
 Double-click or double-tap at the anchor.
 
@@ -115,7 +115,7 @@ Double-click or double-tap at the anchor.
 command: (cmd) => void;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:105](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L105)
+Defined in: [renderer/components/pdf/gestures.ts:105](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L105)
 
 Keyboard commands other than panning and stepped zoom.
 

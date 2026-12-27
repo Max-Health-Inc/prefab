@@ -9,6 +9,6 @@ url: /prefab/reference/api/mcp/variables/A2UI_RESOURCE_URI.md
 const A2UI_RESOURCE_URI: "a2ui://prefab/surface";
 ```
 
-Defined in: [mcp/a2ui.ts:26](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/a2ui.ts#L26)
+Defined in: [mcp/a2ui.ts:26](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/a2ui.ts#L26)
 
 Default URI for a server that serves a single A2UI surface.

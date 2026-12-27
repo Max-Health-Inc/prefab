@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/components/pdf/gestures/interfaces/Tap.md
 
 # Interface: Tap
 
-Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L25)
+Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L25)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Heal
 x: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L25)
+Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L25)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Heal
 y: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L25)
+Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L25)
 
 ***
 
@@ -35,4 +35,4 @@ Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Heal
 time: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L25)
+Defined in: [renderer/components/pdf/gestures.ts:25](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L25)

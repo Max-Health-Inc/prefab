@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpCacheHint.md
 type McpCacheHint = object;
 ```
 
-Defined in: [mcp/types.ts:69](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L69)
+Defined in: [mcp/types.ts:69](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L69)
 
 Cache fields of cacheable results (SEP-2549). The result's own values beat a server hint; with neither, nothing is cached.
 
@@ -21,7 +21,7 @@ Cache fields of cacheable results (SEP-2549). The result's own values beat a ser
 optional ttlMs?: number;
 ```
 
-Defined in: [mcp/types.ts:71](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L71)
+Defined in: [mcp/types.ts:71](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L71)
 
 Cache lifetime in milliseconds. Must be a non-negative safe integer.
 
@@ -33,6 +33,6 @@ Cache lifetime in milliseconds. Must be a non-negative safe integer.
 optional cacheScope?: McpCacheScope;
 ```
 
-Defined in: [mcp/types.ts:73](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L73)
+Defined in: [mcp/types.ts:73](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L73)
 
 Whether shared caches may store the result.

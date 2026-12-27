@@ -9,7 +9,7 @@ url: /prefab/reference/api/renderer/functions/setLogLevel.md
 function setLogLevel(level): void;
 ```
 
-Defined in: [core/logger.ts:18](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L18)
+Defined in: [core/logger.ts:18](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L18)
 
 ## Parameters
 

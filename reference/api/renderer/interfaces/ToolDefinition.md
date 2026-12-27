@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/ToolDefinition.md
 
 # Interface: ToolDefinition
 
-Defined in: [renderer/tools/registry.ts:17](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L17)
+Defined in: [renderer/tools/registry.ts:17](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L17)
 
 A tool as `tools/list` describes it (the core MCP `Tool` shape).
 
@@ -17,7 +17,7 @@ A tool as `tools/list` describes it (the core MCP `Tool` shape).
 name: string;
 ```
 
-Defined in: [renderer/tools/registry.ts:18](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L18)
+Defined in: [renderer/tools/registry.ts:18](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L18)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: [renderer/tools/registry.ts:18](https://github.com/Max-Health-Inc/pr
 optional description?: string;
 ```
 
-Defined in: [renderer/tools/registry.ts:19](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L19)
+Defined in: [renderer/tools/registry.ts:19](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L19)
 
 ***
 
@@ -37,4 +37,4 @@ Defined in: [renderer/tools/registry.ts:19](https://github.com/Max-Health-Inc/pr
 inputSchema: Record<string, unknown>;
 ```
 
-Defined in: [renderer/tools/registry.ts:20](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/registry.ts#L20)
+Defined in: [renderer/tools/registry.ts:20](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/tools/registry.ts#L20)

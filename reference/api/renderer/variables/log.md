@@ -9,6 +9,6 @@ url: /prefab/reference/api/renderer/variables/log.md
 const log: Logger;
 ```
 
-Defined in: [core/logger.ts:55](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/core/logger.ts#L55)
+Defined in: [core/logger.ts:55](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/core/logger.ts#L55)
 
 Default unscoped logger — `[prefab] …`.

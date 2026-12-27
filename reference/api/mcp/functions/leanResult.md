@@ -9,10 +9,10 @@ url: /prefab/reference/api/mcp/functions/leanResult.md
 function leanResult(wire, options): McpToolResult<Record<string, unknown>>;
 ```
 
-Defined in: [mcp/result.ts:44](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/result.ts#L44)
+Defined in: [mcp/result.ts:44](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/result.ts#L44)
 
-A lean view result: the model reads `summary` (or the JSON of `facts`), hosts that read `structuredContent` get `facts`,
-and the view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context.
+A lean view result: `content` holds `summary` and the serialized `facts`, `structuredContent` holds `facts`, and the
+view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context.
 
 ## Parameters
 

@@ -14,4 +14,4 @@ type McpPrimitiveSchema =
   | McpMultiEnumSchema;
 ```
 
-Defined in: [mcp/types.ts:136](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L136)
+Defined in: [mcp/types.ts:136](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L136)

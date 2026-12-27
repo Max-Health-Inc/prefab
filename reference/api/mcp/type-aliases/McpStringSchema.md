@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpStringSchema.md
 type McpStringSchema = object;
 ```
 
-Defined in: [mcp/types.ts:90](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L90)
+Defined in: [mcp/types.ts:90](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L90)
 
 A flat elicitation property schema, for [McpInputRequiredResult](McpInputRequiredResult.md) (Multi Round-Trip, revision 2026-07-28).
 
@@ -21,7 +21,7 @@ A flat elicitation property schema, for [McpInputRequiredResult](McpInputRequire
 type: "string";
 ```
 
-Defined in: [mcp/types.ts:91](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L91)
+Defined in: [mcp/types.ts:91](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L91)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [mcp/types.ts:91](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional title?: string;
 ```
 
-Defined in: [mcp/types.ts:92](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L92)
+Defined in: [mcp/types.ts:92](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L92)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [mcp/types.ts:92](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional description?: string;
 ```
 
-Defined in: [mcp/types.ts:93](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L93)
+Defined in: [mcp/types.ts:93](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L93)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: [mcp/types.ts:93](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional minLength?: number;
 ```
 
-Defined in: [mcp/types.ts:94](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L94)
+Defined in: [mcp/types.ts:94](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L94)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [mcp/types.ts:94](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional maxLength?: number;
 ```
 
-Defined in: [mcp/types.ts:95](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L95)
+Defined in: [mcp/types.ts:95](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L95)
 
 ***
 
@@ -71,7 +71,7 @@ Defined in: [mcp/types.ts:95](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional format?: "email" | "uri" | "date" | "date-time";
 ```
 
-Defined in: [mcp/types.ts:96](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L96)
+Defined in: [mcp/types.ts:96](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L96)
 
 ***
 
@@ -81,4 +81,4 @@ Defined in: [mcp/types.ts:96](https://github.com/Max-Health-Inc/prefab/blob/2772
 optional default?: string;
 ```
 
-Defined in: [mcp/types.ts:97](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L97)
+Defined in: [mcp/types.ts:97](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/mcp/types.ts#L97)

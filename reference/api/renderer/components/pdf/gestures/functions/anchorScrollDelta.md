@@ -13,7 +13,7 @@ function anchorScrollDelta(
    scale): Point;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:49](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L49)
+Defined in: [renderer/components/pdf/gestures.ts:49](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/renderer/components/pdf/gestures.ts#L49)
 
 The scroll offset that puts the anchor's page point back under its client point once the canvas is drawn at `scale`.
 

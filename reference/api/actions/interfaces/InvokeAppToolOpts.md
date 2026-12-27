@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/interfaces/InvokeAppToolOpts.md
 
 # Interface: InvokeAppToolOpts
 
-Defined in: [actions/app-tool.ts:15](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L15)
+Defined in: [actions/app-tool.ts:15](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/app-tool.ts#L15)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [actions/app-tool.ts:15](https://github.com/Max-Health-Inc/prefab/bl
 optional onSuccess?: Action | Action[];
 ```
 
-Defined in: [actions/app-tool.ts:16](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L16)
+Defined in: [actions/app-tool.ts:16](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/app-tool.ts#L16)
 
 ***
 
@@ -25,4 +25,4 @@ Defined in: [actions/app-tool.ts:16](https://github.com/Max-Health-Inc/prefab/bl
 optional onError?: Action | Action[];
 ```
 
-Defined in: [actions/app-tool.ts:17](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L17)
+Defined in: [actions/app-tool.ts:17](https://github.com/Max-Health-Inc/prefab/blob/089f807cd1af2397f94c9b2277ff75820c2bea6e/src/actions/app-tool.ts#L17)
