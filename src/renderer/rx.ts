@@ -69,6 +69,16 @@ export function evaluateTemplate(
   })
 }
 
+/** A copy of `value` with every `{{ }}` string inside its arrays and objects evaluated; results are not evaluated again. */
+export function evaluateNested(value: unknown, store: Store, scope?: EvalScope): unknown {
+  if (isRxExpression(value)) return evaluateTemplate(value, store, scope)
+  if (Array.isArray(value)) return value.map(item => evaluateNested(item, store, scope))
+  if (!isRecord(value)) return value
+  const out: Record<string, unknown> = {}
+  for (const [key, item] of Object.entries(value)) out[key] = evaluateNested(item, store, scope)
+  return out
+}
+
 /**
  * Evaluate a raw expression string (without {{ }}).
  */

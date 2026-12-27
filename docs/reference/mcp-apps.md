@@ -466,6 +466,27 @@ window.prefab.registerComponent('Preview', (node, ctx) => {
 `content` is what the model reads; `structuredContent` is optional machine-readable data. Over
 the `prefab:*` protocol the same update travels as `prefab:update-context`.
 
+### Tools the view provides
+
+A view can expose its own tools, which the host lists and calls on the agent's behalf. The view
+declares `appCapabilities.tools` in `ui/initialize`, then answers host requests:
+
+```js
+// Host → View
+{ jsonrpc: '2.0', id: 7, method: 'tools/list', params: {} }
+{ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'increment', arguments: { amount: 1 } } }
+// View → Host
+{ jsonrpc: '2.0', id: 8, result: { content: [{ type: 'text', text: '{"count":1}' }], structuredContent: { count: 1 } } }
+{ jsonrpc: '2.0', method: 'notifications/tools/list_changed', params: {} }
+```
+
+`prefab.app()` and `renderer.auto.min.js` do this for you from the payload's `tools`: they
+advertise `{ tools: { listChanged: true } }` before any payload arrives, send
+`notifications/tools/list_changed` when a payload mounts or unmounts, and abort a call when the
+host sends `notifications/cancelled` for it. Failures return `isError: true`. Over the
+`prefab:*` protocol the requests are `prefab:tools-list` and `prefab:tools-call`, answered by
+`-response` messages with the same id. See [App Tools](/guide/app-tools).
+
 ## Working adapter — renderer HTML
 
 Two options for rendering `@maxhealth.tech/prefab` `$prefab` JSON

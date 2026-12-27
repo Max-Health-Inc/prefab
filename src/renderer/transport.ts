@@ -71,12 +71,11 @@ export function createHttpTransport(opts?: McpTransportOptions): McpTransport {
   }
 }
 
-/** No-op transport for standalone rendering without MCP. */
+/** Transport for standalone rendering without MCP: tool calls fail, so `onError` runs. */
 export function createNoopTransport(): McpTransport {
   return {
     callTool(name: string): Promise<unknown> {
-      log.warn(`No MCP transport: callTool('${name}') ignored`)
-      return Promise.resolve(null)
+      return Promise.reject(new Error(`Calling a server tool requires an MCP host connection (${name})`))
     },
     sendMessage(message: string): Promise<void> {
       log.warn(`No MCP transport: sendMessage ignored`, message)

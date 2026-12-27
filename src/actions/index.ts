@@ -4,6 +4,8 @@ export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, 
 export type { SetStateOpts, ShowToastOpts, ToastVariant, FetchOpts, OpenFilePickerOpts, CallHandlerOpts } from './client.js'
 export { CallTool, SendMessage, UpdateContext, RequestDisplayMode } from './mcp.js'
 export type { CallToolOpts } from './mcp.js'
+export { InvokeAppTool } from './app-tool.js'
+export type { InvokeAppToolOpts, AppToolName } from './app-tool.js'
 export type { DisplayMode } from '../core/display-mode.js'
 export { Subscribe, Unsubscribe } from './subscribe.js'
 export type { SubscribeOpts } from './subscribe.js'

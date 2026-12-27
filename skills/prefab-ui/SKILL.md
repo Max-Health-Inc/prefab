@@ -130,9 +130,19 @@ Use `"children"` for nesting. Use `"content"` for text content.
 { "action": "toolCall", "tool": "get_data", "arguments": { "id": "{{ selectedId }}" }, "resultKey": "data" }
 { "action": "openLink", "url": "https://example.com", "target": "_blank" }
 { "action": "fetch", "url": "/api/data", "method": "GET", "resultKey": "apiData" }
+{ "action": "invokeAppTool", "tool": "increment", "arguments": { "amount": 1 } }
 ```
 
-Multiple actions: use an array `[{ "action": "setState", ... }, { "action": "showToast", ... }]`
+Multiple actions: use an array `[{ "action": "setState", ... }, { "action": "showToast", ... }]`. The first one that fails stops the rest.
+
+## App Tools
+
+A top-level `tools` array exposes operations the model can call on the running view (MCP Apps `tools/list` / `tools/call`). Each needs `name`, an object `inputSchema` and a `result`; `actions` run with the arguments as `$event`:
+
+```json
+{ "name": "increment", "inputSchema": { "type": "object", "properties": { "amount": { "type": "integer" } }, "required": ["amount"] },
+  "actions": { "action": "setState", "key": "count", "value": "{{ count + $event.amount }}" }, "result": { "count": "{{ count }}" } }
+```
 
 ## Reactive Expressions
 

@@ -9,9 +9,10 @@
 import type { Store } from './state.js'
 import type { EvalScope } from './rx.js'
 import type { DispatchContext, McpTransport, ToastEvent, ActionJSON } from './actions.js'
+import type { AppToolInvoker } from './tools/registry.js'
 import { evaluateTemplate, isRxExpression } from './rx.js'
 import { log } from '../core/logger.js'
-import { dispatchActions, fireAndForget } from './actions.js'
+import { dispatchActions, fireAndForget, isCallbackKey } from './actions.js'
 import { toCamelCase } from '../core/component.js'
 import { stringifyValue } from '../core/stringify.js'
 import { isRecord, optionalString } from '../core/guards.js'
@@ -22,13 +23,16 @@ import { isActionValue, nodeList } from './node-guard.js'
 /**
  * Recursively normalise object keys from snake_case to camelCase.
  * Accepts both formats so the renderer works with TS and Python output.
- * Keys starting with '$' are left unchanged.
+ * Keys starting with '$' are left unchanged. Actions (`onClick`, ...) pass
+ * through as written: the dispatcher normalises their own keys, not their data.
  */
 export function normalizeNode(node: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(node)) {
     const key = k.startsWith('$') ? k : toCamelCase(k)
-    if (Array.isArray(v)) {
+    if (isCallbackKey(key)) {
+      result[key] = v
+    } else if (Array.isArray(v)) {
       result[key] = v.map((item: unknown) =>
         isRecord(item) ? normalizeNode(item) : item,
       )
@@ -74,6 +78,8 @@ export interface RenderContext {
   templates?: Record<string, ComponentNode[]>
   slots?: Record<string, ComponentNode[]>
   destroyRegistry?: DestroyRegistry
+  /** The app tools of this view, for `invokeAppTool`. */
+  appTools?: AppToolInvoker
 }
 
 /** Result of a render function that includes a cleanup callback. */
@@ -393,6 +399,7 @@ export function makeDispatchCtx(ctx: RenderContext): DispatchContext {
     rerender: ctx.rerender,
     onToast: ctx.onToast,
     remount: ctx.remount,
+    appTools: ctx.appTools,
   }
 }
 

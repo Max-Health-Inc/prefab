@@ -144,6 +144,7 @@ export default defineConfig({
             { text: 'A2UI', link: '/guide/a2ui' },
             { text: 'Browser Renderer', link: '/guide/renderer' },
             { text: 'PostMessage Bridge', link: '/guide/bridge' },
+            { text: 'App Tools', link: '/guide/app-tools' },
           ],
         },
       ],

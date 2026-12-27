@@ -29,6 +29,8 @@ Button('Save & Notify', {
 })
 ```
 
+A tool resolver passed to `toJSON()` can address `CallTool` by the registered server function instead of its name, and route every call through one dispatcher tool. `InvokeAppTool` (usually `appTool.invoke(args)`) runs one of the view's own [app tools](/guide/app-tools). In a list, the first action that fails stops the rest.
+
 ## Validation and focus
 
 A `Field` with `invalid` marks its controls with `aria-invalid`, links them to its `FieldError` messages through `aria-describedby`, and shows those messages only while it is invalid. `disabled` on a `Field` disables every control inside it. After showing an error, `Focus` moves keyboard focus to the control that needs attention; give that control an `id`:
