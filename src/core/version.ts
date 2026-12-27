@@ -5,4 +5,4 @@ export const VERSION = '0.3.28'
 export const PROTOCOL_VERSION = '0.3'
 
 /** `_meta` key of a lean tool result that carries the view for the renderer while the model reads only `content`. */
-export const PREFAB_VIEW_META_KEY = 'prefab/view'
+export const PREFAB_VIEW_META_KEY = 'tech.maxhealth.prefab/view'

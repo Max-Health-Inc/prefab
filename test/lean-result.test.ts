@@ -33,6 +33,21 @@ describe('lean view results', () => {
     expect(result.content).toEqual([{ type: 'text', text: JSON.stringify(facts) }])
   })
 
+  it('also serializes the facts into a text block after the summary', () => {
+    const facts = { gameId: 'g1', turn: 'w' }
+    const result = bigApp(8).toMcpResult({ summary: 'White to move.', facts })
+    expect(result.content).toEqual([
+      { type: 'text', text: 'White to move.' },
+      { type: 'text', text: JSON.stringify(facts) },
+    ])
+    expect(result.structuredContent).toEqual(facts)
+  })
+
+  it('names its _meta key with a reverse-DNS prefix', () => {
+    expect(PREFAB_VIEW_META_KEY).toBe('tech.maxhealth.prefab/view')
+    expect(PREFAB_VIEW_META_KEY).toMatch(/^[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9])?)+\/[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$/)
+  })
+
   it('keeps what the model reads independent of the view size', () => {
     const small = bigApp(1).toMcpResult({ summary: 'ok', facts: { n: 1 } })
     const large = bigApp(500).toMcpResult({ summary: 'ok', facts: { n: 1 } })
