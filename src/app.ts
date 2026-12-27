@@ -76,6 +76,8 @@ export type PrefabWireFormat = {
   stylesheets?: string[]
   /** Forced color scheme, independent of OS preference (protocol 0.3). */
   mode?: ColorMode
+  /** BCP 47 language tag for number, currency, date and time pipes (protocol 0.3). */
+  locale?: string
   /** Custom pipe source code — hydrated by the renderer on mount. */
   pipes?: Record<string, string>
   /** Size hints for the host container. */
@@ -97,6 +99,8 @@ export interface PrefabAppOptions {
   scripts?: string[]
   /** Forced color scheme, independent of OS preference. */
   mode?: ColorMode
+  /** BCP 47 language tag, such as `es-CL`, for number, currency, date and time pipes. Defaults to `en-US`. */
+  locale?: string
   onMount?: Action | Action[]
   keyBindings?: Record<string, Action | Action[]>
   cssClass?: string
@@ -116,6 +120,7 @@ export class PrefabApp {
   readonly stylesheets?: string[]
   readonly scripts?: string[]
   readonly mode?: ColorMode
+  readonly locale?: string
   readonly onMount?: Action | Action[]
   readonly keyBindings?: Record<string, Action | Action[]>
   readonly cssClass?: string
@@ -139,6 +144,7 @@ export class PrefabApp {
     this.stylesheets = opts.stylesheets
     this.scripts = opts.scripts
     this.mode = opts.mode
+    this.locale = opts.locale
     this.onMount = opts.onMount
     this.keyBindings = opts.keyBindings
     this.cssClass = opts.cssClass
@@ -175,6 +181,7 @@ export class PrefabApp {
 
     if (this.stylesheets != null && this.stylesheets.length > 0) wire.stylesheets = this.stylesheets
     if (this.mode != null) wire.mode = this.mode
+    if (this.locale != null) wire.locale = this.locale
 
     if (this.defs) {
       wire.defs = {}

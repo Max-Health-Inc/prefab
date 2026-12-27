@@ -91,8 +91,16 @@ export function BlockQuote(content: RxStr, props?: ComponentProps): Component {
   return new TextComponent('BlockQuote', content, props)
 }
 
-export function Label(content: RxStr, props?: ComponentProps): Component {
-  return new TextComponent('Label', content, props)
+export interface LabelProps extends ComponentProps {
+  /** `id` of the control this label names. */
+  forId?: string
+}
+
+export function Label(content: RxStr, props?: LabelProps): Component {
+  const c = new TextComponent('Label', content, props)
+  const forId = props?.forId
+  if (forId !== undefined) c.getProps = () => ({ content: String(content), forId })
+  return c
 }
 
 // ── Link ─────────────────────────────────────────────────────────────────────

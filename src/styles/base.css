@@ -58,6 +58,7 @@
 }
 
 .pf-heading { margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.pf-heading, .pf-card-title, .pf-metric-value { font-family: var(--pf-display-font, inherit); }
 .pf-h1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 700; }
 .pf-h2 { font-size: 1.875rem; line-height: 2.25rem; }
 .pf-h3 { font-size: 1.5rem;  line-height: 2rem; }
@@ -90,7 +91,7 @@
   text-decoration: underline;
   text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
   text-underline-offset: 4px;
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
   transition: text-decoration-color 0.15s;
 }
 .pf-link:hover { text-decoration-color: currentColor; }
@@ -150,4 +151,4 @@
   box-shadow: 0 1px 0 var(--border);
 }
 
-.pf-app-root [role="button"]:not(button, .pf-expandable-row-summary) { cursor: pointer; }
+.pf-app-root [role="button"]:not(button, .pf-expandable-row-summary) { cursor: var(--pf-action-cursor, pointer); }

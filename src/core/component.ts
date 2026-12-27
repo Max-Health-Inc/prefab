@@ -69,6 +69,10 @@ export function serializeValue(v: unknown): unknown {
 export interface ComponentProps {
   id?: string
   cssClass?: RxStr
+  /** Accessible name, independent of visible text; form controls carry it on their native control. */
+  ariaLabel?: RxStr
+  /** Space-separated ids of the elements that name this component. */
+  ariaLabelledBy?: RxStr
   onClick?: Action | Action[]
   onMount?: Action | Action[]
 }
@@ -77,6 +81,8 @@ export class Component {
   readonly componentType: string
   id?: string
   cssClass?: RxStr
+  ariaLabel?: RxStr
+  ariaLabelledBy?: RxStr
   onClick?: Action | Action[]
   onMount?: Action | Action[]
 
@@ -84,6 +90,8 @@ export class Component {
     this.componentType = type
     if (props?.id) this.id = props.id
     if (props?.cssClass != null) this.cssClass = props.cssClass
+    if (props?.ariaLabel != null) this.ariaLabel = props.ariaLabel
+    if (props?.ariaLabelledBy != null) this.ariaLabelledBy = props.ariaLabelledBy
     if (props?.onClick) this.onClick = props.onClick
     if (props?.onMount) this.onMount = props.onMount
   }
@@ -98,6 +106,8 @@ export class Component {
 
     if (this.id) json.id = this.id
     if (this.cssClass != null) json.cssClass = typeof this.cssClass === 'string' ? this.cssClass : this.cssClass.toJSON()
+    if (this.ariaLabel != null) json.ariaLabel = String(this.ariaLabel)
+    if (this.ariaLabelledBy != null) json.ariaLabelledBy = String(this.ariaLabelledBy)
     if (this.onClick) {
       json.onClick = Array.isArray(this.onClick)
         ? this.onClick.map(a => a.toJSON())

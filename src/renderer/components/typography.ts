@@ -21,7 +21,7 @@ export function registerTypographyComponents(): void {
   registerComponent('Small', (n, c) => renderStyled(n, c, 'small', 'pf-small'))
   registerComponent('Muted', (n, c) => renderStyled(n, c, 'p', 'pf-muted'))
   registerComponent('BlockQuote', (n, c) => renderStyled(n, c, 'blockquote', 'pf-blockquote'))
-  registerComponent('Label', (n, c) => renderStyled(n, c, 'label', 'pf-label'))
+  registerComponent('Label', renderLabel)
   registerComponent('Link', renderLink)
   registerComponent('Code', renderCode)
   registerComponent('Markdown', renderMarkdown)
@@ -57,6 +57,15 @@ function renderStyled(node: ComponentNode, ctx: RenderContext, tag: string, cls:
   e.className = cls
   e.textContent = resolveStr(node.content, ctx)
   return e
+}
+
+/** A label naming the control whose id is `forId`; upstream sends its text as `text`. */
+function renderLabel(node: ComponentNode, ctx: RenderContext): HTMLElement {
+  const label = document.createElement('label')
+  label.className = 'pf-label'
+  label.textContent = resolveStr(node.content ?? node.text, ctx)
+  if (node.forId != null) label.htmlFor = resolveStr(node.forId, ctx)
+  return label
 }
 
 /** Blocked URL schemes that can execute code. */

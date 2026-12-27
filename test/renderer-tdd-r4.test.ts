@@ -611,7 +611,7 @@ describe('Slot fallback behavior', () => {
 describe('Rx pipe filters', () => {
   test('number filter with precision', () => {
     const store = new Store({ val: 3.14159 })
-    expect(evaluateTemplate('{{ val | number:2 }}', store)).toBe(3.14)
+    expect(evaluateTemplate('{{ val | number:2 }}', store)).toBe('3.14')
   })
 
   test('compact filter', () => {

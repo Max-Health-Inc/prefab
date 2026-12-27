@@ -5,6 +5,7 @@
 import type { Action, ActionJSON } from './types.js'
 import { serializeCallbacks } from './types.js'
 import { serializeValue } from '../core/component.js'
+import type { Rx } from '../rx/rx.js'
 
 // ── SetState ─────────────────────────────────────────────────────────────────
 
@@ -105,6 +106,19 @@ export class ShowToast implements Action {
 export class CloseOverlay implements Action {
   toJSON(): ActionJSON {
     return { action: 'closeOverlay' }
+  }
+}
+
+// ── Focus ────────────────────────────────────────────────────────────────────
+
+/** Move keyboard focus to a rendered control by its component `id`, such as after a validation error. */
+export class Focus implements Action {
+  constructor(readonly targetId: string | Rx) {
+    if (targetId === '') throw new TypeError('Focus needs the id of a control')
+  }
+
+  toJSON(): ActionJSON {
+    return { action: 'focus', targetId: String(this.targetId) }
   }
 }
 

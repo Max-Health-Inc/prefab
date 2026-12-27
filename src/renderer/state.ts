@@ -7,6 +7,7 @@
 
 import { log } from '../core/logger.js'
 import { isRecord } from '../core/guards.js'
+import { DEFAULT_LOCALE, resolveLocale } from './format/locale.js'
 
 export type Subscriber = () => void
 export type Unsubscribe = () => void
@@ -22,8 +23,16 @@ export class Store {
    */
   generation = 0
 
+  /** BCP 47 tag the number, currency, date and time pipes format with. */
+  locale = DEFAULT_LOCALE
+
   constructor(initial?: Record<string, unknown>) {
     if (initial) this.data = structuredClone(initial)
+  }
+
+  /** Adopt the app's locale; a missing or malformed tag falls back to the default. */
+  setLocale(locale: unknown): void {
+    this.locale = resolveLocale(locale)
   }
 
   /** Get a value by dot-path key */

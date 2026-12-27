@@ -131,6 +131,8 @@ async function dispatchOne(raw: ActionJSON, ctx: DispatchContext): Promise<void>
       { handleShowToast(action, ctx); return; }
     case 'closeOverlay':
       { handleCloseOverlay(action, ctx); return; }
+    case 'focus':
+      { handleFocus(action, ctx); return; }
     case 'openLink':
       { handleOpenLink(action); return; }
     case 'setInterval':
@@ -222,6 +224,16 @@ function handleCloseOverlay(_action: ActionJSON, _ctx: DispatchContext): void {
   // Close any open dialog/popover — dispatched as custom event
   if (typeof document !== 'undefined') {
     document.dispatchEvent(new CustomEvent('prefab:close-overlay'))
+  }
+}
+
+/** Focus the control with `targetId`; a missing, hidden or disabled one leaves focus where it is. */
+function handleFocus(action: ActionJSON, ctx: DispatchContext): void {
+  if (typeof document === 'undefined') return
+  const id = resolveStr(action.targetId, ctx)
+  const target = id ? document.getElementById(id) : null
+  if (target instanceof HTMLElement && !target.closest(":disabled, [aria-disabled='true'], [inert], [hidden], [aria-hidden='true']")) {
+    target.focus()
   }
 }
 

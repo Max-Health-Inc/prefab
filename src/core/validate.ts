@@ -93,6 +93,10 @@ export function validateWireFormat(
     errors.push({ path: '$.mode', message: 'mode must be "light" or "dark"' })
   }
 
+  if (obj.locale !== undefined && typeof obj.locale !== 'string') {
+    errors.push({ path: '$.locale', message: 'locale must be a BCP 47 language tag string' })
+  }
+
   // defs (optional)
   const defs = obj.defs
   if (defs !== undefined) {

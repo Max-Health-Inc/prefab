@@ -77,6 +77,7 @@ export function renderScatterChart(node: ComponentNode, ctx: RenderContext, widt
     const py = sy(ys[i])
     const rad = zKey ? 4 + Math.sqrt(zs[i] / zMax) * 14 : 4
     const dot = svgEl('circle', { cx: px, cy: py, r: rad, fill: color, 'fill-opacity': zKey ? 0.6 : 0.85 })
+    if (!zKey) dot.setAttribute('class', 'pf-scatter-point')
     if (ttCtx) {
       const entries = [
         { label: xKey, value: fmt(xs[i]), color },

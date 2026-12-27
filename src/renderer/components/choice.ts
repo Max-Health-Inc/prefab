@@ -7,12 +7,11 @@
  * `form.ts` and are imported here.
  */
 
-import { registerComponent, renderChildren, renderNode, resolveStr, resolveValue, el, makeDispatchCtx } from '../engine.js'
+import { registerComponent, renderChildren, renderNode, resolveStr, resolveValue, resolveFlag, el } from '../engine.js'
 import type { ComponentNode, RenderContext } from '../engine.js'
-import { dispatchActions, fireAndForget } from '../actions.js'
 import { stringifyValue } from '../../core/stringify.js'
 import { optionalString, recordList } from '../../core/guards.js'
-import { withLabel, markRequired, controlId, renderContainerDiv, renderTextSpan, renderSeparatorHr } from './form.js'
+import { withLabel, markRequired, fieldControlId, commitChange, applyFieldState, renderContainerDiv, renderTextSpan, renderSeparatorHr } from './form.js'
 
 export function registerChoiceComponents(): void {
   registerComponent('Select', withLabel(renderSelect))
@@ -36,9 +35,9 @@ function renderSelect(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const select = document.createElement('select')
   select.className = 'pf-select'
   if (node.name != null) select.name = stringifyValue(node.name)
-  select.id = controlId('select', optionalString(node.name))
+  select.id = fieldControlId(node, 'select')
   if (node.multiple === true) select.multiple = true
-  if (node.disabled === true) select.disabled = true
+  if (resolveFlag(node.disabled, ctx)) select.disabled = true
   markRequired(select, node)
 
   // Placeholder option
@@ -77,13 +76,7 @@ function renderSelect(node: ComponentNode, ctx: RenderContext): HTMLElement {
   if (name) {
     const stateVal = ctx.store.get(name)
     if (stateVal != null) applySelectValue(select, stateVal)
-    select.addEventListener('change', () => {
-      const current = selectValue(select)
-      ctx.store.set(name, current)
-      if (node.onChange != null) {
-        fireAndForget(dispatchActions(node.onChange, { ...makeDispatchCtx(ctx), scope: { ...ctx.scope, $event: current } }), 'onChange')
-      }
-    })
+    select.addEventListener('change', () => { commitChange(node, ctx, name, selectValue(select)) })
   }
 
   wrapper.appendChild(select)
@@ -120,8 +113,9 @@ function renderRadio(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const input = document.createElement('input')
   input.type = 'radio'
   input.className = 'pf-radio-input'
-  if (node.disabled === true) input.disabled = true
-  input.value = resolveStr(node.value, ctx)
+  if (resolveFlag(node.disabled, ctx)) input.disabled = true
+  input.value = resolveStr(node.option ?? node.value, ctx)
+  if (node.option !== undefined && node.value === true) input.checked = true
   label.appendChild(input)
 
   if (node.label != null) {
@@ -151,7 +145,7 @@ function renderRadioGroup(node: ComponentNode, ctx: RenderContext): HTMLElement 
 
   // Wire up name attribute on child radios and pre-select from state
   const name = resolveStr(node.name, ctx)
-  const stateVal = ctx.store.get(name)
+  const stateVal = ctx.store.get(name) ?? resolveValue(node.value, ctx)
   for (const radio of e.querySelectorAll('input[type="radio"]')) {
     if (!(radio instanceof HTMLInputElement)) continue
     radio.name = name
@@ -160,12 +154,7 @@ function renderRadioGroup(node: ComponentNode, ctx: RenderContext): HTMLElement 
 
   e.addEventListener('change', (evt) => {
     const target = evt.target
-    if (target instanceof HTMLInputElement && target.type === 'radio') {
-      ctx.store.set(name, target.value)
-      if (node.onChange != null) {
-        fireAndForget(dispatchActions(node.onChange, makeDispatchCtx(ctx)), 'onChange')
-      }
-    }
+    if (target instanceof HTMLInputElement && target.type === 'radio') commitChange(node, ctx, name, target.value)
   })
 
   return e
@@ -179,7 +168,7 @@ function renderCombobox(node: ComponentNode, ctx: RenderContext): HTMLElement {
   input.className = 'pf-combobox-input'
   input.type = 'text'
   input.name = resolveStr(node.name, ctx)
-  input.id = controlId('combobox', input.name || undefined)
+  input.id = fieldControlId(node, 'combobox')
   input.autocomplete = 'off'
   input.setAttribute('role', 'combobox')
   input.setAttribute('aria-autocomplete', 'list')
@@ -187,7 +176,7 @@ function renderCombobox(node: ComponentNode, ctx: RenderContext): HTMLElement {
   markRequired(input, node)
   if (node.placeholder != null) input.placeholder = resolveStr(node.placeholder, ctx)
   if (node.value !== undefined) input.value = resolveStr(node.value, ctx)
-  if (node.disabled === true) input.disabled = true
+  if (resolveFlag(node.disabled, ctx)) input.disabled = true
   const cbStateVal = ctx.store.get(input.name)
   if (cbStateVal != null) input.value = stringifyValue(cbStateVal)
 
@@ -245,9 +234,7 @@ function renderCombobox(node: ComponentNode, ctx: RenderContext): HTMLElement {
   }
 
   if (node.onChange != null) {
-    e.addEventListener('pf-combobox-select', () => {
-      fireAndForget(dispatchActions(node.onChange, { ...makeDispatchCtx(ctx), scope: { ...ctx.scope, $event: input.value } }), 'onChange')
-    })
+    e.addEventListener('pf-combobox-select', () => { commitChange(node, ctx, undefined, input.value) })
   }
 
   e.appendChild(input)
@@ -278,6 +265,7 @@ function renderComboboxOption(node: ComponentNode, ctx: RenderContext): HTMLElem
 
 function renderChoiceCard(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const e = el('div', 'pf-choice-card')
+  e.setAttribute('data-slot', 'field')
   e.dataset.value = resolveStr(node.value, ctx)
   const selected = typeof node.selected === 'string' ? resolveValue(node.selected, ctx) : node.selected
   if (selected === true || selected === 'true') e.dataset.selected = 'true'
@@ -295,5 +283,7 @@ function renderChoiceCard(node: ComponentNode, ctx: RenderContext): HTMLElement 
   }
 
   renderChildren(node, e, ctx)
+  applyFieldState(e, node, ctx)
+  if (e.hasAttribute('data-disabled')) e.setAttribute('aria-disabled', 'true')
   return e
 }

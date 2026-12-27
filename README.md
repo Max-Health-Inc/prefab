@@ -191,7 +191,9 @@ Text(rx('name').upper().truncate(20)) // → "{{ name | upper | truncate:20 }}"
 Text(STATE.count)                    // → "{{ count }}"
 ```
 
-**Built-in pipes:** `upper`, `lower`, `truncate`, `currency`, `number`, `percent`, `date`, `time`, `datetime`, `length`, `default`, `first`, `last`, `find`, `dot`, `join`, `abs`, `round`, `compact`, `pluralize`, `selectattr`, `rejectattr`
+**Built-in pipes:** `upper`, `lower`, `truncate`, `currency`, `number`, `percent`, `date`, `time`, `datetime`, `length`, `default`, `first`, `last`, `find`, `dot`, `join`, `abs`, `round`, `compact`, `pluralize`, `selectattr`, `rejectattr`, `localDate`, `addDays`, `addMonths`, `startOfMonth`
+
+Number, currency, date and time pipes format in `en-US` unless the app sets `locale` (for example `new PrefabApp({ view, locale: 'es-CL' })`). A date-only value such as `2031-03-08` keeps its calendar day in every time zone. `TODAY` (`$today`) and `NOW` (`$now`) read the browser clock: `TODAY.addDays(7)` is a week from the day the app opens.
 
 ## Signals, Collections & Selection
 

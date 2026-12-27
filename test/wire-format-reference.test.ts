@@ -6,7 +6,7 @@ import { COMPONENT_TYPES } from '../src/core/component-types.js'
 import { isRecord } from '../src/core/guards.js'
 import { BUILTIN_PIPES } from '../src/renderer/rx.js'
 import {
-  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, OpenFilePicker, OpenLink, PopState,
+  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, Focus, OpenFilePicker, OpenLink, PopState,
   RequestDisplayMode, SendMessage, SetInterval, SetState, ShowToast, Subscribe, ToggleState,
   Unsubscribe, UpdateContext,
 } from '../src/actions/index.js'
@@ -26,6 +26,7 @@ const FULLY_POPULATED: Action[] = [
   new PopState('k', 0),
   new ShowToast('m', { description: 'd', variant: 'success', duration: 1 }),
   done,
+  new Focus('f'),
   new OpenLink('u', '_self'),
   new SetInterval(1, done),
   new Fetch('u', { method: 'POST', headers: { a: 'b' }, body: 1, resultKey: 'r' }),

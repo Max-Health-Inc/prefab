@@ -33,6 +33,25 @@ rx('active').then('On', 'Off')
 
 Expressions can also reference scope that only exists in certain places — the current `item` and `index` inside a `ForEach` loop, the `event` payload on a form, or the `result` and `error` of a tool call. Each has a matching builder (`ITEM`, `INDEX`, `EVENT`, `RESULT`, `ERROR`).
 
+## Dates and locale
+
+Number, currency, date and time pipes format in `en-US` unless the app sets a `locale`, so the same payload reads the same in every browser. A date-only value such as `2031-03-08` keeps its calendar day in every time zone.
+
+```ts
+import { PrefabApp, Text, TODAY, rx } from '@maxhealth.tech/prefab'
+
+new PrefabApp({
+  locale: 'es-CL',
+  view: Text(rx('total').currency('CLP')),
+})
+
+TODAY.addDays(7)                     // → "{{ $today | addDays:7 }}", a week from the day the app opens
+rx('picked').localDate()             // → "{{ picked | localDate }}", a timestamp's local calendar day
+rx('count').pluralize('mouse', 'mice') // → "{{ count | pluralize:'mouse':'mice' }}"
+```
+
+`TODAY` (`$today`) and `NOW` (`$now`) read the browser clock when the expression evaluates. A `DatePicker` or `Calendar` whose `value` starts from one of them writes that day to its named state on first render.
+
 ## Signals & Collections
 
 Raw state keys work, but they are untyped and easy to misspell. **Signals** and **collections** are a thin typed layer on top of the same state store, giving your reactive data a name, a shape, and a home.

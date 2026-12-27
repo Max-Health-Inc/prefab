@@ -6,6 +6,34 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+Catches up to upstream PrefectHQ/prefab v0.21–v0.22 for dates, locale, forms and accessibility. The wire protocol stays `0.3`.
+
+### Added
+
+- **`PrefabApp({ locale })`** sends a top-level `locale` (a BCP 47 tag such as `es-CL`) that the `number`, `currency`, `compact`, `date`, `time` and `datetime` pipes format with, in expressions and DataTable column formats alike. Without one they format in `en-US`, whatever the browser's language; a malformed tag falls back to it. A remount adopts the new payload's locale.
+- **`TODAY` and `NOW`** (`$today`, `$now`) read the browser clock when an expression evaluates: the local calendar day as `YYYY-MM-DD` and the current instant as an ISO timestamp. **`localDate`, `addDays`, `addMonths` and `startOfMonth`** pipes do calendar arithmetic on a day, with matching `Rx` methods: `TODAY.addDays(7)` is `{{ $today | addDays:7 }}`. A `DatePicker` or `Calendar` whose `value` starts from the clock writes that day to its named state on first render, so a submit or `{{ name }}` reads it before anyone opens the picker.
+- **Pipes take several arguments**, each after a colon: `{{ count | pluralize:'mouse':'mice' }}`, and `rx('count').pluralize('mouse', 'mice')`. Custom pipes receive every argument. `Rx.pipe(name, ...args)` now separates arguments with colons, as upstream does; the renderer still reads the comma form.
+- **`date:short`, `date:medium` (default) and `date:long`** styles; `time` shows hours and minutes.
+- **`Focus(targetId)`** action (`{ "action": "focus", "targetId": "…" }`) moves keyboard focus to a control, such as after a validation error. A missing, hidden or disabled target leaves focus where it is and the chain continues.
+- **`Field({ invalid, disabled })`**, also on `ChoiceCard`. `disabled` disables every control in the field, nested ones included; a control's own `disabled` still applies once the field is enabled. `invalid` marks the field's own controls `aria-invalid`, links them to its `FieldError` messages through `aria-describedby` (giving each error an id) and shows those messages only while the field is invalid. A field without `invalid` leaves its errors as they were. A disabled `ChoiceCard` ignores clicks.
+- **`ariaLabel` and `ariaLabelledBy`** on every component, reactive. Form controls carry them, and an explicit `id`, on their native control instead of the wrapper, so `Label('Email', { forId: 'email' })` names `Input({ id: 'email' })`. `Label` takes `forId`, and reads upstream's `text` field.
+- **`Tabs({ name, value, onChange })`** and `Tab({ value })`: the active tab's value is written to named state before `onChange` runs, which sees it there and as `$event`; a `SetState` in the handler can pick a different tab. The initial tab comes from state, then `value`, then `defaultTab`.
+- **`Card` variants `muted`** (with `outline` and `destructive`) render: a variant is sent as the `pf-card-variant-*` class, as upstream does, and the renderer styles both that class and the older `variant` field.
+- **Theme variables** `--pf-display-font` (headings, card titles, metric values), `--pf-action-cursor` (the hand cursor on actionable controls), `--pf-badge-height`, `--pf-progress-thickness`, `--pf-slider-track-thickness` and `--pf-scatter-point-radius`.
+- **`Radio` reads upstream's `option` field** (and `value: true` as initially checked), and `RadioGroup` its initial `value`.
+
+### Fixed
+
+- **A date-only value keeps its calendar day.** `{{ day | date }}` parsed `2031-03-08` as UTC midnight, so west of UTC it printed March 7. A `DatePicker` or `Calendar` given an ISO timestamp in state rendered empty; it now shows that instant's local day, and an invalid date leaves it empty.
+- **`disabled` given as an expression** (`'{{ locked }}'`) disabled nothing on Input, Textarea, Button, Checkbox, Switch, Slider, Select, Radio, Combobox and the date controls; only a literal `true` did.
+- **`RadioGroup` and date controls pass `$event` to `onChange`**, after writing the new value to state, like the other controls.
+- **`+` joins strings**: `{{ day + 'T' + time }}` concatenated nothing and gave `NaN`; numbers still add.
+
+### Changed
+
+- **The `number` pipe returns locale-formatted text** with grouping and fixed decimals (`1,234.50` for `number:2`), as upstream does, instead of a rounded number. **`date` defaults to the medium style** (`Mar 8, 2031`) in `en-US` rather than the browser's short date, and `time` drops the seconds.
+- **A quoted pipe argument stays a string** (`'5'` no longer becomes `5`), and `null` is a literal.
+
 ## [0.3.26] — 2026-12-07
 
 ### Fixed

@@ -80,7 +80,7 @@
   font: inherit;
   font-size: 1rem;
   line-height: 1;
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
   transition: background-color 0.15s;
 }
 .pf-pdf-btn:hover:not(:disabled) { background: var(--muted); }
@@ -118,3 +118,4 @@
 }
 .pf-mermaid[data-state="rendered"] { display: flex; justify-content: center; }
 .pf-mermaid svg { max-width: 100%; height: auto; }
+.pf-scatter-point { r: var(--pf-scatter-point-radius, 4px); }

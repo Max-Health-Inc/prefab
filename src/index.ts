@@ -110,9 +110,9 @@ export { display_a2ui, displayA2ui, registerA2uiResource, a2uiPayload, A2UI_RESO
 export type { DisplayA2uiOptions, A2uiResourceOptions } from './mcp/a2ui.js'
 
 // ── Re-export actions and rx for convenience ─────────────────────────────────
-export { rx, Rx, ITEM, INDEX, EVENT, ERROR, RESULT, STATE, signal, Signal, collection, Collection, Ref, registerPipe, unregisterPipe, listPipes, resetAutoState } from './rx/index.js'
+export { rx, Rx, ITEM, INDEX, EVENT, ERROR, RESULT, TODAY, NOW, STATE, signal, Signal, collection, Collection, Ref, registerPipe, unregisterPipe, listPipes, resetAutoState } from './rx/index.js'
 export type { SignalValue, SignalOptions, PipeFn } from './rx/index.js'
-export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, OpenLink, SetInterval, Fetch, OpenFilePicker, CallHandler } from './actions/client.js'
+export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, Focus, OpenLink, SetInterval, Fetch, OpenFilePicker, CallHandler } from './actions/client.js'
 export { CallTool, SendMessage, UpdateContext, RequestDisplayMode } from './actions/mcp.js'
 export { Subscribe, Unsubscribe } from './actions/subscribe.js'
 export type { SubscribeOpts } from './actions/subscribe.js'

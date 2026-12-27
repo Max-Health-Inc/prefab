@@ -210,20 +210,23 @@ export function renderNode(node: ComponentNode, ctx: RenderContext): HTMLElement
 
   // Apply common props
   if (el instanceof HTMLElement) {
-    if (n.id) el.id = n.id
+    const target = semanticTarget(n.type, el)
+    if (n.id) target.id = n.id
+    applyAccessibleName(target, n, ctx)
     if (n.cssClass) {
       const cls = resolveStr(n.cssClass, ctx)
       if (cls) el.className = (el.className ? el.className + ' ' : '') + cls
     }
     if (n.onClick != null) {
       el.addEventListener('click', () => {
+        if (el.getAttribute('aria-disabled') === 'true') return
         fireAndForget(dispatchActions(n.onClick, makeDispatchCtx(ctx)), 'onClick')
       })
       if (el.tagName !== 'BUTTON' && el.tagName !== 'A') {
         el.setAttribute('role', 'button')
         el.setAttribute('tabindex', '0')
         el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+          if ((e.key === 'Enter' || e.key === ' ') && el.getAttribute('aria-disabled') !== 'true') {
             e.preventDefault()
             fireAndForget(dispatchActions(n.onClick, makeDispatchCtx(ctx)), 'onClick')
           }
@@ -355,6 +358,30 @@ export function resolveValue(value: unknown, ctx: RenderContext): unknown {
     return evaluateTemplate(value, ctx.store, ctx.scope)
   }
   return value
+}
+
+/** Resolve a boolean prop that may be a literal or an expression such as `{{ locked }}`. */
+export function resolveFlag(value: unknown, ctx: RenderContext): boolean {
+  const resolved = resolveValue(value, ctx)
+  return typeof resolved === 'string' ? resolved === 'true' : Boolean(resolved)
+}
+
+/** Components whose `id` and accessible name belong on the native control they wrap. */
+export const FORM_CONTROL_TYPES: ReadonlySet<string> = new Set([
+  'Input', 'Textarea', 'Checkbox', 'Switch', 'Radio', 'Select', 'Combobox', 'Slider', 'DatePicker', 'Calendar',
+])
+
+export const NATIVE_CONTROLS = 'input, select, textarea'
+
+function semanticTarget(type: string, element: HTMLElement): HTMLElement {
+  if (!FORM_CONTROL_TYPES.has(type) || element.matches(NATIVE_CONTROLS)) return element
+  return element.querySelector<HTMLElement>(NATIVE_CONTROLS) ?? element
+}
+
+function applyAccessibleName(target: HTMLElement, node: ComponentNode, ctx: RenderContext): void {
+  if (node.ariaLabel != null) target.setAttribute('aria-label', resolveStr(node.ariaLabel, ctx))
+  const labelledBy = node.ariaLabelledBy ?? node.ariaLabelledby
+  if (labelledBy != null) target.setAttribute('aria-labelledby', resolveStr(labelledBy, ctx))
 }
 
 /** Create a DispatchContext from RenderContext */

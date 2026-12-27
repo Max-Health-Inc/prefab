@@ -87,6 +87,8 @@ export interface PrefabWireData {
   stylesheets?: string[]
   /** Forced color scheme, independent of OS preference (protocol 0.3). */
   mode?: 'light' | 'dark'
+  /** BCP 47 tag for the number, currency, date and time pipes (protocol 0.3). */
+  locale?: string
   /** Custom pipe source code strings — hydrated by the renderer on mount. */
   pipes?: Record<string, string>
   /** Size hints for the host container. */
@@ -160,6 +162,7 @@ export const PrefabRenderer = {
 
     // Initialize state store
     const store = new Store(data.state)
+    store.setLocale(data.locale)
 
     const transportOption = options?.transport
     let transport: McpTransport
@@ -185,6 +188,7 @@ export const PrefabRenderer = {
       data = newData
       // Merge new state into existing store (preserves transport-set keys)
       if (newData.state) store.merge(newData.state)
+      store.setLocale(newData.locale)
       // Update defs if provided
       if (newData.defs) ctx.defs = newData.defs
       // Re-apply theme / mode if changed
