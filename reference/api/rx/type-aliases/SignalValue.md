@@ -9,6 +9,6 @@ url: /prefab/reference/api/rx/type-aliases/SignalValue.md
 type SignalValue = string | number | boolean | null;
 ```
 
-Defined in: [rx/signal.ts:16](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/signal.ts#L16)
+Defined in: [rx/signal.ts:16](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/rx/signal.ts#L16)
 
 Allowed signal value types — intentionally excludes objects/arrays.

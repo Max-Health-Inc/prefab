@@ -5,7 +5,7 @@ url: /prefab/reference/api/mcp/interfaces/ViewerResourceOptions.md
 
 # Interface: ViewerResourceOptions
 
-Defined in: [mcp/resource.ts:222](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L222)
+Defined in: [mcp/resource.ts:222](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L222)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [mcp/resource.ts:222](https://github.com/Max-Health-Inc/prefab/blob/
 optional uri?: string;
 ```
 
-Defined in: [mcp/resource.ts:224](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L224)
+Defined in: [mcp/resource.ts:224](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L224)
 
 Resource URI.
 
@@ -33,7 +33,7 @@ PREFAB_RESOURCE_URI
 optional title?: string;
 ```
 
-Defined in: [mcp/resource.ts:226](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L226)
+Defined in: [mcp/resource.ts:226](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L226)
 
 Resource title.
 
@@ -51,7 +51,7 @@ Resource title.
 optional csp?: McpAppCsp;
 ```
 
-Defined in: [mcp/resource.ts:228](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L228)
+Defined in: [mcp/resource.ts:228](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L228)
 
 CSP configuration.
 
@@ -69,7 +69,7 @@ CSP configuration.
 optional permissions?: McpAppPermissions;
 ```
 
-Defined in: [mcp/resource.ts:230](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L230)
+Defined in: [mcp/resource.ts:230](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L230)
 
 Permission Policy requests.
 
@@ -81,7 +81,7 @@ Permission Policy requests.
 optional scripts?: string[];
 ```
 
-Defined in: [mcp/resource.ts:232](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L232)
+Defined in: [mcp/resource.ts:232](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L232)
 
 Additional `<script>` URLs to load after the renderer.
 
@@ -93,7 +93,7 @@ Additional `<script>` URLs to load after the renderer.
 optional stylesheets?: string[];
 ```
 
-Defined in: [mcp/resource.ts:234](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L234)
+Defined in: [mcp/resource.ts:234](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L234)
 
 Additional `<link rel="stylesheet">` URLs.
 
@@ -105,7 +105,7 @@ Additional `<link rel="stylesheet">` URLs.
 optional cdnBase?: string;
 ```
 
-Defined in: [mcp/resource.ts:236](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L236)
+Defined in: [mcp/resource.ts:236](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L236)
 
 Override CDN base URL (no trailing slash).
 
@@ -117,7 +117,7 @@ Override CDN base URL (no trailing slash).
 optional themeBridge?: "vscode";
 ```
 
-Defined in: [mcp/resource.ts:238](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L238)
+Defined in: [mcp/resource.ts:238](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L238)
 
 See [RendererHtmlOptions.themeBridge](RendererHtmlOptions.md#themebridge).
 
@@ -129,7 +129,7 @@ See [RendererHtmlOptions.themeBridge](RendererHtmlOptions.md#themebridge).
 optional displayModes?: ("inline" | "fullscreen" | "pip")[];
 ```
 
-Defined in: [mcp/resource.ts:240](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L240)
+Defined in: [mcp/resource.ts:240](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L240)
 
 See [RendererHtmlOptions.displayModes](RendererHtmlOptions.md#displaymodes).
 
@@ -141,7 +141,7 @@ See [RendererHtmlOptions.displayModes](RendererHtmlOptions.md#displaymodes).
 optional icon?: string;
 ```
 
-Defined in: [mcp/resource.ts:242](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L242)
+Defined in: [mcp/resource.ts:242](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L242)
 
 See [RendererHtmlOptions.icon](RendererHtmlOptions.md#icon).
 
@@ -153,7 +153,7 @@ See [RendererHtmlOptions.icon](RendererHtmlOptions.md#icon).
 optional cache?: McpCacheHint;
 ```
 
-Defined in: [mcp/resource.ts:244](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L244)
+Defined in: [mcp/resource.ts:244](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L244)
 
 Cache fields for the `resources/read` result (SEP-2549).
 
@@ -171,7 +171,7 @@ Cache fields for the `resources/read` result (SEP-2549).
 optional declareCapability?: boolean;
 ```
 
-Defined in: [mcp/resource.ts:246](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L246)
+Defined in: [mcp/resource.ts:246](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L246)
 
 Declare the `io.modelcontextprotocol/ui` capability (SEP-2133); only works before the server connects.
 

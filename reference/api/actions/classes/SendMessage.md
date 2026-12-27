@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/SendMessage.md
 
 # Class: SendMessage
 
-Defined in: [actions/mcp.ts:48](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L48)
+Defined in: [actions/mcp.ts:48](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L48)
 
 Base interface all actions implement
 
@@ -18,16 +18,16 @@ Base interface all actions implement
 ### Constructor
 
 ```ts
-new SendMessage(message): SendMessage;
+new SendMessage(content): SendMessage;
 ```
 
-Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L49)
+Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L49)
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `message` | `string` |
+| `content` | `RxStr` |
 
 #### Returns
 
@@ -35,13 +35,13 @@ Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea
 
 ## Properties
 
-### message
+### content
 
 ```ts
-readonly message: string;
+readonly content: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L49)
+Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L49)
 
 ## Methods
 
@@ -51,7 +51,7 @@ Defined in: [actions/mcp.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:51](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L51)
+Defined in: [actions/mcp.ts:51](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L51)
 
 #### Returns
 

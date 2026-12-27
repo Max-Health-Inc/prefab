@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/McpTransport.md
 
 # Interface: McpTransport
 
-Defined in: [renderer/actions.ts:48](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L48)
+Defined in: [renderer/actions.ts:48](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L48)
 
 MCP transport interface — injected at mount time
 
@@ -17,7 +17,7 @@ MCP transport interface — injected at mount time
 readonly optional capabilities?: object;
 ```
 
-Defined in: [renderer/actions.ts:62](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L62)
+Defined in: [renderer/actions.ts:62](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L62)
 
 Transport capabilities discovered during handshake.
 
@@ -47,7 +47,7 @@ optional downloadFile?: boolean;
 callTool(name, args): Promise<unknown>;
 ```
 
-Defined in: [renderer/actions.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L49)
+Defined in: [renderer/actions.ts:49](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L49)
 
 #### Parameters
 
@@ -68,7 +68,7 @@ Defined in: [renderer/actions.ts:49](https://github.com/Max-Health-Inc/prefab/bl
 sendMessage(message): Promise<void>;
 ```
 
-Defined in: [renderer/actions.ts:50](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L50)
+Defined in: [renderer/actions.ts:50](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L50)
 
 #### Parameters
 
@@ -88,7 +88,7 @@ Defined in: [renderer/actions.ts:50](https://github.com/Max-Health-Inc/prefab/bl
 optional updateModelContext(update): Promise<void>;
 ```
 
-Defined in: [renderer/actions.ts:52](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L52)
+Defined in: [renderer/actions.ts:52](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L52)
 
 Replace what this view has told the model, without starting a turn.
 
@@ -113,7 +113,7 @@ optional subscribe(
    onError?): () => void;
 ```
 
-Defined in: [renderer/actions.ts:54](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L54)
+Defined in: [renderer/actions.ts:54](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L54)
 
 Subscribe to a resource URI for push updates; `onError` hears a refused subscription. Returns an unsubscribe function.
 
@@ -137,7 +137,7 @@ Subscribe to a resource URI for push updates; `onError` hears a refused subscrip
 optional requestDisplayMode(mode): void;
 ```
 
-Defined in: [renderer/actions.ts:56](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L56)
+Defined in: [renderer/actions.ts:56](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L56)
 
 Ask the host to show this view in another display mode.
 
@@ -159,7 +159,7 @@ Ask the host to show this view in another display mode.
 optional readResource(uri): Promise<unknown[]>;
 ```
 
-Defined in: [renderer/actions.ts:58](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L58)
+Defined in: [renderer/actions.ts:58](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L58)
 
 Read a server resource through the host (`resources/read`), resolving to its content blocks.
 
@@ -181,7 +181,7 @@ Read a server resource through the host (`resources/read`), resolving to its con
 optional downloadFile(contents): Promise<void>;
 ```
 
-Defined in: [renderer/actions.ts:60](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/actions.ts#L60)
+Defined in: [renderer/actions.ts:60](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/actions.ts#L60)
 
 Ask the host to save files (`ui/download-file`); rejects when the host declines.
 

@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/SetState.md
 
 # Class: SetState
 
-Defined in: [actions/client.ts:17](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L17)
+Defined in: [actions/client.ts:17](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L17)
 
 Base interface all actions implement
 
@@ -24,7 +24,7 @@ new SetState(
    opts?): SetState;
 ```
 
-Defined in: [actions/client.ts:18](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L18)
+Defined in: [actions/client.ts:18](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L18)
 
 #### Parameters
 
@@ -46,7 +46,7 @@ Defined in: [actions/client.ts:18](https://github.com/Max-Health-Inc/prefab/blob
 readonly key: string;
 ```
 
-Defined in: [actions/client.ts:19](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L19)
+Defined in: [actions/client.ts:19](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L19)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [actions/client.ts:19](https://github.com/Max-Health-Inc/prefab/blob
 readonly value: unknown;
 ```
 
-Defined in: [actions/client.ts:20](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L20)
+Defined in: [actions/client.ts:20](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L20)
 
 ## Methods
 
@@ -66,7 +66,7 @@ Defined in: [actions/client.ts:20](https://github.com/Max-Health-Inc/prefab/blob
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:24](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L24)
+Defined in: [actions/client.ts:24](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L24)
 
 #### Returns
 

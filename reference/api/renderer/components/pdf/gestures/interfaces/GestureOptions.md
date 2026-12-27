@@ -6,7 +6,7 @@ url: >-
 
 # Interface: GestureOptions
 
-Defined in: [renderer/components/pdf/gestures.ts:127](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/components/pdf/gestures.ts#L127)
+Defined in: [renderer/components/pdf/gestures.ts:127](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L127)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [renderer/components/pdf/gestures.ts:127](https://github.com/Max-Hea
 optional settleMs?: number;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:128](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/components/pdf/gestures.ts#L128)
+Defined in: [renderer/components/pdf/gestures.ts:128](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L128)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [renderer/components/pdf/gestures.ts:128](https://github.com/Max-Hea
 optional pannableClass?: string;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/components/pdf/gestures.ts#L130)
+Defined in: [renderer/components/pdf/gestures.ts:130](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L130)
 
 Class on the container while its content overflows.
 
@@ -44,7 +44,7 @@ Class on the container while its content overflows.
 optional panningClass?: string;
 ```
 
-Defined in: [renderer/components/pdf/gestures.ts:132](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/components/pdf/gestures.ts#L132)
+Defined in: [renderer/components/pdf/gestures.ts:132](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/components/pdf/gestures.ts#L132)
 
 Class on the container during a drag.
 

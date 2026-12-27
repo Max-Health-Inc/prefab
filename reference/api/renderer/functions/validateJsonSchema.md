@@ -9,7 +9,7 @@ url: /prefab/reference/api/renderer/functions/validateJsonSchema.md
 function validateJsonSchema(schema, value): string[];
 ```
 
-Defined in: [renderer/tools/json-schema.ts:24](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/tools/json-schema.ts#L24)
+Defined in: [renderer/tools/json-schema.ts:24](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/tools/json-schema.ts#L24)
 
 Every violation of `schema` by `value`, each as `<instance location>: <reason>`. Empty when valid.
 

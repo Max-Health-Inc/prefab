@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/variables/displayError.md
 const displayError: (title, message, options?) => McpDisplayResult<PrefabWireFormat> = display_error;
 ```
 
-Defined in: [mcp/display.ts:369](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/display.ts#L369)
+Defined in: [mcp/display.ts:369](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/display.ts#L369)
 
 MCP display helpers — return prefab UIs as MCP tool results.
 

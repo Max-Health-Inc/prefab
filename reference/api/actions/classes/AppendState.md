@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/AppendState.md
 
 # Class: AppendState
 
-Defined in: [actions/client.ts:48](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L48)
+Defined in: [actions/client.ts:48](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L48)
 
 Base interface all actions implement
 
@@ -24,7 +24,7 @@ new AppendState(
    index?): AppendState;
 ```
 
-Defined in: [actions/client.ts:49](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L49)
+Defined in: [actions/client.ts:49](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L49)
 
 #### Parameters
 
@@ -46,7 +46,7 @@ Defined in: [actions/client.ts:49](https://github.com/Max-Health-Inc/prefab/blob
 readonly key: string;
 ```
 
-Defined in: [actions/client.ts:50](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L50)
+Defined in: [actions/client.ts:50](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L50)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [actions/client.ts:50](https://github.com/Max-Health-Inc/prefab/blob
 readonly value: unknown;
 ```
 
-Defined in: [actions/client.ts:51](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L51)
+Defined in: [actions/client.ts:51](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L51)
 
 ***
 
@@ -66,7 +66,7 @@ Defined in: [actions/client.ts:51](https://github.com/Max-Health-Inc/prefab/blob
 readonly optional index?: number;
 ```
 
-Defined in: [actions/client.ts:52](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L52)
+Defined in: [actions/client.ts:52](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L52)
 
 ## Methods
 
@@ -76,7 +76,7 @@ Defined in: [actions/client.ts:52](https://github.com/Max-Health-Inc/prefab/blob
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:55](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L55)
+Defined in: [actions/client.ts:55](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L55)
 
 #### Returns
 

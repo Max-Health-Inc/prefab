@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/DownloadFile.md
 
 # Class: DownloadFile
 
-Defined in: [actions/mcp.ts:110](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L110)
+Defined in: [actions/mcp.ts:121](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L121)
 
 Ask the host to save a file from base64 data or an HTTPS link. A declined request runs `onError`.
 
@@ -21,7 +21,7 @@ Ask the host to save a file from base64 data or an HTTPS link. A declined reques
 new DownloadFile(opts): DownloadFile;
 ```
 
-Defined in: [actions/mcp.ts:111](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L111)
+Defined in: [actions/mcp.ts:122](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L122)
 
 #### Parameters
 
@@ -41,7 +41,7 @@ Defined in: [actions/mcp.ts:111](https://github.com/Max-Health-Inc/prefab/blob/e
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:115](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L115)
+Defined in: [actions/mcp.ts:126](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L126)
 
 #### Returns
 

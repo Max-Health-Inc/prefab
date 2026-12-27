@@ -24,7 +24,7 @@ url: /prefab/reference/api/actions.md
 | [CallHandler](classes/CallHandler.md) | Base interface all actions implement |
 | [CallTool](classes/CallTool.md) | Invoke an MCP tool from the UI. Used in Form.onSubmit or Button.onClick to call backend tools. |
 | [SendMessage](classes/SendMessage.md) | Base interface all actions implement |
-| [UpdateContext](classes/UpdateContext.md) | Base interface all actions implement |
+| [UpdateContext](classes/UpdateContext.md) | Replace what this view has told the model, without starting a turn (MCP Apps `ui/update-model-context`). |
 | [ReadResource](classes/ReadResource.md) | Read an MCP resource through the host. `$result` in `onSuccess` is the list of text and blob content blocks. Needs a host that proxies server resources; otherwise `onError` runs. |
 | [DownloadFile](classes/DownloadFile.md) | Ask the host to save a file from base64 data or an HTTPS link. A declined request runs `onError`. |
 | [RequestDisplayMode](classes/RequestDisplayMode.md) | Base interface all actions implement |

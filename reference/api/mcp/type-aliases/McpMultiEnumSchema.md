@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpMultiEnumSchema.md
 type McpMultiEnumSchema = object;
 ```
 
-Defined in: [mcp/types.ts:126](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L126)
+Defined in: [mcp/types.ts:126](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L126)
 
 Multiple selection: an array of values drawn from a fixed set.
 
@@ -21,7 +21,7 @@ Multiple selection: an array of values drawn from a fixed set.
 type: "array";
 ```
 
-Defined in: [mcp/types.ts:127](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L127)
+Defined in: [mcp/types.ts:127](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L127)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [mcp/types.ts:127](https://github.com/Max-Health-Inc/prefab/blob/ea9
 optional title?: string;
 ```
 
-Defined in: [mcp/types.ts:128](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L128)
+Defined in: [mcp/types.ts:128](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L128)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [mcp/types.ts:128](https://github.com/Max-Health-Inc/prefab/blob/ea9
 optional description?: string;
 ```
 
-Defined in: [mcp/types.ts:129](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L129)
+Defined in: [mcp/types.ts:129](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L129)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: [mcp/types.ts:129](https://github.com/Max-Health-Inc/prefab/blob/ea9
 optional minItems?: number;
 ```
 
-Defined in: [mcp/types.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L130)
+Defined in: [mcp/types.ts:130](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L130)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [mcp/types.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9
 optional maxItems?: number;
 ```
 
-Defined in: [mcp/types.ts:131](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L131)
+Defined in: [mcp/types.ts:131](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L131)
 
 ***
 
@@ -71,7 +71,7 @@ Defined in: [mcp/types.ts:131](https://github.com/Max-Health-Inc/prefab/blob/ea9
 items: object;
 ```
 
-Defined in: [mcp/types.ts:132](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L132)
+Defined in: [mcp/types.ts:132](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L132)
 
 #### type
 
@@ -93,4 +93,4 @@ enum: string[];
 optional default?: string[];
 ```
 
-Defined in: [mcp/types.ts:133](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L133)
+Defined in: [mcp/types.ts:133](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L133)

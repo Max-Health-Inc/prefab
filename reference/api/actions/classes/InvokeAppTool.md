@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/InvokeAppTool.md
 
 # Class: InvokeAppTool
 
-Defined in: [actions/app-tool.ts:25](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/app-tool.ts#L25)
+Defined in: [actions/app-tool.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L25)
 
 Prefer `appTool.invoke({ amount: 1 })`, which keeps the definition's identity
 until serialization. A string name serves JSON-authored interactions. The
@@ -26,7 +26,7 @@ new InvokeAppTool(
    opts?): InvokeAppTool;
 ```
 
-Defined in: [actions/app-tool.ts:26](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/app-tool.ts#L26)
+Defined in: [actions/app-tool.ts:26](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L26)
 
 #### Parameters
 
@@ -48,7 +48,7 @@ Defined in: [actions/app-tool.ts:26](https://github.com/Max-Health-Inc/prefab/bl
 readonly tool: string | AppToolName;
 ```
 
-Defined in: [actions/app-tool.ts:27](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/app-tool.ts#L27)
+Defined in: [actions/app-tool.ts:27](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L27)
 
 ***
 
@@ -58,7 +58,7 @@ Defined in: [actions/app-tool.ts:27](https://github.com/Max-Health-Inc/prefab/bl
 readonly args: Record<string, unknown> = {};
 ```
 
-Defined in: [actions/app-tool.ts:28](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/app-tool.ts#L28)
+Defined in: [actions/app-tool.ts:28](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L28)
 
 ## Methods
 
@@ -68,7 +68,7 @@ Defined in: [actions/app-tool.ts:28](https://github.com/Max-Health-Inc/prefab/bl
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/app-tool.ts:32](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/app-tool.ts#L32)
+Defined in: [actions/app-tool.ts:32](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/app-tool.ts#L32)
 
 #### Returns
 

@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/functions/uiToolMeta.md
 function uiToolMeta(resourceUri?): object;
 ```
 
-Defined in: [mcp/resource.ts:116](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L116)
+Defined in: [mcp/resource.ts:116](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/resource.ts#L116)
 
 The tool-definition `_meta` that points an MCP Apps host at a `ui://` renderer, the prefab viewer by default.
 

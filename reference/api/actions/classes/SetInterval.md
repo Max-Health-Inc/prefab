@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/SetInterval.md
 
 # Class: SetInterval
 
-Defined in: [actions/client.ts:140](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L140)
+Defined in: [actions/client.ts:140](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L140)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new SetInterval(intervalMs, onTick): SetInterval;
 ```
 
-Defined in: [actions/client.ts:141](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L141)
+Defined in: [actions/client.ts:141](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L141)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:141](https://github.com/Max-Health-Inc/prefab/blo
 readonly intervalMs: number;
 ```
 
-Defined in: [actions/client.ts:142](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L142)
+Defined in: [actions/client.ts:142](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L142)
 
 ***
 
@@ -54,7 +54,7 @@ readonly onTick:
   | Action[];
 ```
 
-Defined in: [actions/client.ts:143](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L143)
+Defined in: [actions/client.ts:143](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L143)
 
 ## Methods
 
@@ -64,7 +64,7 @@ Defined in: [actions/client.ts:143](https://github.com/Max-Health-Inc/prefab/blo
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:146](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L146)
+Defined in: [actions/client.ts:146](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L146)
 
 #### Returns
 

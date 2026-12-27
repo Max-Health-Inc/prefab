@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/Fetch.md
 
 # Class: Fetch
 
-Defined in: [actions/client.ts:166](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L166)
+Defined in: [actions/client.ts:166](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L166)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new Fetch(url, opts?): Fetch;
 ```
 
-Defined in: [actions/client.ts:167](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L167)
+Defined in: [actions/client.ts:167](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L167)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:167](https://github.com/Max-Health-Inc/prefab/blo
 readonly url: string;
 ```
 
-Defined in: [actions/client.ts:168](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L168)
+Defined in: [actions/client.ts:168](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L168)
 
 ## Methods
 
@@ -52,7 +52,7 @@ Defined in: [actions/client.ts:168](https://github.com/Max-Health-Inc/prefab/blo
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:172](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L172)
+Defined in: [actions/client.ts:172](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L172)
 
 #### Returns
 

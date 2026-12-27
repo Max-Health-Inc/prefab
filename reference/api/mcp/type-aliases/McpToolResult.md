@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/McpToolResult.md
 type McpToolResult<S> = object;
 ```
 
-Defined in: [mcp/types.ts:51](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L51)
+Defined in: [mcp/types.ts:51](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L51)
 
 A tool result assignable to the SDK's `CallToolResult`; `structuredContent` keeps its payload type (any JSON since SEP-2106).
 
@@ -33,7 +33,7 @@ A tool result assignable to the SDK's `CallToolResult`; `structuredContent` keep
 content: McpContent[];
 ```
 
-Defined in: [mcp/types.ts:52](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L52)
+Defined in: [mcp/types.ts:52](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L52)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: [mcp/types.ts:52](https://github.com/Max-Health-Inc/prefab/blob/ea9e
 optional structuredContent?: S;
 ```
 
-Defined in: [mcp/types.ts:54](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L54)
+Defined in: [mcp/types.ts:54](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L54)
 
 Structured payload forwarded to MCP Apps iframes via ui/notifications/tool-result.
 
@@ -55,7 +55,7 @@ Structured payload forwarded to MCP Apps iframes via ui/notifications/tool-resul
 optional isError?: boolean;
 ```
 
-Defined in: [mcp/types.ts:55](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L55)
+Defined in: [mcp/types.ts:55](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L55)
 
 ***
 
@@ -65,4 +65,4 @@ Defined in: [mcp/types.ts:55](https://github.com/Max-Health-Inc/prefab/blob/ea9e
 optional _meta?: Record<string, unknown>;
 ```
 
-Defined in: [mcp/types.ts:56](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/types.ts#L56)
+Defined in: [mcp/types.ts:56](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/mcp/types.ts#L56)

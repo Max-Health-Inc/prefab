@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/classes/Bridge.md
 
 # Class: Bridge
 
-Defined in: [renderer/bridge.ts:25](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L25)
+Defined in: [renderer/bridge.ts:25](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L25)
 
 ## Constructors
 
@@ -15,7 +15,7 @@ Defined in: [renderer/bridge.ts:25](https://github.com/Max-Health-Inc/prefab/blo
 new Bridge(hostOrigin?): Bridge;
 ```
 
-Defined in: [renderer/bridge.ts:45](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L45)
+Defined in: [renderer/bridge.ts:45](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L45)
 
 #### Parameters
 
@@ -37,7 +37,7 @@ Defined in: [renderer/bridge.ts:45](https://github.com/Max-Health-Inc/prefab/blo
 get supportsSubscriptions(): boolean;
 ```
 
-Defined in: [renderer/bridge.ts:240](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L240)
+Defined in: [renderer/bridge.ts:240](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L240)
 
 Whether the host indicated subscription support during handshake.
 
@@ -55,7 +55,7 @@ Whether the host indicated subscription support during handshake.
 get activeProtocol(): "prefab" | "jsonrpc";
 ```
 
-Defined in: [renderer/bridge.ts:276](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L276)
+Defined in: [renderer/bridge.ts:276](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L276)
 
 Which protocol is active after initialize().
 
@@ -71,7 +71,7 @@ Which protocol is active after initialize().
 connect(): void;
 ```
 
-Defined in: [renderer/bridge.ts:50](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L50)
+Defined in: [renderer/bridge.ts:50](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L50)
 
 Start listening for messages (prefab:\* and JSON-RPC ui/\*).
 
@@ -87,7 +87,7 @@ Start listening for messages (prefab:\* and JSON-RPC ui/\*).
 initialize(appCapabilities): Promise<HostContext>;
 ```
 
-Defined in: [renderer/bridge.ts:99](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L99)
+Defined in: [renderer/bridge.ts:99](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L99)
 
 Init handshake: races prefab:init and ui/initialize; the first protocol to answer wins.
 
@@ -109,7 +109,7 @@ Init handshake: races prefab:init and ui/initialize; the first protocol to answe
 createTransport(): McpTransport;
 ```
 
-Defined in: [renderer/bridge.ts:116](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L116)
+Defined in: [renderer/bridge.ts:116](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L116)
 
 Create an McpTransport that routes through the active protocol.
 
@@ -125,7 +125,7 @@ Create an McpTransport that routes through the active protocol.
 serve(method, handler): void;
 ```
 
-Defined in: [renderer/bridge.ts:121](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L121)
+Defined in: [renderer/bridge.ts:121](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L121)
 
 Answer a host request (`tools/list`, `tools/call`) with `handler`; `undefined` stops answering it.
 
@@ -148,7 +148,7 @@ Answer a host request (`tools/list`, `tools/call`) with `handler`; `undefined` s
 notifyToolListChanged(): void;
 ```
 
-Defined in: [renderer/bridge.ts:126](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L126)
+Defined in: [renderer/bridge.ts:126](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L126)
 
 Tell the host the app's tools changed (`notifications/tools/list_changed`). Ignored before init.
 
@@ -164,7 +164,7 @@ Tell the host the app's tools changed (`notifications/tools/list_changed`). Igno
 requestMode(mode): void;
 ```
 
-Defined in: [renderer/bridge.ts:133](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L133)
+Defined in: [renderer/bridge.ts:133](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L133)
 
 Request a display mode change.
 
@@ -186,7 +186,7 @@ Request a display mode change.
 openLink(url, target?): void;
 ```
 
-Defined in: [renderer/bridge.ts:142](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L142)
+Defined in: [renderer/bridge.ts:142](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L142)
 
 Request the host to open a URL.
 
@@ -209,7 +209,7 @@ Request the host to open a URL.
 updateContext(context): void;
 ```
 
-Defined in: [renderer/bridge.ts:151](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L151)
+Defined in: [renderer/bridge.ts:151](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L151)
 
 Send context updates to the host.
 
@@ -231,7 +231,7 @@ Send context updates to the host.
 setupAutoResize(el): () => void;
 ```
 
-Defined in: [renderer/bridge.ts:160](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L160)
+Defined in: [renderer/bridge.ts:160](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L160)
 
 Send the element's size to the host on every change (ext-apps `autoResize`); returns the teardown.
 
@@ -253,7 +253,7 @@ Send the element's size to the host on every change (ext-apps `autoResize`); ret
 notifyPreferredSize(layout): void;
 ```
 
-Defined in: [renderer/bridge.ts:200](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L200)
+Defined in: [renderer/bridge.ts:200](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L200)
 
 Send the wire format's layout hints once at mount, so the host can pre-allocate space.
 
@@ -281,7 +281,7 @@ subscribe(
    onError?): () => void;
 ```
 
-Defined in: [renderer/bridge.ts:212](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L212)
+Defined in: [renderer/bridge.ts:212](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L212)
 
 Subscribe to push updates for a resource URI via `resources/subscribe` (JSON-RPC) or `prefab:subscribe`.
 `onError` receives a refused or timed-out JSON-RPC subscription. Returns the unsubscribe function.
@@ -306,7 +306,7 @@ Subscribe to push updates for a resource URI via `resources/subscribe` (JSON-RPC
 on(type, handler): void;
 ```
 
-Defined in: [renderer/bridge.ts:245](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L245)
+Defined in: [renderer/bridge.ts:245](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L245)
 
 Register a handler for a message type (prefab:\* or internal).
 
@@ -329,7 +329,7 @@ Register a handler for a message type (prefab:\* or internal).
 off(type, handler): void;
 ```
 
-Defined in: [renderer/bridge.ts:254](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L254)
+Defined in: [renderer/bridge.ts:254](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L254)
 
 Remove a handler.
 
@@ -352,7 +352,7 @@ Remove a handler.
 disconnect(): void;
 ```
 
-Defined in: [renderer/bridge.ts:259](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/bridge.ts#L259)
+Defined in: [renderer/bridge.ts:259](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/renderer/bridge.ts#L259)
 
 Disconnect and clean up.
 

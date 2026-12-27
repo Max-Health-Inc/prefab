@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/interfaces/DownloadFileOpts.md
 
 # Interface: DownloadFileOpts
 
-Defined in: [actions/mcp.ts:98](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L98)
+Defined in: [actions/mcp.ts:109](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L109)
 
 ## Extends
 
@@ -19,7 +19,7 @@ Defined in: [actions/mcp.ts:98](https://github.com/Max-Health-Inc/prefab/blob/ea
 optional resultKey?: string;
 ```
 
-Defined in: [actions/mcp.ts:70](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L70)
+Defined in: [actions/mcp.ts:81](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L81)
 
 State key that receives the result.
 
@@ -35,7 +35,7 @@ State key that receives the result.
 optional onSuccess?: Action | Action[];
 ```
 
-Defined in: [actions/mcp.ts:71](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L71)
+Defined in: [actions/mcp.ts:82](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L82)
 
 #### Inherited from
 
@@ -49,7 +49,7 @@ Defined in: [actions/mcp.ts:71](https://github.com/Max-Health-Inc/prefab/blob/ea
 optional onError?: Action | Action[];
 ```
 
-Defined in: [actions/mcp.ts:72](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L72)
+Defined in: [actions/mcp.ts:83](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L83)
 
 #### Inherited from
 
@@ -63,7 +63,7 @@ Defined in: [actions/mcp.ts:72](https://github.com/Max-Health-Inc/prefab/blob/ea
 filename: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:100](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L100)
+Defined in: [actions/mcp.ts:111](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L111)
 
 Suggested filename without a directory.
 
@@ -75,7 +75,7 @@ Suggested filename without a directory.
 optional mimeType?: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:102](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L102)
+Defined in: [actions/mcp.ts:113](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L113)
 
 Media type of the file.
 
@@ -87,7 +87,7 @@ Media type of the file.
 optional data?: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:104](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L104)
+Defined in: [actions/mcp.ts:115](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L115)
 
 Base64 contents without a data URI prefix. Pass this or `url`.
 
@@ -99,6 +99,6 @@ Base64 contents without a data URI prefix. Pass this or `url`.
 optional url?: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:106](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L106)
+Defined in: [actions/mcp.ts:117](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L117)
 
 HTTPS link for the host to download. Pass this or `data`.

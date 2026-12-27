@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/ReadResource.md
 
 # Class: ReadResource
 
-Defined in: [actions/mcp.ts:87](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L87)
+Defined in: [actions/mcp.ts:98](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L98)
 
 Read an MCP resource through the host. `$result` in `onSuccess` is the list of
 text and blob content blocks. Needs a host that proxies server resources;
@@ -23,7 +23,7 @@ otherwise `onError` runs.
 new ReadResource(uri, opts?): ReadResource;
 ```
 
-Defined in: [actions/mcp.ts:88](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L88)
+Defined in: [actions/mcp.ts:99](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L99)
 
 #### Parameters
 
@@ -44,7 +44,7 @@ Defined in: [actions/mcp.ts:88](https://github.com/Max-Health-Inc/prefab/blob/ea
 readonly uri: RxStr;
 ```
 
-Defined in: [actions/mcp.ts:89](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L89)
+Defined in: [actions/mcp.ts:100](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L100)
 
 ## Methods
 
@@ -54,7 +54,7 @@ Defined in: [actions/mcp.ts:89](https://github.com/Max-Health-Inc/prefab/blob/ea
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:93](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L93)
+Defined in: [actions/mcp.ts:104](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/mcp.ts#L104)
 
 #### Returns
 

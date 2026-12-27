@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/Focus.md
 
 # Class: Focus
 
-Defined in: [actions/client.ts:115](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L115)
+Defined in: [actions/client.ts:115](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L115)
 
 Move keyboard focus to a rendered control by its component `id`, such as after a validation error.
 
@@ -21,7 +21,7 @@ Move keyboard focus to a rendered control by its component `id`, such as after a
 new Focus(targetId): Focus;
 ```
 
-Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L116)
+Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L116)
 
 #### Parameters
 
@@ -41,7 +41,7 @@ Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blo
 readonly targetId: string | Rx;
 ```
 
-Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L116)
+Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L116)
 
 ## Methods
 
@@ -51,7 +51,7 @@ Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blo
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:120](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L120)
+Defined in: [actions/client.ts:120](https://github.com/Max-Health-Inc/prefab/blob/2772e9c7944ca294d8db0fa07be180814f73bdd5/src/actions/client.ts#L120)
 
 #### Returns
 

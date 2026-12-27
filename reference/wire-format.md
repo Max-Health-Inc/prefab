@@ -134,8 +134,8 @@ Actions are serialized as objects with an `action` field:
 | `callHandler` | Client handler | `handler`, `arguments?`, `resultKey?` |
 | `toolCall` | MCP tool call | `tool`, `arguments?` (object, or one expression resolving to an object), `resultKey?`, `unwrapResult?` |
 | `invokeAppTool` | Run one of this view's [app tools](#app-tools) | `tool`, `arguments?` |
-| `sendMessage` | Chat message | `message` |
-| `updateContext` | Host context update | `context` |
+| `sendMessage` | Chat message from the user (`ui/message`) | `content` |
+| `updateContext` | Replace what the view has told the model (`ui/update-model-context`) | `content`, `structuredContent` |
 | `requestDisplayMode` | Display mode | `mode` |
 | `readResource` | Read a server resource through the host; `$result` is the list of content blocks | `uri`, `resultKey?` |
 | `downloadFile` | Ask the host to save a file | `filename`, `mimeType?`, exactly one of `data` (base64) or `url` (HTTPS) |
