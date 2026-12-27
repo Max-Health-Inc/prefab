@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+### Fixed
+
+- **`UpdateContext` reaches the model.** The action only merged its values into view state, so a view could never tell the model what the user did without posting a chat message. It now sends `ui/update-model-context` (or `prefab:update-context`) with `content` and `structuredContent`, the fields upstream uses, resolving `{{ }}` templates in both; a refused update runs `onError`, and a host without model context leaves the action a no-op. Python-generated `updateContext` actions, which carry those fields, did nothing before.
+- **`SendMessage` sends upstream's `content` field.** The builder emitted and the renderer read `message`, so a Python-generated `sendMessage` posted an empty message.
+
+### Changed
+
+- **`new UpdateContext({ content?, structuredContent? })`** replaces `new UpdateContext(context)`, and `SendMessage` takes a template string. To change view state, use `SetState`.
+
 ## [0.3.27] — 2026-12-27
 
 Catches up to upstream PrefectHQ/prefab v0.21–v0.22: app-provided tools, tool gateways, host resources and downloads, new components, dates, locale, forms and accessibility. The wire protocol stays `0.3`.

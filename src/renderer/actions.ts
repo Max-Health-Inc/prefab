@@ -198,7 +198,7 @@ async function dispatchOne(raw: ActionJSON, ctx: DispatchContext): Promise<boole
     case 'sendMessage':
       return handleSendMessage(action, ctx)
     case 'updateContext':
-      handleUpdateContext(action, ctx); break
+      return handleUpdateContext(action, ctx)
     case 'fetch':
       return handleFetch(action, ctx)
     case 'openFilePicker':
@@ -394,15 +394,21 @@ async function handleSendMessage(action: ActionJSON, ctx: DispatchContext): Prom
     log.warn('No MCP transport configured for sendMessage')
     return fail(ctx, 'Sending a message requires an MCP host connection')
   }
-  await ctx.transport.sendMessage(resolveStr(action.message, ctx))
+  await ctx.transport.sendMessage(resolveStr(action.content, ctx))
   return true
 }
 
-function handleUpdateContext(action: ActionJSON, ctx: DispatchContext): void {
-  const context = optionalRecord(action.context)
-  if (context != null) {
-    ctx.store.merge(context)
-    ctx.rerender()
+async function handleUpdateContext(action: ActionJSON, ctx: DispatchContext): Promise<boolean> {
+  const update: ModelContextUpdate = {}
+  if (action.content != null) update.content = [{ type: 'text', text: resolveStr(action.content, ctx) }]
+  const structured = optionalRecord(evaluateNested(action.structuredContent, ctx.store, ctx.scope))
+  if (structured) update.structuredContent = structured
+  if (!ctx.transport?.updateModelContext) return true
+  try {
+    await ctx.transport.updateModelContext(update)
+    return await succeed(action, ctx)
+  } catch (err) {
+    return reportActionError('updateContext', err, action.onError, ctx)
   }
 }
 

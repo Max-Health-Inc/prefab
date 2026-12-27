@@ -91,13 +91,18 @@ describe('MCP actions', () => {
   })
 
   it('SendMessage', () => {
-    expect(new SendMessage('Hello').toJSON()).toEqual({ action: 'sendMessage', message: 'Hello' })
+    expect(new SendMessage('Hello').toJSON()).toEqual({ action: 'sendMessage', content: 'Hello' })
   })
 
   it('UpdateContext', () => {
-    expect(new UpdateContext({ key: 'value' }).toJSON()).toEqual({
+    expect(new UpdateContext({ content: 'Board changed', structuredContent: { key: 'value' } }).toJSON()).toEqual({
       action: 'updateContext',
-      context: { key: 'value' },
+      content: 'Board changed',
+      structuredContent: { key: 'value' },
+    })
+    expect(new UpdateContext({ structuredContent: { key: 'value' } }).toJSON()).toEqual({
+      action: 'updateContext',
+      structuredContent: { key: 'value' },
     })
   })
 })

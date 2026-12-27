@@ -265,7 +265,7 @@ class Emitter implements EmitContext {
         return { event: { name: tool, ...(context != null && { context }) } }
       }
       case 'sendMessage': {
-        const message = typeof json.message === 'string' ? json.message : ''
+        const message = typeof json.content === 'string' ? json.content : ''
         return { event: { name: 'sendMessage', context: { message } } }
       }
       case 'openLink': {
