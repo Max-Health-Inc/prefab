@@ -4,7 +4,7 @@ import { createTooltip, addBarTooltipZones, addLineTooltipZones } from './toolti
 import {
   COLORS, AXIS_COLOR,
   chartLayout, createSvg, svgEl,
-  drawYAxis, drawYAxisRight, drawXAxisLabels, drawBaseline,
+  drawYAxis, drawYAxisRight, drawXAxisLabels, drawBaseline, drawAxisTitles,
   applyPipeFormat, resolveValueFormat, makeTooltipFormatter, addLegend, DEFAULT_CHART_WIDTH,
 } from './helpers.js'
 import type { ChartLayout } from './helpers.js'
@@ -25,12 +25,14 @@ function drawAxes(node: ComponentNode, p: CartesianProps, chartType: string, w: 
   const leftMax = leftSeries.length > 0 ? seriesMax(p.rows, leftSeries) : 1
   const rightMax = hasRight ? seriesMax(p.rows, rightSeries) : 1
 
-  const layout = chartLayout(w, p.height, p.showYAxis, hasRight)
+  const titles = { bottom: p.xAxisLabel, left: p.yAxisLabel }
+  const layout = chartLayout(w, p.height, p.showYAxis, hasRight, titles)
   const svg = createSvg(w, p.height, chartType)
 
   if (p.showYAxis) drawYAxis(svg, layout, leftMax, p.showGrid, resolveValueFormat(node))
   if (hasRight) drawYAxisRight(svg, layout, rightMax, p.yAxisRightFormat)
   drawBaseline(svg, layout)
+  drawAxisTitles(svg, layout, p.height, titles)
   return { layout, svg, leftMax, rightMax }
 }
 

@@ -27,6 +27,7 @@ import type {
   HostTheme,
 } from './bridge.js'
 import type { DisplayMode } from '../core/display-mode.js'
+import { withDeclaredDisplayModes } from './host-context.js'
 import { createHttpTransport, createNoopTransport } from './transport.js'
 import type { McpTransportOptions } from './transport.js'
 import type { McpTransport } from './actions.js'
@@ -131,7 +132,7 @@ export async function app(options?: AppOptions): Promise<PrefabApp> {
   if (useBridge) {
     bridge = new Bridge(options?.hostOrigin)
     bridge.connect()
-    hostContext = await bridge.initialize(options?.capabilities ?? { toolInput: true })
+    hostContext = await bridge.initialize(withDeclaredDisplayModes(options?.capabilities ?? { toolInput: true }))
     transport = bridge.createTransport()
   } else if (options?.transport) {
     transport = createHttpTransport(options.transport)

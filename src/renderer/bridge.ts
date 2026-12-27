@@ -30,6 +30,7 @@ import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
 import type { DisplayMode } from '../core/display-mode.js'
 import { availableDisplayModes, isBridgeMessage, parseHostTheme, prefabHostContext } from './host-context.js'
 import { stringifyValue } from '../core/stringify.js'
+import { assertDownloadAccepted, hostFileCapabilities, resourceContents, type HostFileCapabilities } from './mcp/host-files.js'
 
 // ── Public types ─────────────────────────────────────────────────────────────
 
@@ -111,6 +112,7 @@ export class Bridge {
   private sentRpcIds = new Set<number | string>()
   private postFn: ((msg: unknown) => void) | undefined
   private _hostSupportsSubscriptions = false
+  private hostFiles: HostFileCapabilities = { serverResources: false, downloadFile: false }
 
   constructor(hostOrigin = '*') {
     this.hostOrigin = hostOrigin
@@ -509,6 +511,7 @@ export class Bridge {
           this._hostSupportsSubscriptions =
             hostCaps.subscriptions === true ||
             resourcesCaps?.subscribe === true
+          this.hostFiles = hostFileCapabilities(hostCaps)
 
           resolve({
             hostName: optionalString(hostInfo.name),
@@ -577,7 +580,9 @@ export class Bridge {
         return this.subscribe(uri, onData, onError)
       },
       requestDisplayMode: (mode: DisplayMode): void => { this.requestMode(mode) },
-      capabilities: { subscriptions: this._hostSupportsSubscriptions },
+      readResource: async (uri: string): Promise<unknown[]> => resourceContents(await this.sendRpcRequest('resources/read', { uri })),
+      downloadFile: async (contents): Promise<void> => { assertDownloadAccepted(await this.sendRpcRequest('ui/download-file', { contents })) },
+      capabilities: { subscriptions: this._hostSupportsSubscriptions, ...this.hostFiles },
     }
   }
 

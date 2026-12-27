@@ -6,6 +6,23 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+### Added
+
+- **`readResource` and `downloadFile` actions** (`ReadResource`, `DownloadFile`), matching upstream prefab 0.22. `readResource` reads a server resource through the host (`resources/read`) and hands the content blocks to `onSuccess` as `$result`; `downloadFile` asks the host to save a file (`ui/download-file`) from base64 `data` or an HTTPS `url`, never both. Both need the host to list `serverResources` or `downloadFile` in its capabilities; otherwise, or when the user declines, `onError` runs. A filename with a directory, a non-HTTPS link and a link with credentials are refused before anything reaches the host. `McpTransport` gains optional `readResource` and `downloadFile`.
+- **Startup display modes, title and icon.** `rendererHtml()` and `registerViewerResource()` take `displayModes` and `icon` next to `title`; the page head carries them and the renderer announces the modes in `ui/initialize` before the first tool result. Unknown or empty modes and an icon that is not an image data URI throw.
+- **`Tree`**: browse flat parent/child records and select one by ID, with roving focus, arrow keys, Home/End, type-ahead, optional carets, icons and lines, and `onChange` with the ID as `$event`. Open branches and the selection survive re-renders and replaced `nodes` lists. Authoring rejects duplicate IDs, unknown parents and cycles; a reactive list with such rows renders the valid part and says it holds invalid items.
+- **`DropdownMenu` / `DropdownMenuItem`**: a button-triggered menu of actions. Arrow keys, Home/End and a typed letter move between items, Escape closes and returns focus to the trigger, and selecting an item runs its `onClick`, closes the menu and puts focus back on the trigger, also after the action re-renders the view. `disabled` takes an expression. In A2UI it becomes a Modal of buttons.
+- **`WaterfallChart`**: floating bars from a running total, with total rows (`totalKey`) that reset it, separate increase, decrease and total colors, dashed connectors, a category legend and signed tooltips.
+- **`PieChart` slice grouping**: `aggregateBelow` folds slices under a fraction of the total into `Other`, `aggregateExcept` keeps a list of labels (also a reactive list) and groups the rest. Invalid options throw when authored; invalid rows at render time show an alert instead of a chart.
+- **Chart axis titles**: `xAxisLabel` and `yAxisLabel` on `BarChart` and `LineChart`.
+- **Reactive chart inputs**: `LineChart` `series` and every chart's `height` accept a `{{ … }}` expression, and chart `data` accepts a reactive reference in the authoring types. Charts with reactive data (or a reactive pie selection) serialize `animate: false` unless set, so a host renderer does not replay the entry animation on every update.
+- **`DataTable` row details and search placeholder**: rows carrying a `_detail` component get a toggle button with `aria-expanded` and an accessible name built from `expandLabel` against the row ("Expand …" / "Collapse …", default "row"). `searchPlaceholder` sets the search input's placeholder.
+
+### Fixed
+
+- **Row records keep their keys.** The renderer camel-cased every key under a node, so `DataTable` rows and chart data with keys like `first_name` or `_id` rendered blank cells. Keys under `data` and `rows`, and keys starting with `_`, now stay as written.
+- **`Sparkline` resolves reactive `data`.** A `{{ … }}` data reference drew nothing.
+
 ## [0.3.26] — 2026-12-07
 
 ### Fixed

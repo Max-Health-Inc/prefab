@@ -11,8 +11,10 @@ import { evaluateTemplate, isRxExpression } from './rx.js'
 import { toCamelCase } from '../core/component.js'
 import { stringifyValue } from '../core/stringify.js'
 import { log } from '../core/logger.js'
-import { isRecord, optionalNumber, optionalRecord, optionalString, recordList, recordOrList, scalarStringRecord } from '../core/guards.js'
+import { isRecord, optionalNumber, optionalRecord, optionalString, recordOrList, scalarStringRecord } from '../core/guards.js'
 import { isDisplayMode, type DisplayMode } from '../core/display-mode.js'
+import { extractPrefabPayload, extractPrefabUpdate } from './mcp/prefab-envelope.js'
+import { downloadHostFile, readHostResource, type DownloadContent, type DownloadFileRequest } from './mcp/host-files.js'
 
 /**
  * Recursively normalise action JSON keys from snake_case to camelCase.
@@ -51,8 +53,12 @@ export interface McpTransport {
   subscribe?(uri: string, onData: (data: unknown) => void, onError?: (error: unknown) => void): () => void
   /** Ask the host to show this view in another display mode. */
   requestDisplayMode?(mode: DisplayMode): void
+  /** Read a server resource through the host (`resources/read`), resolving to its content blocks. */
+  readResource?(uri: string): Promise<unknown[]>
+  /** Ask the host to save files (`ui/download-file`); rejects when the host declines. */
+  downloadFile?(contents: DownloadContent[]): Promise<void>
   /** Transport capabilities discovered during handshake. */
-  readonly capabilities?: { subscriptions?: boolean }
+  readonly capabilities?: { subscriptions?: boolean; serverResources?: boolean; downloadFile?: boolean }
 }
 
 /** Toast event — emitted for showToast actions */
@@ -150,6 +156,10 @@ async function dispatchOne(raw: ActionJSON, ctx: DispatchContext): Promise<void>
       return handleCallHandler(action, ctx)
     case 'requestDisplayMode':
       { handleRequestDisplayMode(action, ctx); return; }
+    case 'readResource':
+      return runHostAction('readResource', action, ctx, () => readHostResource(ctx.transport, resolveStr(action.uri, ctx)))
+    case 'downloadFile':
+      return runHostAction('downloadFile', action, ctx, () => downloadHostFile(ctx.transport, downloadRequest(action, ctx)))
     case 'subscribe':
       { handleSubscribe(action, ctx); return; }
     case 'unsubscribe':
@@ -397,6 +407,36 @@ function handleRequestDisplayMode(action: ActionJSON, ctx: DispatchContext): voi
   }
 }
 
+async function runHostAction(label: string, action: ActionJSON, ctx: DispatchContext, run: () => Promise<unknown>): Promise<void> {
+  try {
+    const result = await run()
+    const resultKey = optionalString(action.resultKey)
+    if (resultKey !== undefined) {
+      ctx.store.set(resultKey, result)
+      ctx.rerender()
+    }
+    await runCallbacks(action.onSuccess, ctx, { $result: result })
+  } catch (err) {
+    await reportActionError(label, err, action.onError, ctx)
+  }
+}
+
+function optionalResolved(value: unknown, ctx: DispatchContext): string | undefined {
+  return value == null ? undefined : resolveStr(value, ctx)
+}
+
+function downloadRequest(action: ActionJSON, ctx: DispatchContext): DownloadFileRequest {
+  const mimeType = optionalResolved(action.mimeType, ctx)
+  const data = optionalResolved(action.data, ctx)
+  const url = optionalResolved(action.url, ctx)
+  return {
+    filename: resolveStr(action.filename, ctx),
+    ...(mimeType !== undefined && { mimeType }),
+    ...(data !== undefined && { data }),
+    ...(url !== undefined && { url }),
+  }
+}
+
 // ── Subscriptions ────────────────────────────────────────────────────────────
 
 /** Active subscription cleanups keyed by resource URI. */
@@ -507,71 +547,9 @@ export function clearAllSubscriptions(): void {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
-type PrefabEnvelope = Record<string, unknown> & { $prefab: unknown }
-
-interface PrefabUpdateEnvelope extends PrefabEnvelope {
-  update: Record<string, unknown> & { state: unknown }
-}
-
-function parseJsonText(text: string): unknown {
-  try {
-    const parsed: unknown = JSON.parse(text)
-    return parsed
-  } catch {
-    return undefined
-  }
-}
-
-function findPrefabEnvelope<T extends Record<string, unknown>>(
-  result: unknown,
-  match: (value: Record<string, unknown>) => value is T,
-): T | null {
-  if (!isRecord(result)) return null
-  if (match(result)) return result
-
-  const sc = result.structuredContent
-  if (isRecord(sc) && match(sc)) return sc
-
-  for (const block of recordList(result.content)) {
-    if (block.type !== 'text' || typeof block.text !== 'string') continue
-    const parsed = parseJsonText(block.text)
-    if (isRecord(parsed) && match(parsed)) return parsed
-  }
-  return null
-}
-
-function isPrefabView(value: Record<string, unknown>): value is PrefabEnvelope {
-  return '$prefab' in value && 'view' in value
-}
-
-/** Check if an object is a prefab state-update payload (`{ $prefab, update: { state } }`). */
-function isPrefabUpdate(value: Record<string, unknown>): value is PrefabUpdateEnvelope {
-  return '$prefab' in value && isRecord(value.update) && 'state' in value.update
-}
-
-/**
- * Extract a prefab wire payload from a tool call result.
- *
- * Checks both the result itself and `structuredContent` for a `$prefab` marker.
- * Also inspects MCP content arrays for JSON text blocks containing `$prefab`.
- */
-export function extractPrefabPayload(result: unknown): Record<string, unknown> | null {
-  return findPrefabEnvelope(result, isPrefabView)
-}
-
-/**
- * Extract a prefab state-update payload from a tool call result.
- *
- * Mirrors extractPrefabPayload but matches `{ $prefab, update: { state } }`
- * (the shape produced by `display_update()`).
- */
-export function extractPrefabUpdate(result: unknown): Record<string, unknown> | null {
-  return findPrefabEnvelope(result, isPrefabUpdate)
-}
-
 /** If a result contains a display_update() payload, merge its state into the store and fire actions. Returns true if a state delta was applied. */
 function applyPrefabUpdate(result: unknown, ctx: DispatchContext): boolean {
-  const updateData = findPrefabEnvelope(result, isPrefabUpdate)
+  const updateData = extractPrefabUpdate(result)
   if (!updateData) return false
   const { update } = updateData
   const state = optionalRecord(update.state)

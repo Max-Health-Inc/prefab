@@ -82,9 +82,9 @@ Form:         Form, Input, Textarea, Button, ButtonGroup,
               Calendar, DatePicker, Field, FieldTitle, FieldDescription,
               FieldContent, FieldError, ChoiceCard
 Interactive:  Tabs, Tab, Accordion, AccordionItem, Dialog, Popover, Tooltip,
-              HoverCard, Carousel
+              HoverCard, Carousel, DropdownMenu, DropdownMenuItem, Tree
 Charts:       BarChart, LineChart, AreaChart, PieChart, RadarChart, ScatterChart,
-              Sparkline, RadialChart, Histogram
+              WaterfallChart, Sparkline, RadialChart, Histogram
 Media:        Image, Audio, Video, Embed, Svg, DropZone, Mermaid, PdfViewer
 Alert:        Alert, AlertTitle, AlertDescription
 Control:      ForEach, If, Elif, Else, Condition, Define, Use, Slot
@@ -125,6 +125,8 @@ Actions are serialized as objects with an `action` field:
 | `sendMessage` | Chat message | `message` |
 | `updateContext` | Host context update | `context` |
 | `requestDisplayMode` | Display mode | `mode` |
+| `readResource` | Read a server resource through the host; `$result` is the list of content blocks | `uri`, `resultKey?` |
+| `downloadFile` | Ask the host to save a file | `filename`, `mimeType?`, exactly one of `data` (base64) or `url` (HTTPS) |
 | `subscribe` | Resource subscription, polling fallback | `uri`, `stateKey`, `push?`, `fallbackInterval?`, `fallbackTool?`, `fallbackArgs?`, `onData?` |
 | `unsubscribe` | End a subscription | `uri` |
 

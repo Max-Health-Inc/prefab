@@ -58,6 +58,7 @@ export type { PipeFn } from '../rx/pipes.js'
 export { registerComponent } from './engine.js'
 export type { RenderFn, RenderResult, RenderFnReturn, ComponentNode, RenderContext } from './engine.js'
 export { DestroyRegistry } from './engine.js'
+export type { DownloadContent } from './mcp/host-files.js'
 export type {
   AppCapabilities,
   HostCapabilities,

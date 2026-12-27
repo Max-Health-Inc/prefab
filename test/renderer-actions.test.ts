@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeEach } from 'bun:test'
 import { dispatchActions, clearAllIntervals } from '../src/renderer/actions'
 import type { McpTransport } from '../src/renderer/actions'
-import { extractPrefabPayload, extractPrefabUpdate } from '../src/renderer/actions'
+import { extractPrefabPayload, extractPrefabUpdate } from '../src/renderer/mcp/prefab-envelope'
 import { makeDispatchCtx, mockTransport } from './helpers/render'
 
 // ── toolCall action ──────────────────────────────────────────────────────────

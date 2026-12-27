@@ -1,6 +1,6 @@
-import { resolveValue } from '../../engine.js'
+import { resolveStr, resolveValue } from '../../engine.js'
 import type { ComponentNode, RenderContext } from '../../engine.js'
-import { isRecord, optionalNumber, optionalString, recordList } from '../../../core/guards.js'
+import { isRecord, optionalString, recordList } from '../../../core/guards.js'
 import type { SeriesEntry } from './helpers.js'
 
 export type ChartRow = Record<string, unknown>
@@ -35,16 +35,20 @@ function parseSeriesEntry(value: unknown): SeriesEntry | undefined {
   }
 }
 
-export function chartSeries(node: ComponentNode): SeriesEntry[] {
-  if (!Array.isArray(node.series)) return []
-  return node.series.flatMap((entry: unknown) => {
+/** The series list, literal or resolved from a `{{ … }}` reference; malformed entries are dropped. */
+export function chartSeries(node: ComponentNode, ctx: RenderContext): SeriesEntry[] {
+  const series = resolveValue(node.series, ctx)
+  if (!Array.isArray(series)) return []
+  return series.flatMap((entry: unknown) => {
     const parsed = parseSeriesEntry(entry)
     return parsed ? [parsed] : []
   })
 }
 
-export function chartHeight(node: ComponentNode, fallback: number): number {
-  return optionalNumber(node.height) ?? fallback
+/** The height in pixels, literal or resolved from a reactive expression; anything else is `fallback`. */
+export function chartHeight(node: ComponentNode, fallback: number, ctx: RenderContext): number {
+  const height = Number(resolveValue(node.height, ctx) ?? Number.NaN)
+  return Number.isFinite(height) && height > 0 ? height : fallback
 }
 
 export function seriesMax(rows: ChartRow[], series: SeriesEntry[]): number {
@@ -77,13 +81,21 @@ export interface CartesianProps {
   xAxisFormat: string | undefined
   tooltipXFormat: string | undefined
   yAxisRightFormat: string | undefined
+  xAxisLabel: string | undefined
+  yAxisLabel: string | undefined
+}
+
+function axisTitle(value: unknown, ctx: RenderContext): string | undefined {
+  if (value == null) return undefined
+  const title = resolveStr(value, ctx)
+  return title === '' ? undefined : title
 }
 
 export function cartesianProps(node: ComponentNode, ctx: RenderContext): CartesianProps {
   return {
     rows: chartRows(node, ctx),
-    series: chartSeries(node),
-    height: chartHeight(node, 300),
+    series: chartSeries(node, ctx),
+    height: chartHeight(node, 300, ctx),
     showYAxis: node.showYAxis !== false,
     showGrid: node.showGrid === true,
     showYAxisRight: node.showYAxisRight === true,
@@ -94,5 +106,7 @@ export function cartesianProps(node: ComponentNode, ctx: RenderContext): Cartesi
     xAxisFormat: optionalString(node.xAxisFormat),
     tooltipXFormat: optionalString(node.tooltipXFormat),
     yAxisRightFormat: optionalString(node.yAxisRightFormat),
+    xAxisLabel: node.xAxis == null ? undefined : axisTitle(node.xAxisLabel, ctx),
+    yAxisLabel: node.showYAxis === false ? undefined : axisTitle(node.yAxisLabel, ctx),
   }
 }

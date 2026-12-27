@@ -9,7 +9,7 @@ import { isComponentNode } from '../node-guard.js'
 
 const uid = (prefix: string): string => `${prefix}-${Math.random().toString(36).slice(2, 8)}`
 
-function renderTrigger(trigger: unknown, ctx: RenderContext): HTMLElement | undefined {
+export function renderTrigger(trigger: unknown, ctx: RenderContext): HTMLElement | undefined {
   if (!isComponentNode(trigger)) return undefined
   const rendered = renderNode(trigger, ctx)
   if (rendered instanceof HTMLElement) return rendered

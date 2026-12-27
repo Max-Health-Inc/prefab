@@ -43,6 +43,11 @@ export function toSnakeCase(key: string): string {
   return key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)
 }
 
+/** Join CSS classes, skipping empty ones; a reactive class keeps its `{{ … }}` text. */
+export function mergeCssClass(...classes: (RxStr | false | undefined)[]): string | undefined {
+  return classes.flatMap(cls => cls === undefined || cls === false ? [] : [String(cls)]).filter(Boolean).join(' ') || undefined
+}
+
 /** Serialize a value for JSON output */
 export function serializeValue(v: unknown): unknown {
   if (v === undefined || v === null) return undefined

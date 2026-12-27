@@ -32,11 +32,10 @@ import type { McpToolResult, PrefabWireFormat, PrefabUpdateWire } from '../src/i
 import { Store } from '../src/renderer/state'
 import {
   dispatchActions,
-  extractPrefabPayload,
-  extractPrefabUpdate,
   clearAllSubscriptions,
   clearAllIntervals,
 } from '../src/renderer/actions'
+import { extractPrefabPayload, extractPrefabUpdate } from '../src/renderer/mcp/prefab-envelope'
 import type { DispatchContext, McpTransport } from '../src/renderer/actions'
 import { makeDispatchCtx, mockTransport } from './helpers/render'
 

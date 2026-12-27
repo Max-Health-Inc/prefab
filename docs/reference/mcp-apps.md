@@ -733,7 +733,9 @@ has the details.
 - **`_meta.ui.domain`**: a stable sandbox origin, for OAuth callbacks or CORS allowlists. The format is host-specific, such as `{hash}.claudemcpcontent.com` or `www-example-com.oaiusercontent.com`. It sits on the resource next to `csp`.
 - **`_meta.ui.prefersBorder`**: `true` asks the host for a border and background, `false` for none. Set it explicitly, since host defaults differ.
 - **Capability negotiation**: a client announces MCP Apps support under `capabilities.extensions["io.modelcontextprotocol/ui"]`, and ext-apps' `getUiCapability()` reads it. On the server side, `registerViewerResource` declares the extension for you (opt out with `declareCapability: false`).
-- **Newer than `2026-01-26`**: the ext-apps SDK and the draft spec add `ui/download-file` (host-mediated downloads, since a sandboxed iframe cannot download) and `sampling/createMessage` (behind `hostCapabilities.sampling`). Check the host's capabilities before using them.
+- **Startup display modes, title and icon**: `rendererHtml({ displayModes: ['inline', 'fullscreen'], title: 'Sales dashboard', icon: 'data:image/svg+xml,…' })` (also on `registerViewerResource`) writes them into the page head. The renderer announces the modes in `ui/initialize` before the first tool result; hosts that label views from the head read the title and icon. The icon must be an image data URI.
+- **Reading resources and saving files**: the `readResource` action sends `resources/read` when the host lists `hostCapabilities.serverResources`, and `downloadFile` sends `ui/download-file` (an embedded base64 resource or an HTTPS `resource_link`) when it lists `hostCapabilities.downloadFile`. Without the capability, or when the user declines, the action's `onError` runs.
+- **Newer than `2026-01-26`**: the draft spec also adds `sampling/createMessage` (behind `hostCapabilities.sampling`). Check the host's capabilities before using it.
 
 ## Reference
 

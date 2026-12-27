@@ -21,6 +21,7 @@ import type { A2uiComponentProps, A2uiAction, A2uiDiagnosticKind, A2uiDynamicStr
 import type { BindingResult } from './expr.js'
 import { a2uiIconName } from './icons.js'
 import { CONTROL_MAPPERS } from './control.js'
+import { MENU_MAPPERS } from './menu.js'
 import { mapTable, mapDataTable, TABLE_PART_TYPES } from './table.js'
 
 /** A2UI properties for one component, before the emitter assigns its id. */
@@ -410,6 +411,7 @@ const FORM_MAPPERS: Record<string, Mapper> = {
 
 // A Switch is a checkbox with a different affordance; A2UI Basic has one control for both.
 FORM_MAPPERS.Switch = FORM_MAPPERS.Checkbox
+FORM_MAPPERS.DropdownMenuItem = FORM_MAPPERS.Button
 
 // ── Composites ───────────────────────────────────────────────────────────────
 
@@ -488,11 +490,7 @@ const COMPOSITE_MAPPERS: Record<string, Mapper> = {
       ctx.note('unsupported', 'Dialog', 'no dialog body to render')
       return undefined
     }
-    // A2UI's Modal takes any component as its trigger, so a prefab trigger that
-    // will not map on its own does not have to cost the dialog. prefab's own
-    // trigger is usually a Button with no onClick — opening the dialog is
-    // implicit — which the Button mapper rightly refuses, so falling back to the
-    // label as Text is the difference between a working Modal and none at all.
+    // A trigger Button has no onClick, which the Button mapper refuses; its label as Text keeps the Modal.
     const triggerNode = toComponentJSON(node.trigger)
     const label = triggerNode != null
       ? textOf(triggerNode, 'label', 'content') ?? textOf(node, 'title') ?? 'Open'
@@ -524,6 +522,7 @@ const MAPPERS: Record<string, Mapper> = {
   ...FORM_MAPPERS,
   ...COMPOSITE_MAPPERS,
   ...CONTROL_MAPPERS,
+  ...MENU_MAPPERS,
   Image: media('Image'),
   Video: media('Video'),
   Audio: media('AudioPlayer'),
@@ -547,7 +546,7 @@ const CONSUMED_BY_PARENT = new Set<string>([
 const KNOWN_UNSUPPORTED: Record<string, string | undefined> = {
   LineChart: 'charts', BarChart: 'charts', AreaChart: 'charts', PieChart: 'charts',
   ScatterChart: 'charts', RadarChart: 'charts', RadialChart: 'charts',
-  Histogram: 'charts', Sparkline: 'charts',
+  Histogram: 'charts', Sparkline: 'charts', WaterfallChart: 'charts', Tree: 'tree views',
   Svg: 'inline vector graphics', Mermaid: 'diagrams', Embed: 'embedded frames',
   DropZone: 'file uploads', Ring: 'progress rings', Loader: 'loading indicators',
   Progress: 'progress bars',
