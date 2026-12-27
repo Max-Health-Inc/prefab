@@ -318,8 +318,24 @@ export function DatePicker(props: DatePickerProps): StatefulComponent {
 
 // ── Field ────────────────────────────────────────────────────────────────────
 
-export function Field(props?: ContainerProps): ContainerComponent {
-  return new ContainerComponent('Field', props)
+export interface FieldProps extends ContainerProps {
+  /** Error state, often an expression such as `rx('!email')`: marks the controls and shows the FieldError messages. */
+  invalid?: boolean | RxStr
+  /** Disables every control inside the field. */
+  disabled?: boolean | RxStr
+}
+
+export function Field(props?: FieldProps): ContainerComponent {
+  const c = new ContainerComponent('Field', props)
+  c.getProps = () => fieldStateProps(props)
+  return c
+}
+
+function fieldStateProps(props?: FieldProps): Record<string, unknown> {
+  return {
+    ...(props?.invalid !== undefined && { invalid: typeof props.invalid === 'boolean' ? props.invalid : String(props.invalid) }),
+    ...(props?.disabled !== undefined && { disabled: typeof props.disabled === 'boolean' ? props.disabled : String(props.disabled) }),
+  }
 }
 
 // ── FieldTitle ───────────────────────────────────────────────────────────────
@@ -354,7 +370,7 @@ export function FieldError(content: RxStr, props?: ComponentProps): Component {
 
 // ── ChoiceCard ───────────────────────────────────────────────────────────────
 
-export interface ChoiceCardProps extends ContainerProps {
+export interface ChoiceCardProps extends FieldProps {
   value: string
   label?: string
   description?: string
@@ -366,6 +382,7 @@ export interface ChoiceCardProps extends ContainerProps {
 export function ChoiceCard(props: ChoiceCardProps): ContainerComponent {
   const c = new ContainerComponent('ChoiceCard', props)
   c.getProps = () => ({
+    ...fieldStateProps(props),
     value: props.value,
     // Not stateful, so it carries its own label.
     ...(props.label && { label: props.label }),

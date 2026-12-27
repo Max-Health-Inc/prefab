@@ -7,6 +7,12 @@
 }
 .pf-card:not(:has(> .pf-card-header, > .pf-card-content, > .pf-card-footer)) { padding: 1.5rem; }
 
+.pf-card-variant-outline     { background: transparent; box-shadow: none; }
+.pf-card-variant-muted       { background: color-mix(in oklab, var(--muted) 50%, var(--card)); box-shadow: none; }
+.pf-card-variant-destructive { background: color-mix(in oklab, var(--destructive) 10%, var(--card)); border-color: color-mix(in oklab, var(--destructive) 40%, transparent); }
+.pf-card-variant-ghost       { background: transparent; border-color: transparent; box-shadow: none; }
+.pf-card-variant-elevated    { box-shadow: var(--shadow-md); }
+
 .pf-card[role="button"] { transition: border-color 0.15s, box-shadow 0.15s; }
 .pf-card[role="button"]:hover { border-color: color-mix(in oklab, var(--primary) 35%, var(--border)); box-shadow: var(--shadow-md); }
 
@@ -66,6 +72,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1rem;
+  height: var(--pf-badge-height, auto);
   white-space: nowrap;
   transition: background-color 0.15s;
 }

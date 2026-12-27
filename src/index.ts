@@ -18,6 +18,10 @@ export type { LogLevel, Logger } from './core/logger.js'
 // ── App ──────────────────────────────────────────────────────────────────────
 export { PrefabApp, PROTOCOL_VERSION } from './app.js'
 export type { PrefabAppOptions, PrefabWireFormat, Theme, LayoutHints, ColorMode } from './app.js'
+export { AppTool, exposedSchema } from './app-tools.js'
+export type { AppToolOptions, AppToolJSON } from './app-tools.js'
+export { ToolGateway } from './tool-resolver.js'
+export type { ResolvedTool, ToolResolver, ToolRef, ToolFunction, SerializeOptions } from './tool-resolver.js'
 export { compileThemeCss } from './core/theme-css.js'
 export type { ThemeVars } from './core/theme-css.js'
 
@@ -52,7 +56,8 @@ export {
 export type { FormProps, InputProps, ButtonVariant, ButtonSize } from './components/form/index.js'
 
 // ── Interactive ──────────────────────────────────────────────────────────────
-export { Tabs, Tab, Accordion, AccordionItem, Dialog, Popover, Tooltip, HoverCard, Carousel } from './components/interactive/index.js'
+export { Tabs, Tab, Accordion, AccordionItem, Dialog, Popover, DropdownMenu, DropdownMenuItem, Tree, Tooltip, HoverCard, Carousel } from './components/interactive/index.js'
+export type { OverlaySide, DropdownMenuProps, DropdownMenuItemProps, TreeNode, TreeProps } from './components/interactive/index.js'
 
 // ── Control Flow ─────────────────────────────────────────────────────────────
 export { ForEach, If, Elif, Else, Define, Use, Slot } from './components/control/index.js'
@@ -68,8 +73,8 @@ export { PdfViewer } from './components/pdf/index.js'
 export type { PdfViewerProps, PdfZoom } from './components/pdf/index.js'
 
 // ── Charts ───────────────────────────────────────────────────────────────────
-export { BarChart, LineChart, AreaChart, PieChart, RadarChart, ScatterChart, Sparkline, RadialChart, Histogram } from './components/charts/index.js'
-export type { ChartSeries, BaseChartProps, BarChartProps, CategoricalChartProps, PieChartProps, ScatterChartProps, RadarChartProps, SparklineProps, RadialChartProps, HistogramProps } from './components/charts/index.js'
+export { BarChart, LineChart, AreaChart, PieChart, RadarChart, ScatterChart, WaterfallChart, Sparkline, RadialChart, Histogram } from './components/charts/index.js'
+export type { ChartSeries, ChartData, ChartHeight, BaseChartProps, AxisLabelProps, BarChartProps, LineChartProps, CategoricalChartProps, PieChartProps, ScatterChartProps, RadarChartProps, WaterfallChartProps, SparklineProps, RadialChartProps, HistogramProps } from './components/charts/index.js'
 
 // ── Auto-rendering ───────────────────────────────────────────────────────────
 export { autoDetail, autoTable, statusVariant, registerStatusVariants } from './auto/index.js'
@@ -92,8 +97,8 @@ export type { AutoProgressStep, AutoProgressOptions } from './auto/progress.js'
 // ── MCP Display Helpers ──────────────────────────────────────────────────────
 export { display, display_form, display_update, display_error, display_success, displayForm, displayUpdate, displayError, displaySuccess } from './mcp/display.js'
 export type { DisplayOptions, DisplayFormOptions, DisplayUpdateOptions, DisplayErrorOptions, DisplaySuccessOptions, StateUpdate, PrefabUpdateWire } from './mcp/display.js'
-export { toolResult } from './mcp/result.js'
-export type { ToolResultOptions } from './mcp/result.js'
+export { toolResult, leanResult } from './mcp/result.js'
+export type { ToolResultOptions, LeanResultOptions } from './mcp/result.js'
 export { themeBridgeCss, VSCODE_BRIDGE } from './mcp/theme-bridge.js'
 export type { ThemeBridge, VsCodeTokenSource } from './mcp/theme-bridge.js'
 export { resourceMeta, registerViewerResource, rendererHtml, PREFAB_CDN_META, PREFAB_RESOURCE_URI, uiToolMeta, MCP_APP_MIME, APPS_EXTENSION, DEFAULT_VIEWER_CACHE } from './mcp/resource.js'
@@ -110,12 +115,15 @@ export { display_a2ui, displayA2ui, registerA2uiResource, a2uiPayload, A2UI_RESO
 export type { DisplayA2uiOptions, A2uiResourceOptions } from './mcp/a2ui.js'
 
 // ── Re-export actions and rx for convenience ─────────────────────────────────
-export { rx, Rx, ITEM, INDEX, EVENT, ERROR, RESULT, STATE, signal, Signal, collection, Collection, Ref, registerPipe, unregisterPipe, listPipes, resetAutoState } from './rx/index.js'
+export { rx, Rx, ITEM, INDEX, EVENT, ERROR, RESULT, TODAY, NOW, STATE, signal, Signal, collection, Collection, Ref, registerPipe, unregisterPipe, listPipes, resetAutoState } from './rx/index.js'
 export type { SignalValue, SignalOptions, PipeFn } from './rx/index.js'
-export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, OpenLink, SetInterval, Fetch, OpenFilePicker, CallHandler } from './actions/client.js'
+export { SetState, ToggleState, AppendState, PopState, ShowToast, CloseOverlay, Focus, OpenLink, SetInterval, Fetch, OpenFilePicker, CallHandler } from './actions/client.js'
 export { CallTool, SendMessage, UpdateContext, RequestDisplayMode } from './actions/mcp.js'
+export { InvokeAppTool } from './actions/app-tool.js'
 export { Subscribe, Unsubscribe } from './actions/subscribe.js'
 export type { SubscribeOpts } from './actions/subscribe.js'
+export { ReadResource, DownloadFile } from './actions/mcp.js'
+export type { HostActionOpts, DownloadFileOpts } from './actions/mcp.js'
 export { set, toggle, append, pop } from './actions/sugar.js'
 export type { StateTarget } from './actions/sugar.js'
 export type { Action, ActionJSON } from './actions/types.js'

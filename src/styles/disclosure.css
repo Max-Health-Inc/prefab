@@ -18,7 +18,7 @@
   font-weight: 500;
   line-height: 1.25rem;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
   transition: color 0.15s, border-color 0.15s;
 }
 .pf-tab-trigger:hover { color: var(--foreground); }
@@ -44,7 +44,7 @@
   font-weight: 500;
   line-height: 1.25rem;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
 }
 .pf-accordion-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pf-accordion-trigger::after {
@@ -87,7 +87,7 @@
   line-height: 1;
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(4px);
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
   transform: translateY(-50%);
   transition: opacity 0.15s, background-color 0.15s;
 }

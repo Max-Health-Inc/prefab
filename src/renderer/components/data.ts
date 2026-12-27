@@ -1,17 +1,15 @@
 /**
- * Data display renderers — DataTable, Badge, Metric, Progress, Separator, etc.
+ * Data display renderers — Badge, Metric, Progress, Separator, Sparkline, etc.
  */
 
-import { registerComponent, resolveStr, resolveValue, el, makeDispatchCtx } from '../engine.js'
+import { registerComponent, resolveStr, resolveValue, el } from '../engine.js'
 import type { ComponentNode, RenderContext } from '../engine.js'
-import { dispatchActions, fireAndForget } from '../actions.js'
-import { stringifyValue } from '../../core/stringify.js'
-import { isRecord, optionalNumber, optionalString, recordList } from '../../core/guards.js'
+import { optionalNumber, optionalString } from '../../core/guards.js'
 import { svgEl } from './charts/helpers.js'
+import { chartHeight, chartValues } from './charts/props.js'
 import { fillIcon } from '../icons.js'
 
 export function registerDataComponents(): void {
-  registerComponent('DataTable', renderDataTable)
   registerComponent('Badge', renderBadge)
   registerComponent('Dot', renderDot)
   registerComponent('Metric', renderMetric)
@@ -21,117 +19,6 @@ export function registerDataComponents(): void {
   registerComponent('Loader', renderLoader)
   registerComponent('Icon', renderIcon)
   registerComponent('Sparkline', renderSparkline)
-}
-
-function renderDataTable(node: ComponentNode, ctx: RenderContext): HTMLElement {
-  const wrapper = el('div', 'pf-datatable-wrapper')
-  const table = document.createElement('table')
-  table.className = 'pf-datatable'
-
-  const cols = recordList(node.columns).map(c => ({
-    key: stringifyValue(c.key),
-    header: c.header != null ? stringifyValue(c.header) : undefined,
-    format: optionalString(c.format),
-    accessor: optionalString(c.accessor),
-  }))
-  const rows = resolveValue(node.rows, ctx)
-  const rowKey = optionalString(node.rowKey)
-  const selectedExpr = optionalString(node.selected)
-
-  // Header
-  const thead = document.createElement('thead')
-  const headerRow = document.createElement('tr')
-  for (const col of cols) {
-    const th = document.createElement('th')
-    th.className = 'pf-datatable-th'
-    th.setAttribute('scope', 'col')
-    th.textContent = col.header ?? col.key
-    headerRow.appendChild(th)
-  }
-  thead.appendChild(headerRow)
-  table.appendChild(thead)
-
-  // Body
-  const tbody = document.createElement('tbody')
-  if (Array.isArray(rows)) {
-    const selectedVal = selectedExpr != null ? resolveValue(selectedExpr, ctx) : undefined
-
-    for (const row of rows) {
-      const tr = document.createElement('tr')
-      tr.className = 'pf-datatable-row'
-      const item: unknown = row
-      const rec = isRecord(item) ? item : {}
-      // A primitive row (string/number/boolean) IS the cell value — `row[col.key]`
-      // would be undefined and render blank. Common for a plain string list.
-      const isPrimitiveRow = row === null || typeof row !== 'object'
-
-      // Highlight selected row
-      if (rowKey && selectedVal != null && rec[rowKey] != null && stringifyValue(rec[rowKey]) === stringifyValue(selectedVal)) {
-        tr.classList.add('pf-datatable-row-selected')
-      }
-
-      // Row click actions
-      if (node.onRowClick != null && rowKey) {
-        tr.classList.add('pf-datatable-row-clickable')
-        tr.addEventListener('click', () => {
-          const rowScope = { ...ctx.scope, $item: item, $index: rows.indexOf(row) }
-          const dispCtx = makeDispatchCtx({ ...ctx, scope: rowScope })
-          fireAndForget(dispatchActions(node.onRowClick, dispCtx), 'onRowClick')
-        })
-      }
-
-      for (const col of cols) {
-        const td = document.createElement('td')
-        td.className = 'pf-datatable-td'
-        let cellVal: unknown
-        if (col.accessor) {
-          // accessor is a pipe expression like "name | humanName" — resolve it with $item scope
-          // accessor already includes any formatting, so skip format when accessor is present
-          cellVal = resolveValue(`{{ $item.${col.accessor} }}`, { ...ctx, scope: { ...ctx.scope, $item: item } })
-        } else {
-          cellVal = isPrimitiveRow ? row : rec[col.key]
-          // Apply format pipe if specified (works for both built-in and custom pipes)
-          if (col.format && cellVal != null) {
-            cellVal = resolveValue(`{{ __fmtVal | ${col.format} }}`, { ...ctx, scope: { ...ctx.scope, __fmtVal: cellVal } })
-          }
-        }
-        td.textContent = stringifyValue(cellVal)
-        tr.appendChild(td)
-      }
-      tbody.appendChild(tr)
-    }
-  }
-  if (!Array.isArray(rows) || rows.length === 0) {
-    const tr = document.createElement('tr')
-    const td = document.createElement('td')
-    td.className = 'pf-datatable-empty'
-    td.colSpan = Math.max(1, cols.length)
-    td.textContent = 'No results'
-    tr.appendChild(td)
-    tbody.appendChild(tr)
-  }
-  table.appendChild(tbody)
-
-  // Search
-  if (node.search === true) {
-    const input = document.createElement('input')
-    input.type = 'text'
-    input.placeholder = 'Search...'
-    input.className = 'pf-datatable-search'
-    input.setAttribute('aria-label', 'Search table')
-    input.addEventListener('input', () => {
-      const q = input.value.toLowerCase()
-      for (const tr of tbody.querySelectorAll<HTMLTableRowElement>('tr.pf-datatable-row')) {
-        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none'
-      }
-    })
-    wrapper.appendChild(input)
-  }
-
-  const scroll = el('div', 'pf-datatable-scroll')
-  scroll.appendChild(table)
-  wrapper.appendChild(scroll)
-  return wrapper
 }
 
 function renderBadge(node: ComponentNode, ctx: RenderContext): HTMLElement {
@@ -258,13 +145,13 @@ function renderIcon(node: ComponentNode, ctx: RenderContext): HTMLElement {
   return e
 }
 
-function renderSparkline(node: ComponentNode, _ctx: RenderContext): HTMLElement {
+function renderSparkline(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const e = el('div', 'pf-sparkline')
-  const data = Array.isArray(node.data) ? node.data.filter((n): n is number => typeof n === 'number' && Number.isFinite(n)) : []
+  const data = chartValues(node, ctx) ?? []
   if (data.length === 0) return e
 
   const w = optionalNumber(node.width) ?? 120
-  const h = optionalNumber(node.height) ?? 32
+  const h = chartHeight(node, 32, ctx)
   const max = Math.max(...data)
   const min = Math.min(...data)
   const range = max - min || 1

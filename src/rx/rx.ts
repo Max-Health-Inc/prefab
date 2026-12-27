@@ -155,6 +155,25 @@ export class Rx {
     return this.pipe('datetime')
   }
 
+  /** The browser-local calendar day as `YYYY-MM-DD`. */
+  localDate(): Rx {
+    return this.pipe('localDate')
+  }
+
+  /** Add whole days to a calendar date. */
+  addDays(days: number): Rx {
+    return this.pipe('addDays', days)
+  }
+
+  /** Add whole months, clamping the day to the end of the target month. */
+  addMonths(months: number): Rx {
+    return this.pipe('addMonths', months)
+  }
+
+  startOfMonth(): Rx {
+    return this.pipe('startOfMonth')
+  }
+
   upper(): Rx {
     return this.pipe('upper')
   }
@@ -167,8 +186,8 @@ export class Rx {
     return this.pipe('truncate', maxLength)
   }
 
-  pluralize(word?: string): Rx {
-    return this.pipe('pluralize', word)
+  pluralize(word?: string, plural?: string): Rx {
+    return this.pipe('pluralize', word, plural)
   }
 
   length(): Rx {
@@ -204,15 +223,12 @@ export class Rx {
   /**
    * Append an arbitrary pipe filter: `rx('x').pipe('humanName')` → `{{ x | humanName }}`
    *
-   * Supports variadic args: `.pipe('date', 'long')` → `{{ x | date:'long' }}`
+   * Each argument follows a colon: `.pipe('pluralize', 'mouse', 'mice')` → `{{ x | pluralize:'mouse':'mice' }}`.
    * Use this for custom pipes registered via `registerPipe()`.
    */
   pipe(name: string, ...args: unknown[]): Rx {
     const defined = args.filter((a) => a !== undefined)
-    const pipeStr = defined.length > 0
-      ? `${name}:${defined.map(formatPipeArg).join(',')}`
-      : name
-    return new Rx(`${this.expr} | ${pipeStr}`)
+    return new Rx(`${this.expr} | ${[name, ...defined.map(formatPipeArg)].join(':')}`)
   }
 }
 
@@ -239,6 +255,12 @@ export const ERROR = new Rx('$error')
 
 /** Return value available in on_success callbacks */
 export const RESULT = new Rx('$result')
+
+/** The browser's current calendar date as `YYYY-MM-DD`, read when the expression evaluates. */
+export const TODAY = new Rx('$today')
+
+/** The current instant as a UTC ISO timestamp, read when the expression evaluates. */
+export const NOW = new Rx('$now')
 
 /**
  * STATE proxy — convenience for accessing state keys.

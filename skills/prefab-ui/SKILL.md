@@ -78,7 +78,7 @@ Use `"children"` for nesting. Use `"content"` for text content.
 ### Data Display
 | Type | Purpose | Key Props |
 |------|---------|-----------|
-| `DataTable` | Sortable/searchable table | `columns`, `rows`, `search`, `paginated` |
+| `DataTable` | Sortable/searchable table | `columns`, `rows`, `search`, `searchPlaceholder`, `expandLabel` (rows with `_detail` expand) |
 | `Badge` | Status pill | `label`, `variant` |
 | `Metric` | KPI display | `label`, `value`, `change` |
 | `Progress` | Progress bar | `value`, `max` |
@@ -99,10 +99,11 @@ Use `"children"` for nesting. Use `"content"` for text content.
 ### Charts
 | Type | Key Props |
 |------|-----------|
-| `BarChart` | `data`, `series`, `xAxis`, `height`, `showLegend` |
+| `BarChart` | `data`, `series`, `xAxis`, `xAxisLabel`, `yAxisLabel`, `height`, `showLegend` |
 | `LineChart` | same |
 | `AreaChart` | same |
-| `PieChart` | `data`, `series`, `height` |
+| `PieChart` | `data`, `dataKey`, `nameKey`, `aggregateBelow` or `aggregateExcept`, `height` |
+| `WaterfallChart` | `data`, `dataKey`, `nameKey`, `totalKey`, `showConnectors` |
 | `Sparkline` | `data`, `color`, `height` |
 
 ### Interactive
@@ -111,6 +112,8 @@ Use `"children"` for nesting. Use `"content"` for text content.
 | `Tabs` / `Tab` | Tabbed view | `title` (on Tab) |
 | `Accordion` / `AccordionItem` | Collapsible | `title` |
 | `Dialog` | Modal | `title`, `trigger` |
+| `DropdownMenu` / `DropdownMenuItem` | Contextual action menu (first child is the trigger) | `side`; items: `label`, `icon`, `disabled`, `onClick` |
+| `Tree` | Hierarchy, select one by ID | `nodes` (`id`, `label`, `parentId`), `name`, `defaultExpanded`, `onChange` |
 | `Alert` | Banner message | `variant` (+ `AlertTitle`, `AlertDescription`) |
 
 ### Control Flow
@@ -130,9 +133,19 @@ Use `"children"` for nesting. Use `"content"` for text content.
 { "action": "toolCall", "tool": "get_data", "arguments": { "id": "{{ selectedId }}" }, "resultKey": "data" }
 { "action": "openLink", "url": "https://example.com", "target": "_blank" }
 { "action": "fetch", "url": "/api/data", "method": "GET", "resultKey": "apiData" }
+{ "action": "invokeAppTool", "tool": "increment", "arguments": { "amount": 1 } }
 ```
 
-Multiple actions: use an array `[{ "action": "setState", ... }, { "action": "showToast", ... }]`
+Multiple actions: use an array `[{ "action": "setState", ... }, { "action": "showToast", ... }]`. The first one that fails stops the rest.
+
+## App Tools
+
+A top-level `tools` array exposes operations the model can call on the running view (MCP Apps `tools/list` / `tools/call`). Each needs `name`, an object `inputSchema` and a `result`; `actions` run with the arguments as `$event`:
+
+```json
+{ "name": "increment", "inputSchema": { "type": "object", "properties": { "amount": { "type": "integer" } }, "required": ["amount"] },
+  "actions": { "action": "setState", "key": "count", "value": "{{ count + $event.amount }}" }, "result": { "count": "{{ count }}" } }
+```
 
 ## Reactive Expressions
 

@@ -17,8 +17,8 @@ export function renderScatterChart(node: ComponentNode, ctx: RenderContext, widt
   const xKey = optionalString(node.xAxis)
   const yKey = optionalString(node.yAxis)
   const zKey = optionalString(node.zAxis)
-  const series = chartSeries(node)
-  const height = chartHeight(node, 300)
+  const series = chartSeries(node, ctx)
+  const height = chartHeight(node, 300, ctx)
 
   if (data.length === 0 || !xKey || !yKey) {
     wrapper.textContent = 'No chart data'
@@ -77,6 +77,7 @@ export function renderScatterChart(node: ComponentNode, ctx: RenderContext, widt
     const py = sy(ys[i])
     const rad = zKey ? 4 + Math.sqrt(zs[i] / zMax) * 14 : 4
     const dot = svgEl('circle', { cx: px, cy: py, r: rad, fill: color, 'fill-opacity': zKey ? 0.6 : 0.85 })
+    if (!zKey) dot.setAttribute('class', 'pf-scatter-point')
     if (ttCtx) {
       const entries = [
         { label: xKey, value: fmt(xs[i]), color },
@@ -103,7 +104,7 @@ export function renderHistogram(node: ComponentNode, ctx: RenderContext, width =
   }
 
   const binCount = optionalNumber(node.bins) ?? 10
-  const H = chartHeight(node, 200)
+  const H = chartHeight(node, 200, ctx)
   const color = optionalString(node.color) ?? COLORS[0]
 
   const min = Math.min(...data)

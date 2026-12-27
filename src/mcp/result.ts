@@ -1,6 +1,7 @@
 /** The one tool-result envelope every `display_*` helper returns. `resultType` (SEP-2322) is left to the SDK, which stamps it on encode. */
 
-import type { McpDisplayResult } from './types.js'
+import type { McpDisplayResult, McpToolResult } from './types.js'
+import { PREFAB_VIEW_META_KEY } from '../core/version.js'
 
 export interface ToolResultOptions {
   /** Flag the result as failed (hosts render it as a tool error). */
@@ -24,5 +25,28 @@ export function toolResult<T>(payload: T, options?: ToolResultOptions): McpDispl
     structuredContent: payload,
   }
   if (options?.isError) result.isError = true
+  return result
+}
+
+/** What the model reads from a lean view result; at least one of the two is required. */
+export type LeanResultOptions = ToolResultOptions &
+  ({ summary: string; facts?: Record<string, unknown> } | { summary?: string; facts: Record<string, unknown> })
+
+/**
+ * A lean view result: the model reads `summary` (or the JSON of `facts`), hosts that read `structuredContent` get `facts`,
+ * and the view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context.
+ *
+ * @example
+ * ```ts
+ * return leanResult(app.toJSON(), { summary: 'Board shown. White to move.', facts: { gameId, turn: 'w' } })
+ * ```
+ */
+export function leanResult(wire: unknown, options: LeanResultOptions): McpToolResult<Record<string, unknown>> {
+  const result: McpToolResult<Record<string, unknown>> = {
+    content: [{ type: 'text', text: options.summary ?? JSON.stringify(options.facts) }],
+    _meta: { [PREFAB_VIEW_META_KEY]: wire },
+  }
+  if (options.facts) result.structuredContent = options.facts
+  if (options.isError) result.isError = true
   return result
 }

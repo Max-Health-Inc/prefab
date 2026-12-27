@@ -4,6 +4,7 @@
 
 import { registerComponent, renderChildren, resolveStr, el } from '../engine.js'
 import type { ComponentNode, RenderContext } from '../engine.js'
+import { optionalString } from '../../core/guards.js'
 
 export function registerCardComponents(): void {
   registerComponent('Card', renderCard)
@@ -15,7 +16,8 @@ export function registerCardComponents(): void {
 }
 
 function renderCard(node: ComponentNode, ctx: RenderContext): HTMLElement {
-  const e = el('div', 'pf-card')
+  const variant = optionalString(node.variant)
+  const e = el('div', variant && variant !== 'default' ? `pf-card pf-card-variant-${variant}` : 'pf-card')
   renderChildren(node, e, ctx)
   return e
 }

@@ -1,5 +1,6 @@
-import { el } from '../../engine.js'
+import { el, resolveValue } from '../../engine.js'
 import type { ComponentNode, RenderContext } from '../../engine.js'
+import { aggregatePieData } from '../../../core/pie-aggregation.js'
 import { bindTooltip, createTooltip } from './tooltip.js'
 import {
   COLORS, AXIS_COLOR, GRID_COLOR, AXIS_FONT,
@@ -7,21 +8,36 @@ import {
   applyPipeFormat, valueFormatter, addLegend,
 } from './helpers.js'
 import type { SeriesEntry } from './helpers.js'
-import { categoricalKeys, chartHeight, chartRows, chartSeries, seriesMax } from './props.js'
+import { categoricalKeys, chartHeight, chartRows, chartSeries, seriesMax, type ChartRow } from './props.js'
 import { stringifyValue } from '../../../core/stringify.js'
 import { optionalNumber, optionalString } from '../../../core/guards.js'
 
+function pieRows(node: ComponentNode, ctx: RenderContext, rows: ChartRow[], key: string, nameKey: string | undefined): ChartRow[] {
+  const below = resolveValue(node.aggregateBelow, ctx)
+  const except = resolveValue(node.aggregateExcept, ctx)
+  if (below == null && except == null) return rows
+  return aggregatePieData(rows, key, nameKey ?? '', below, except)
+}
+
 export function renderPieChart(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const wrapper = el('div', 'pf-chart pf-pie-chart')
-  const data = chartRows(node, ctx)
-  const seriesIn = chartSeries(node)
-  const size = Math.min(chartHeight(node, 300), 300)
+  const seriesIn = chartSeries(node, ctx)
+  const size = Math.min(chartHeight(node, 300, ctx), 300)
   const showTooltipProp = node.showTooltip !== false
 
   const { valueKey: key, nameKey } = categoricalKeys(node, seriesIn)
   const series: SeriesEntry[] = seriesIn.length > 0
     ? seriesIn
     : (key ? [{ dataKey: key, label: key }] : [])
+
+  let data: ChartRow[]
+  try {
+    data = key ? pieRows(node, ctx, chartRows(node, ctx), key, nameKey) : []
+  } catch (err) {
+    wrapper.setAttribute('role', 'alert')
+    wrapper.textContent = err instanceof Error ? err.message : String(err)
+    return wrapper
+  }
 
   if (data.length === 0 || !key) {
     wrapper.textContent = 'No chart data'
@@ -85,7 +101,7 @@ export function renderPieChart(node: ComponentNode, ctx: RenderContext): HTMLEle
 export function renderRadialChart(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const wrapper = el('div', 'pf-chart pf-radial-chart')
   const data = chartRows(node, ctx)
-  const seriesIn = chartSeries(node)
+  const seriesIn = chartSeries(node, ctx)
   const { valueKey: dataKey, nameKey } = categoricalKeys(node, seriesIn)
 
   if (data.length === 0 || !dataKey) {
@@ -93,7 +109,7 @@ export function renderRadialChart(node: ComponentNode, ctx: RenderContext): HTML
     return wrapper
   }
 
-  const size = Math.min(chartHeight(node, 300), 300)
+  const size = Math.min(chartHeight(node, 300, ctx), 300)
   const cx = size / 2
   const cy = size / 2
   const outer = size / 2 - 10
@@ -143,7 +159,7 @@ export function renderRadialChart(node: ComponentNode, ctx: RenderContext): HTML
 export function renderRadarChart(node: ComponentNode, ctx: RenderContext): HTMLElement {
   const wrapper = el('div', 'pf-chart pf-radar-chart')
   const data = chartRows(node, ctx)
-  const series = chartSeries(node)
+  const series = chartSeries(node, ctx)
   const axisKey = optionalString(node.axisKey) ?? optionalString(node.xAxis)
 
   if (data.length === 0 || series.length === 0) {
@@ -155,7 +171,7 @@ export function renderRadarChart(node: ComponentNode, ctx: RenderContext): HTMLE
   const showDots = node.showDots === true
   const showGrid = node.showGrid !== false
 
-  const size = Math.min(chartHeight(node, 300), 320)
+  const size = Math.min(chartHeight(node, 300, ctx), 320)
   const cx = size / 2
   const cy = size / 2
   const R = size / 2 - 24

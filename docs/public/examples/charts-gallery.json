@@ -26,7 +26,25 @@
               { "dataKey": "revenue", "label": "Revenue", "color": "#4f46e5" },
               { "dataKey": "costs", "label": "Costs", "color": "#ef4444" }
             ],
-            "xAxis": "month", "height": 260, "barRadius": 4, "valueFormat": "currency" }
+            "xAxis": "month", "xAxisLabel": "Month", "yAxisLabel": "USD", "height": 260, "barRadius": 4, "valueFormat": "currency" }
+        ]}
+      ]},
+
+      { "type": "Card", "children": [
+        { "type": "CardHeader", "children": [
+          { "type": "CardTitle", "content": "Quarterly Bridge" },
+          { "type": "CardDescription", "content": "WaterfallChart: changes build a running total, totals reset it" }
+        ]},
+        { "type": "CardContent", "children": [
+          { "type": "WaterfallChart",
+            "data": [
+              { "label": "Q1 start", "value": 50000, "total": true },
+              { "label": "Sales", "value": 32000 },
+              { "label": "Marketing", "value": -12000 },
+              { "label": "Payroll", "value": -18000 },
+              { "label": "Q1 end", "value": 52000, "total": true }
+            ],
+            "dataKey": "value", "nameKey": "label", "totalKey": "total", "height": 260, "valueFormat": "compact" }
         ]}
       ]},
 

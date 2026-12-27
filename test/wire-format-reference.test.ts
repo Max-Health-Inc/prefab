@@ -6,11 +6,13 @@ import { COMPONENT_TYPES } from '../src/core/component-types.js'
 import { isRecord } from '../src/core/guards.js'
 import { BUILTIN_PIPES } from '../src/renderer/rx.js'
 import {
-  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, OpenFilePicker, OpenLink, PopState,
+  AppendState, CallHandler, CallTool, CloseOverlay, Fetch, Focus, InvokeAppTool, OpenFilePicker, OpenLink, PopState,
   RequestDisplayMode, SendMessage, SetInterval, SetState, ShowToast, Subscribe, ToggleState,
   Unsubscribe, UpdateContext,
 } from '../src/actions/index.js'
+import { DownloadFile, ReadResource } from '../src/actions/index.js'
 import type { Action } from '../src/actions/index.js'
+import { withToolResolver } from '../src/tool-resolver.js'
 
 const ROOT = join(import.meta.dir, '..')
 const REFERENCES = ['docs/reference/wire-format.md']
@@ -26,25 +28,31 @@ const FULLY_POPULATED: Action[] = [
   new PopState('k', 0),
   new ShowToast('m', { description: 'd', variant: 'success', duration: 1 }),
   done,
+  new Focus('f'),
   new OpenLink('u', '_self'),
   new SetInterval(1, done),
   new Fetch('u', { method: 'POST', headers: { a: 'b' }, body: 1, resultKey: 'r' }),
   new OpenFilePicker({ accept: '*', multiple: true, resultKey: 'r' }),
   new CallHandler('h', { arguments: { a: 1 }, resultKey: 'r' }),
-  new CallTool('t', { arguments: { a: 1 }, resultKey: 'r' }),
+  { toJSON: () => withToolResolver(() => ({ name: 't', unwrapResult: true }), () => new CallTool('t', { arguments: { a: 1 }, resultKey: 'r' }).toJSON()) },
+  new InvokeAppTool('t', { a: 1 }),
   new SendMessage('m'),
   new UpdateContext({ a: 1 }),
   new RequestDisplayMode('fullscreen'),
   new Subscribe('u', { stateKey: 's', push: false, fallbackInterval: 1, fallbackTool: 't', fallbackArgs: { a: 1 }, onData: done }),
   new Unsubscribe('u'),
+  new ReadResource('u', { resultKey: 'r' }),
+  new DownloadFile({ filename: 'f', mimeType: 'm', data: 'd' }),
+  new DownloadFile({ filename: 'f', url: 'u' }),
 ]
 
 const CALLBACKS = ['onSuccess', 'onError', 'onTick', 'onData']
 
-const ACTION_FIELDS = new Map(FULLY_POPULATED.map((a) => {
+const ACTION_FIELDS = new Map<string, Set<string>>()
+for (const a of FULLY_POPULATED) {
   const { action, ...fields } = a.toJSON()
-  return [action, new Set([...Object.keys(fields), 'onSuccess', 'onError'])]
-}))
+  ACTION_FIELDS.set(action, new Set([...(ACTION_FIELDS.get(action) ?? []), ...Object.keys(fields), 'onSuccess', 'onError']))
+}
 const CANONICAL_ACTIONS = [...ACTION_FIELDS.keys()]
 const toolCallFields = ACTION_FIELDS.get('toolCall')
 if (toolCallFields) ACTION_FIELDS.set('callTool', toolCallFields)

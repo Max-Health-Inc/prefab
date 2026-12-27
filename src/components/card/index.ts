@@ -16,16 +16,18 @@ class CardTextComponent extends Component {
 
 // ── Card variants ────────────────────────────────────────────────────────────
 
-export type CardVariant = 'default' | 'outline' | 'ghost' | 'elevated' | 'destructive'
+export type CardVariant = 'default' | 'outline' | 'muted' | 'destructive' | 'ghost' | 'elevated'
 
 export interface CardProps extends ContainerProps {
+  /** Surface style, sent as the `pf-card-variant-*` class upstream renderers style too. */
   variant?: CardVariant
 }
 
 export function Card(props?: CardProps): ContainerComponent {
   const c = new ContainerComponent('Card', props)
   if (props?.variant && props.variant !== 'default') {
-    c.getProps = () => ({ variant: props.variant })
+    const variantClass = `pf-card-variant-${props.variant}`
+    c.cssClass = props.cssClass == null ? variantClass : `${variantClass} ${String(props.cssClass)}`
   }
   return c
 }

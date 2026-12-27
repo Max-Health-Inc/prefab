@@ -23,7 +23,7 @@
 
 .pf-progress {
   width: 100%;
-  height: 0.5rem;
+  height: var(--pf-progress-thickness, 0.5rem);
   background: var(--muted);
   border-radius: 9999px;
   overflow: hidden;
@@ -105,10 +105,35 @@
 .pf-datatable tbody tr:last-child .pf-datatable-td { border-bottom: 0; }
 .pf-datatable-row, .pf-table tbody .pf-table-row { transition: background-color 0.15s; }
 .pf-datatable-row:hover, .pf-table tbody .pf-table-row:hover { background: color-mix(in oklab, var(--muted) 50%, transparent); }
-.pf-datatable-row-clickable { cursor: pointer; }
+.pf-datatable-row-clickable { cursor: var(--pf-action-cursor, pointer); }
 .pf-datatable-row-selected,
 .pf-datatable-row-selected:hover { background: color-mix(in oklab, var(--primary) 12%, transparent); }
 .pf-datatable-empty { padding: 1.5rem 0.75rem; text-align: center; color: var(--muted-foreground); }
+.pf-datatable-expand-th, .pf-datatable-expand-td { width: 2rem; padding-inline: 0.25rem; }
+.pf-datatable-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.pf-datatable-expand:hover { color: var(--foreground); background: var(--muted); }
+.pf-datatable-expand-icon {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+.pf-datatable-expand[aria-expanded="true"] .pf-datatable-expand-icon { transform: rotate(45deg); }
+.pf-datatable-detail { padding: 0.75rem 0.75rem 0.75rem 2.75rem; border-bottom: 1px solid var(--border); }
 
 .pf-table-striped tbody .pf-table-row:nth-child(even) {
   background: color-mix(in oklab, var(--muted) 40%, transparent);
@@ -131,7 +156,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--pf-action-cursor, pointer);
   user-select: none;
 }
 .pf-expandable-arrow {

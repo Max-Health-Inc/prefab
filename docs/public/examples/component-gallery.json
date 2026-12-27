@@ -194,6 +194,12 @@
               { "type": "Popover", "title": "Share link",
                 "trigger": { "type": "Button", "label": "Popover", "variant": "outline" },
                 "children": [ { "type": "Muted", "content": "Anyone with the link can view." } ]},
+              { "type": "DropdownMenu", "children": [
+                { "type": "Button", "label": "Actions", "variant": "outline" },
+                { "type": "DropdownMenuItem", "label": "Rename", "icon": "edit", "onClick": { "action": "showToast", "message": "Rename" } },
+                { "type": "DropdownMenuItem", "label": "Share", "icon": "share", "onClick": { "action": "showToast", "message": "Shared" } },
+                { "type": "DropdownMenuItem", "label": "Delete", "icon": "delete", "disabled": true }
+              ]},
               { "type": "Tooltip", "content": "Copied to clipboard", "children": [ { "type": "Button", "label": "Hover for tooltip", "variant": "outline" } ]},
               { "type": "HoverCard",
                 "trigger": { "type": "Link", "content": "@prefab", "href": "#" },
@@ -203,6 +209,13 @@
                     { "type": "Muted", "content": "Agent UIs in TypeScript." }
                   ]}
                 ]}
+            ]},
+            { "type": "Tree", "ariaLabel": "Project files", "name": "file", "defaultExpanded": ["src"], "nodes": [
+              { "id": "src", "label": "src" },
+              { "id": "app", "label": "app.ts", "parentId": "src" },
+              { "id": "lib", "label": "lib", "parentId": "src" },
+              { "id": "util", "label": "util.ts", "parentId": "lib" },
+              { "id": "readme", "label": "README.md" }
             ]},
             { "type": "Carousel", "children": [
               { "type": "Div", "cssClass": "p-8 bg-muted rounded text-center", "children": [ { "type": "Large", "content": "Slide one" } ]},

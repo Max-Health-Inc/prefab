@@ -54,6 +54,8 @@ export const COMPONENT_TYPES: readonly string[] = [
   'Div',
   'Dot',
   'DropZone',
+  'DropdownMenu',
+  'DropdownMenuItem',
   'Elif',
   'Else',
   'Embed',
@@ -130,6 +132,8 @@ export const COMPONENT_TYPES: readonly string[] = [
   'Text',
   'Textarea',
   'Tooltip',
+  'Tree',
   'Use',
   'Video',
+  'WaterfallChart',
 ]

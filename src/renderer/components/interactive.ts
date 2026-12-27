@@ -6,10 +6,12 @@ import { registerComponent, renderChildren, renderNode, resolveStr, el } from '.
 import type { ComponentNode, RenderContext, RenderResult } from '../engine.js'
 import { optionalString } from '../../core/guards.js'
 import { isComponentNode } from '../node-guard.js'
+import { commitChange } from './form.js'
+import { stringifyValue } from '../../core/stringify.js'
 
 const uid = (prefix: string): string => `${prefix}-${Math.random().toString(36).slice(2, 8)}`
 
-function renderTrigger(trigger: unknown, ctx: RenderContext): HTMLElement | undefined {
+export function renderTrigger(trigger: unknown, ctx: RenderContext): HTMLElement | undefined {
   if (!isComponentNode(trigger)) return undefined
   const rendered = renderNode(trigger, ctx)
   if (rendered instanceof HTMLElement) return rendered
@@ -41,7 +43,12 @@ function renderTabs(node: ComponentNode, ctx: RenderContext): HTMLElement {
 
   // `defaultTab` accepts a Tab title or a 0-based index; anything unmatched falls back to the first tab.
   const children = node.children ?? []
+  const name = optionalString(node.name)
+  const values = children.map((tab, i) => optionalString(tab.value) ?? optionalString(tab.title) ?? `item-${String(i)}`)
   const active = ((): number => {
+    const selected = (name ? ctx.store.get(name) : undefined) ?? node.value
+    const byValue = selected == null ? -1 : values.indexOf(stringifyValue(selected))
+    if (byValue >= 0) return byValue
     const want = node.defaultTab
     if (typeof want === 'number') return want >= 0 && want < children.length ? want : 0
     if (typeof want === 'string') {
@@ -62,7 +69,7 @@ function renderTabs(node: ComponentNode, ctx: RenderContext): HTMLElement {
     btn.setAttribute('role', 'tab')
     btn.setAttribute('aria-controls', panelId)
     btn.id = tabId
-    btn.addEventListener('click', () => { activateTab(i, true) })
+    btn.addEventListener('click', () => { selectTab(i) })
 
     const panel = el('div', 'pf-tab-panel')
     panel.setAttribute('role', 'tabpanel')
@@ -88,6 +95,14 @@ function renderTabs(node: ComponentNode, ctx: RenderContext): HTMLElement {
   }
   if (buttons.length > 0) activateTab(active, false)
 
+  let current = active
+  function selectTab(index: number): void {
+    activateTab(index, true)
+    if (index === current) return
+    current = index
+    commitChange(node, ctx, name, values[index])
+  }
+
   tabBar.addEventListener('keydown', (e) => {
     const current = buttons.findIndex(b => b === e.target)
     if (current < 0) return
@@ -98,7 +113,7 @@ function renderTabs(node: ComponentNode, ctx: RenderContext): HTMLElement {
     else if (e.key === 'End') next = buttons.length - 1
     else return
     e.preventDefault()
-    activateTab(next, true)
+    selectTab(next)
   })
 
   wrapper.appendChild(tabBar)

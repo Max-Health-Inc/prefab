@@ -2,96 +2,23 @@
  * Bridge -- PostMessage-based communication between a prefab app
  * (running in an iframe) and its host (the parent window).
  *
- * Dual protocol:
+ * Dual protocol, raced at init (whichever answers first wins):
  *   1. prefab:*   — custom protocol (self-hosted, any postMessage host)
  *   2. ui/*       — MCP Apps JSON-RPC 2.0 (VS Code, Claude, ChatGPT)
  *
- * Protocol detection: races prefab:init and ui/initialize JSON-RPC
- * in parallel — whichever responds first wins.
- *
- * prefab:* messages:
- *   App  → Host: prefab:init, prefab:tool-call, prefab:send-message,
- *                 prefab:request-mode, prefab:open-link, prefab:update-context
- *   Host → App:  prefab:init-response, prefab:tool-input, prefab:tool-result,
- *                 prefab:tool-cancelled, prefab:theme-update, prefab:state-update
- *
- * ui/* JSON-RPC messages (MCP Apps spec 2026-01-26):
- *   App  → Host: ui/initialize, ui/notifications/initialized,
- *                 ui/notifications/size-changed, ui/open-link, ui/message,
- *                 ui/request-display-mode, ui/update-model-context
- *   Host → App:  ui/notifications/tool-input, ui/notifications/tool-result,
- *                 ui/notifications/tool-cancelled, ui/notifications/tool-input-partial,
- *                 ui/notifications/host-context-changed, ui/resource-teardown
+ * Host → App requests the app serves: tools/list, tools/call (prefab:tools-list,
+ * prefab:tools-call), cancelled by notifications/cancelled. See docs/guide/bridge.md.
  */
 
 import type { McpTransport, ModelContextUpdate } from './actions.js'
 import { VERSION } from '../core/version.js'
 import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
 import type { DisplayMode } from '../core/display-mode.js'
-import { availableDisplayModes, isBridgeMessage, parseHostTheme, prefabHostContext } from './host-context.js'
+import { availableDisplayModes, detectVsCodeApi, isBridgeMessage, isJsonRpcEnvelope, parseHostTheme, prefabHostContext, type JsonRpcMessage } from './host-context.js'
 import { stringifyValue } from '../core/stringify.js'
-
-// ── Public types ─────────────────────────────────────────────────────────────
-
-export interface BridgeMessage<T extends string = string> {
-  type: T
-  id?: string
-  payload?: Record<string, unknown>
-}
-
-export interface AppCapabilities {
-  toolInput?: boolean
-  partialInput?: boolean
-  displayModes?: DisplayMode[]
-  version?: string
-}
-
-export interface HostCapabilities {
-  toast?: boolean
-  clipboard?: boolean
-  navigation?: boolean
-  displayModes?: DisplayMode[]
-  messaging?: boolean
-}
-
-export interface HostContext {
-  hostName?: string
-  hostVersion?: string
-  capabilities: HostCapabilities
-  theme?: HostTheme
-  toolInput?: Record<string, unknown>
-  meta?: Record<string, unknown>
-}
-
-export interface HostTheme {
-  variables?: Record<string, string>
-  colorScheme?: 'light' | 'dark' | 'auto'
-  /** Raw CSS for @font-face / @import rules (from MCP Apps styles.css.fonts) */
-  fontCss?: string
-}
-
-// ── JSON-RPC types ───────────────────────────────────────────────────────────
-
-interface JsonRpcRequest {
-  jsonrpc: '2.0'
-  id?: number | string
-  method: string
-  params?: Record<string, unknown>
-}
-
-interface JsonRpcResponse {
-  jsonrpc: '2.0'
-  id: number | string
-  result?: unknown
-  error?: { code: number; message: string }
-}
-
-type JsonRpcMessage = JsonRpcRequest | JsonRpcResponse
-
-/** Type guard: is this a JSON-RPC 2.0 envelope? */
-function isJsonRpcEnvelope(msg: unknown): msg is JsonRpcMessage {
-  return isRecord(msg) && msg.jsonrpc === '2.0'
-}
+import { HostRequests, type HostReply, type HostRequestHandler } from './tools/host-requests.js'
+import { assertDownloadAccepted, hostFileCapabilities, resourceContents, type HostFileCapabilities } from './mcp/host-files.js'
+import type { AppCapabilities, BridgeMessage, HostContext } from './host-context.js'
 
 // ── Bridge Class ─────────────────────────────────────────────────────────────
 
@@ -111,6 +38,9 @@ export class Bridge {
   private sentRpcIds = new Set<number | string>()
   private postFn: ((msg: unknown) => void) | undefined
   private _hostSupportsSubscriptions = false
+  private requests = new HostRequests()
+  private initialized = false
+  private hostFiles: HostFileCapabilities = { serverResources: false, downloadFile: false }
 
   constructor(hostOrigin = '*') {
     this.hostOrigin = hostOrigin
@@ -130,17 +60,21 @@ export class Bridge {
       if (this.hostOrigin !== '*' && event.origin !== this.hostOrigin) return
       const msg: unknown = event.data
 
-      // ── JSON-RPC 2.0 messages (ui/* protocol) ───────────────────────────
       if (isJsonRpcEnvelope(msg)) {
         this.handleJsonRpc(msg)
         return
       }
 
-      // ── prefab:* messages ───────────────────────────────────────────────
       if (!isBridgeMessage(msg) || !msg.type.startsWith('prefab:')) return
       const bmsg = msg
 
-      // Resolve pending tool-call promises
+      const method = PREFAB_REQUESTS.get(bmsg.type)
+      if (method !== undefined && bmsg.id && this.requests.serves(method)) {
+        const id = bmsg.id
+        this.requests.answer(id, method, bmsg.payload ?? {}, (reply) => { this.sendPrefab(`${bmsg.type}-response`, { ...reply }, id) })
+        return
+      }
+
       if (bmsg.type === 'prefab:tool-call-response' && bmsg.id) {
         const p = this.pending.get(bmsg.id)
         if (p) {
@@ -154,29 +88,23 @@ export class Bridge {
         }
       }
 
-      // Dispatch to registered listeners
-      const handlers = this.listeners.get(bmsg.type)
-      if (handlers) {
-        for (const fn of handlers) fn(bmsg.payload ?? {})
-      }
+      this.dispatch(bmsg.type, bmsg.payload ?? {})
     }
 
     window.addEventListener('message', handler)
     this.cleanup = () => window.removeEventListener('message', handler)
   }
 
-  /**
-   * Init handshake. Races prefab:init and ui/initialize JSON-RPC in parallel.
-   * Whichever protocol responds first wins.
-   */
+  /** Init handshake: races prefab:init and ui/initialize; the first protocol to answer wins. */
   async initialize(appCapabilities: AppCapabilities): Promise<HostContext> {
     try {
-      return await Promise.any([
+      const context = await Promise.any([
         this.initPrefab(appCapabilities),
         this.initJsonRpc(appCapabilities),
       ])
+      this.initialized = true
+      return context
     } catch (err) {
-      // All protocols failed — provide a clear diagnostic instead of raw AggregateError
       const reasons = err instanceof AggregateError
         ? err.errors.map((e: Error) => e.message).join('; ')
         : String(err)
@@ -186,10 +114,19 @@ export class Bridge {
 
   /** Create an McpTransport that routes through the active protocol. */
   createTransport(): McpTransport {
-    if (this.protocol === 'jsonrpc') {
-      return this.createJsonRpcTransport()
-    }
-    return this.createPrefabTransport()
+    return this.protocol === 'jsonrpc' ? this.createJsonRpcTransport() : this.createPrefabTransport()
+  }
+
+  /** Answer a host request (`tools/list`, `tools/call`) with `handler`; `undefined` stops answering it. */
+  serve(method: string, handler: HostRequestHandler | undefined): void {
+    this.requests.serve(method, handler)
+  }
+
+  /** Tell the host the app's tools changed (`notifications/tools/list_changed`). Ignored before init. */
+  notifyToolListChanged(): void {
+    if (!this.initialized) return
+    if (this.protocol === 'jsonrpc') this.sendRpcNotification('notifications/tools/list_changed', {})
+    else this.sendPrefab('prefab:tools-list-changed', {})
   }
 
   /** Request a display mode change. */
@@ -219,15 +156,7 @@ export class Bridge {
     }
   }
 
-  /**
-   * Observe an element's size and notify the host whenever it changes.
-   * Mirrors the ext-apps SDK's `autoResize: true` behaviour — uses a
-   * `ResizeObserver` on the target element and sends
-   * `ui/notifications/size-changed` (JSON-RPC) or
-   * `prefab:size-changed` (prefab protocol).
-   *
-   * Returns a teardown function that disconnects the observer.
-   */
+  /** Send the element's size to the host on every change (ext-apps `autoResize`); returns the teardown. */
   setupAutoResize(el: HTMLElement): () => void {
     if (typeof ResizeObserver === 'undefined') return noop
 
@@ -267,13 +196,7 @@ export class Bridge {
     return () => observer.disconnect()
   }
 
-  /**
-   * Notify the host of declarative layout/size hints from the wire format.
-   * Sends once when the UI mounts so the host can pre-allocate space.
-   *
-   * Uses `ui/notifications/preferred-size` (JSON-RPC) or
-   * `prefab:preferred-size` (prefab protocol).
-   */
+  /** Send the wire format's layout hints once at mount, so the host can pre-allocate space. */
   notifyPreferredSize(layout: { preferredHeight?: number; minHeight?: number; maxHeight?: number }): void {
     if (this.protocol === 'jsonrpc') {
       this.sendRpcNotification('ui/notifications/preferred-size', layout)
@@ -336,6 +259,8 @@ export class Bridge {
   disconnect(): void {
     this.cleanup?.()
     this.listeners.clear()
+    this.requests.close()
+    this.initialized = false
     for (const [, p] of this.pending) {
       p.reject(new Error('Bridge disconnected'))
     }
@@ -436,19 +361,21 @@ export class Bridge {
       return
     }
 
-    // Request or notification from host (JsonRpcRequest)
     const method = msg.method
     const params = msg.params ?? {}
 
     // Skip our own outgoing requests bounced back (same-window postMessage in tests)
     if (msg.id != null && this.sentRpcIds.delete(msg.id)) return
 
-    // Auto-acknowledge host requests (those with an id) so we don't deadlock
-    if (msg.id != null) {
-      this.postJsonRpc({ jsonrpc: '2.0', id: msg.id, result: {} })
+    if (msg.id != null && this.requests.serves(method)) {
+      const id = msg.id
+      this.requests.answer(id, method, params, (reply: HostReply) => { this.postJsonRpc({ jsonrpc: '2.0', id, ...reply }) })
+      return
     }
 
-    // Map ui/* notifications to internal prefab:* events
+    // Auto-acknowledge other host requests so the host never waits on us
+    if (msg.id != null) this.postJsonRpc({ jsonrpc: '2.0', id: msg.id, result: {} })
+
     switch (method) {
       case 'ui/notifications/tool-input':
         this.dispatch('prefab:tool-input', { args: params.arguments ?? params })
@@ -462,14 +389,15 @@ export class Bridge {
       case 'ui/notifications/tool-cancelled':
         this.dispatch('prefab:tool-cancelled', params)
         break
-      case 'ui/notifications/host-context-changed': {
+      case 'ui/notifications/host-context-changed':
         this.dispatch('prefab:theme-update', { ...parseHostTheme(params) })
-        // Dispatch full params so components can react to arbitrary host context fields
         this.dispatch('prefab:host-context-changed', params)
         break
-      }
       case 'ui/resource-teardown':
         this.dispatch('prefab:teardown', params)
+        break
+      case 'notifications/cancelled':
+        this.requests.cancel(params.requestId)
         break
       case 'ui/notifications/resource-updated':
       case 'notifications/resources/updated':
@@ -497,18 +425,17 @@ export class Bridge {
 
           const theme = typeof hostCtx.theme === 'string' || isRecord(hostCtx.styles) ? parseHostTheme(hostCtx) : undefined
 
-          // Send ui/notifications/initialized to confirm readiness
           this.postJsonRpc({
             jsonrpc: '2.0',
             method: 'ui/notifications/initialized',
             params: {},
           })
 
-          // Detect subscription support from host capabilities
           const resourcesCaps = optionalRecord(hostCaps.resources)
           this._hostSupportsSubscriptions =
             hostCaps.subscriptions === true ||
             resourcesCaps?.subscribe === true
+          this.hostFiles = hostFileCapabilities(hostCaps)
 
           resolve({
             hostName: optionalString(hostInfo.name),
@@ -540,6 +467,7 @@ export class Bridge {
           protocolVersion: '2026-01-26',
           appInfo: { name: 'prefab', version: VERSION },
           appCapabilities: {
+            ...(appCapabilities.tools && { tools: appCapabilities.tools }),
             ...(appCapabilities.displayModes && {
               availableDisplayModes: appCapabilities.displayModes,
             }),
@@ -577,7 +505,9 @@ export class Bridge {
         return this.subscribe(uri, onData, onError)
       },
       requestDisplayMode: (mode: DisplayMode): void => { this.requestMode(mode) },
-      capabilities: { subscriptions: this._hostSupportsSubscriptions },
+      readResource: async (uri: string): Promise<unknown[]> => resourceContents(await this.sendRpcRequest('resources/read', { uri })),
+      downloadFile: async (contents): Promise<void> => { assertDownloadAccepted(await this.sendRpcRequest('ui/download-file', { contents })) },
+      capabilities: { subscriptions: this._hostSupportsSubscriptions, ...this.hostFiles },
     }
   }
 
@@ -616,75 +546,17 @@ export class Bridge {
     }
   }
 
-
   // ── Shared ─────────────────────────────────────────────────────────────
 
   private dispatch(type: string, payload: Record<string, unknown>): void {
-    const handlers = this.listeners.get(type)
-    if (handlers) {
-      for (const fn of handlers) fn(payload)
-    }
+    for (const fn of this.listeners.get(type) ?? []) fn(payload)
   }
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
+/** prefab:* requests the host sends, by the MCP method they stand for. */
+const PREFAB_REQUESTS = new Map([['prefab:tools-list', 'tools/list'], ['prefab:tools-call', 'tools/call']])
+
 /** Reusable empty function to satisfy lint (no-empty-function). */
 const noop = (): void => { /* no-op */ }
-
-// ── Host Theme → CSS Variables ───────────────────────────────────────────────
-
-export function applyHostTheme(root: HTMLElement, hostTheme: HostTheme): void {
-  if (hostTheme.variables) {
-    for (const [key, value] of Object.entries(hostTheme.variables)) {
-      root.style.setProperty(key.startsWith('--') ? key : `--${key}`, value)
-    }
-  }
-
-  if (hostTheme.colorScheme && hostTheme.colorScheme !== 'auto') {
-    root.setAttribute('data-theme', hostTheme.colorScheme)
-  }
-
-  if (hostTheme.fontCss) {
-    applyHostFonts(hostTheme.fontCss)
-  }
-}
-
-/** Inject host-provided @font-face / @import CSS (idempotent). */
-function applyHostFonts(fontCss: string): void {
-  const styleId = '__prefab-host-fonts'
-  if (document.getElementById(styleId)) return
-  const style = document.createElement('style')
-  style.id = styleId
-  style.textContent = fontCss
-  document.head.appendChild(style)
-}
-
-// ── Environment Detection ────────────────────────────────────────────────────
-
-export function isIframe(): boolean {
-  if (typeof window === 'undefined') return false
-  try {
-    return window.self !== window.top
-  } catch {
-    return true
-  }
-}
-
-/** Detect VS Code webview API (acquireVsCodeApi). Returns the API object or undefined. */
-function detectVsCodeApi(): { postMessage: (msg: unknown) => void } | undefined {
-  if (typeof window === 'undefined') return undefined
-  const acquire: unknown = Reflect.get(window, 'acquireVsCodeApi')
-  if (typeof acquire === 'function') {
-    try {
-      const api: unknown = Reflect.apply(acquire, undefined, [])
-      if (isRecord(api) && typeof api.postMessage === 'function') {
-        const post = api.postMessage
-        return { postMessage: (msg: unknown) => { Reflect.apply(post, api, [msg]) } }
-      }
-    } catch {
-      return undefined
-    }
-  }
-  return undefined
-}

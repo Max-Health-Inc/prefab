@@ -13,8 +13,8 @@ export type {
   PrefabUpdateWire,
 } from './display.js'
 
-export { toolResult } from './result.js'
-export type { ToolResultOptions } from './result.js'
+export { toolResult, leanResult } from './result.js'
+export type { ToolResultOptions, LeanResultOptions } from './result.js'
 
 export { formSchema, formInputRequest, acceptedFormInput, inputResponse } from './input-required.js'
 export type { FormInputRequestOptions, FormValue } from './input-required.js'

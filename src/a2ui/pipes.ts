@@ -10,8 +10,8 @@
  * `selectattr`, `percent`, `compact` and friends — transform data rather than
  * format it and have no equivalent, so they stay unbindable.
  *
- * The date pipes are the one inexact mapping. prefab renders through
- * `toLocaleDateString()`, so the output follows the reader's locale; A2UI's
+ * The date pipes are the one inexact mapping. prefab formats them in the app's
+ * `locale` (default `en-US`); A2UI's
  * `formatDate` requires an explicit Unicode TR35 pattern. Choosing a pattern
  * changes what the reader sees, so it is done with a diagnostic rather than
  * silently — losing the value entirely would be the worse trade.
