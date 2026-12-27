@@ -81,6 +81,28 @@ mcp.registerTool(
 `ui/notifications/tool-result`. The text in `content[]` is the LLM
 fallback for hosts without UI rendering.
 
+#### Lean results: keep the view out of model context
+
+The host forwards the whole result to the iframe, `_meta` included, and the
+spec keeps `_meta` out of model context. What each host's model reads differs:
+`content` only (spec hosts, claude.ai), `structuredContent` instead of
+`content` (Claude Code), or both (ChatGPT). A view in `content` or
+`structuredContent` is therefore re-read on every later turn.
+
+`toMcpResult({ summary, facts })` (or `leanResult(wire, …)` from
+`@maxhealth.tech/prefab/mcp`) puts the view in `_meta["prefab/view"]`, the
+`summary` (or the JSON of `facts`) in `content`, and `facts` in
+`structuredContent`. The renderer mounts from `_meta`, and an `onSuccess`
+after a `CallTool` sees `facts` as `$result`. What the model reads no longer
+grows with the view.
+
+```ts
+async ({ gameId }) => app.toMcpResult({
+  summary: `Board shown. ${turn === 'w' ? 'White' : 'Black'} to move.`,
+  facts: { gameId, turn, lastMove },
+})
+```
+
 ### 2. Renderer resource — declare CSP on both, the content item wins
 
 > Per the MCP Apps spec: "When `_meta.ui` is present on **both**, the

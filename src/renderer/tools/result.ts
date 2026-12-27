@@ -4,6 +4,7 @@
  */
 
 import { isRecord, optionalRecord, recordList } from '../../core/guards.js'
+import { PREFAB_VIEW_META_KEY } from '../../core/version.js'
 
 type PrefabEnvelope = Record<string, unknown> & { $prefab: unknown }
 
@@ -64,6 +65,9 @@ function findPrefabEnvelope<T extends Record<string, unknown>>(
   if (!isRecord(result)) return null
   if (match(result)) return result
 
+  const meta = optionalRecord(result._meta)?.[PREFAB_VIEW_META_KEY]
+  if (isRecord(meta) && match(meta)) return meta
+
   const sc = result.structuredContent
   if (isRecord(sc) && match(sc)) return sc
 
@@ -86,7 +90,7 @@ function isPrefabUpdate(value: Record<string, unknown>): value is PrefabUpdateEn
 /**
  * Extract a prefab wire payload from a tool call result.
  *
- * Checks both the result itself and `structuredContent` for a `$prefab` marker.
+ * Checks the result itself, the lean view in `_meta`, and `structuredContent` for a `$prefab` marker.
  * Also inspects MCP content arrays for JSON text blocks containing `$prefab`.
  */
 export function extractPrefabPayload(result: unknown): Record<string, unknown> | null {

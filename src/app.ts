@@ -17,6 +17,8 @@ import { emitA2UI } from './a2ui/emit.js'
 import type { A2uiEmitOptions, A2uiEmitResult } from './a2ui/emit.js'
 import type { AppTool, AppToolJSON } from './app-tools.js'
 import { withToolResolver, type SerializeOptions } from './tool-resolver.js'
+import { leanResult, type LeanResultOptions } from './mcp/result.js'
+import type { McpToolResult } from './mcp/types.js'
 
 // Version constants live in ./core/version.ts (single source of truth, updated
 // at release time). Re-exported so existing `from './app.js'` imports and the
@@ -271,9 +273,16 @@ export class PrefabApp {
    * ```ts
    * mcp.registerTool('browse', schema, async (args) => app.toMcpResult())
    * ```
+   *
+   * Pass `summary` and/or `facts` for a lean result: the model reads only those, and the view rides in `_meta`
+   * for the renderer (see {@link leanResult}).
    */
-  toMcpResult(options?: SerializeOptions): { content: { type: 'text'; text: string }[]; structuredContent: Record<string, unknown> } {
+  toMcpResult(options?: SerializeOptions): { content: { type: 'text'; text: string }[]; structuredContent: Record<string, unknown> }
+  toMcpResult(options: SerializeOptions & LeanResultOptions): McpToolResult<Record<string, unknown>>
+  toMcpResult(options?: SerializeOptions & Partial<LeanResultOptions>): McpToolResult<Record<string, unknown>> {
     const wire = this.toJSON(options)
+    if (options?.summary !== undefined) return leanResult(wire, { ...options, summary: options.summary })
+    if (options?.facts !== undefined) return leanResult(wire, { ...options, facts: options.facts })
     return {
       content: [{ type: 'text', text: JSON.stringify(wire) }],
       structuredContent: wire,

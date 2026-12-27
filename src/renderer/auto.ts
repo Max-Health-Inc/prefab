@@ -24,7 +24,7 @@ import { app } from './app.js'
 import { PrefabRenderer } from './index.js'
 import type { PrefabWireData, PrefabUpdateData, MountedApp } from './index.js'
 import { createLogger } from '../core/logger.js'
-import { isRecord } from '../core/guards.js'
+import { extractPrefabPayload } from './tools/result.js'
 
 const log = createLogger('auto')
 const ROOT_SELECTOR = '#root'
@@ -37,31 +37,10 @@ function isPrefabUpdate(data: unknown): data is PrefabUpdateData {
   return PrefabRenderer.isPrefabUpdate(data)
 }
 
-/**
- * Extract $prefab wire data from a tool result payload.
- * Handles both direct wire data and MCP Apps tool-result envelope
- * where the actual data is nested inside `structuredContent`.
- */
-
+/** The view a tool result or tool input carries, wherever the server put it. */
 function extractWireData(payload: unknown): PrefabWireData | null {
-  if (isPrefabWire(payload)) return payload
-  if (isRecord(payload)) {
-    const obj = payload
-    // MCP Apps tool-result: { content: [...], structuredContent: { $prefab, view } }
-    if (isPrefabWire(obj.structuredContent)) return obj.structuredContent
-    // Try parsing text content items
-    if (Array.isArray(obj.content)) {
-      for (const item of obj.content) {
-        if (isRecord(item) && item.type === 'text' && typeof item.text === 'string') {
-          try {
-            const parsed: unknown = JSON.parse(item.text)
-            if (isPrefabWire(parsed)) return parsed
-          } catch { /* skip non-JSON */ }
-        }
-      }
-    }
-  }
-  return null
+  const wire = extractPrefabPayload(payload)
+  return isPrefabWire(wire) ? wire : null
 }
 
 async function boot(): Promise<void> {
