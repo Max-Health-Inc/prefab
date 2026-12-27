@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+## [0.3.27] — 2026-12-27
+
 Catches up to upstream PrefectHQ/prefab v0.21–v0.22: app-provided tools, tool gateways, host resources and downloads, new components, dates, locale, forms and accessibility. The wire protocol stays `0.3`.
 
 ### Added
@@ -53,7 +55,6 @@ Catches up to upstream PrefectHQ/prefab v0.21–v0.22: app-provided tools, tool 
 - **Templates inside nested tool arguments were sent unevaluated.** Only top-level argument values were resolved; `arguments` objects are now evaluated at every depth, and an `arguments` expression such as `"{{ $event }}"` may resolve to the whole object.
 - **Row records keep their keys.** The renderer camel-cased every key under a node, so `DataTable` rows and chart data with keys like `first_name` or `_id` rendered blank cells. Keys under `data` and `rows`, and keys starting with `_`, now stay as written.
 - **`Sparkline` resolves reactive `data`.** A `{{ … }}` data reference drew nothing.
-
 
 ## [0.3.26] — 2026-12-07
 
