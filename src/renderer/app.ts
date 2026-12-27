@@ -26,7 +26,7 @@ import type {
   HostContext,
   HostCapabilities,
   HostTheme,
-} from './bridge.js'
+} from './host-context.js'
 import type { DisplayMode } from '../core/display-mode.js'
 import { withDeclaredDisplayModes } from './host-context.js'
 import { createHttpTransport, createNoopTransport } from './transport.js'

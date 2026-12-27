@@ -6,7 +6,8 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'bun:test'
-import { dispatchActions, clearAllIntervals, clearAllSubscriptions } from '../src/renderer/actions'
+import { dispatchActions, clearAllIntervals } from '../src/renderer/actions'
+import { clearAllSubscriptions } from '../src/renderer/subscriptions'
 import type { DispatchContext } from '../src/renderer/actions'
 import { Subscribe, Unsubscribe } from '../src/actions/subscribe'
 import { makeDispatchCtx, mockTransport, mockSubscriptionTransport } from './helpers/render'

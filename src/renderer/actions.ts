@@ -17,6 +17,7 @@ import { isDisplayMode, type DisplayMode } from '../core/display-mode.js'
 import { extractPrefabPayload, extractPrefabUpdate, toolResultData } from './tools/result.js'
 import { InactiveAppToolError, type AppToolInvoker } from './tools/registry.js'
 import { downloadHostFile, readHostResource, type DownloadContent, type DownloadFileRequest } from './mcp/host-files.js'
+import { MIN_INTERVAL_MS, handleSubscribe, handleUnsubscribe, type SubscriptionHooks } from './subscriptions.js'
 
 /** Callback keys (`onSuccess`, `onClick`, ...) hold actions; every other value is data and keeps its keys. */
 export function isCallbackKey(key: string): boolean {
@@ -211,7 +212,7 @@ async function dispatchOne(raw: ActionJSON, ctx: DispatchContext): Promise<boole
     case 'downloadFile':
       return runHostAction('downloadFile', action, ctx, () => downloadHostFile(ctx.transport, downloadRequest(action, ctx)))
     case 'subscribe':
-      handleSubscribe(action, ctx); break
+      handleSubscribe(action, ctx, subscriptionHooks(action, ctx)); break
     case 'unsubscribe':
       handleUnsubscribe(action); break
     default:
@@ -307,7 +308,6 @@ function handleOpenLink(action: ActionJSON): void {
 /** Active interval IDs for cleanup. */
 const activeIntervals = new Set<ReturnType<typeof setInterval>>()
 const MAX_INTERVALS = 20
-const MIN_INTERVAL_MS = 100
 
 function handleSetInterval(action: ActionJSON, ctx: DispatchContext): void {
   const ms = Math.max(optionalNumber(action.intervalMs) ?? MIN_INTERVAL_MS, MIN_INTERVAL_MS)
@@ -501,113 +501,22 @@ function downloadRequest(action: ActionJSON, ctx: DispatchContext): DownloadFile
   }
 }
 
-// ── Subscriptions ────────────────────────────────────────────────────────────
-
-/** Active subscription cleanups keyed by resource URI. */
-const activeSubscriptions = new Map<string, () => void>()
-const MAX_SUBSCRIPTIONS = 50
-const DEFAULT_FALLBACK_INTERVAL = 2000
-
-function handleSubscribe(action: ActionJSON, ctx: DispatchContext): void {
-  const uri = optionalString(action.uri)
-  const targetKey = optionalString(action.stateKey)
-
-  if (!uri || !targetKey) {
-    log.warn('subscribe: missing uri or stateKey')
-    return
-  }
-
-  // Prevent duplicate subscriptions to the same URI
-  if (activeSubscriptions.has(uri)) {
-    return
-  }
-
-  if (activeSubscriptions.size >= MAX_SUBSCRIPTIONS) {
-    log.warn('Max subscriptions reached, ignoring new subscribe')
-    return
-  }
-
-  const onDataCallback = (data: unknown): void => {
-    // Full view replacement: $prefab + view
-    const wireData = extractPrefabPayload(data)
-    if (wireData && ctx.remount) {
-      ctx.remount(wireData)
-    } else {
-      // State delta: $prefab + update.state — skip raw store.set when delta was merged
-      const merged = applyPrefabUpdate(data, ctx)
-      if (!merged) ctx.store.set(targetKey, data)
-      ctx.rerender()
-    }
-    void runCallbacks(action.onData, ctx, { $data: data })
-  }
-
-  // Push path: transport supports native subscriptions and the action allows it
-  if (action.push !== false && ctx.transport?.subscribe && ctx.transport.capabilities?.subscriptions) {
-    const unsubscribe = ctx.transport.subscribe(uri, onDataCallback, (err: unknown) => {
-      if (activeSubscriptions.get(uri) === unsubscribe) activeSubscriptions.delete(uri)
-      void reportActionError('subscribe', err, action.onError, ctx)
-    })
-    activeSubscriptions.set(uri, unsubscribe)
-    return
-  }
-
-  // Fallback path: poll via SetInterval + CallTool
-  const fallbackTool = optionalString(action.fallbackTool)
-  const fallbackInterval = optionalNumber(action.fallbackInterval) ?? DEFAULT_FALLBACK_INTERVAL
-
-  if (!fallbackTool) {
-    log.warn('subscribe: host lacks subscriptions and no fallbackTool specified')
-    return
-  }
-
-  if (!ctx.transport) {
-    log.warn('No MCP transport configured for subscribe fallback')
-    return
-  }
-
-  const rawFallbackArgs = optionalRecord(action.fallbackArgs) ?? {}
-  const ms = Math.max(fallbackInterval, MIN_INTERVAL_MS)
-  const transport = ctx.transport
-
-  const id = globalThis.setInterval(() => {
-    void (async () => {
-      try {
-        const resolvedArgs = evaluateNested(rawFallbackArgs, ctx.store, ctx.scope)
-        if (!isRecord(resolvedArgs)) throw new Error('Tool arguments must resolve to an object')
-        const result = await transport.callTool(fallbackTool, resolvedArgs)
-        onDataCallback(result)
-      } catch (err) {
-        void reportActionError('subscribe', err, action.onError, ctx)
+function subscriptionHooks(action: ActionJSON, ctx: DispatchContext): SubscriptionHooks {
+  return {
+    onData(data, stateKey) {
+      const wireData = extractPrefabPayload(data)
+      if (wireData && ctx.remount) {
+        ctx.remount(wireData)
+      } else {
+        if (!applyPrefabUpdate(data, ctx)) ctx.store.set(stateKey, data)
+        ctx.rerender()
       }
-    })()
-  }, ms)
-
-  activeSubscriptions.set(uri, () => globalThis.clearInterval(id))
-}
-
-function handleUnsubscribe(action: ActionJSON): void {
-  const uri = optionalString(action.uri)
-  if (!uri) {
-    log.warn('unsubscribe: missing uri')
-    return
+      void runCallbacks(action.onData, ctx, { $data: data })
+    },
+    onError(err) {
+      void reportActionError('subscribe', err, action.onError, ctx)
+    },
   }
-  const cleanup = activeSubscriptions.get(uri)
-  if (cleanup) {
-    cleanup()
-    activeSubscriptions.delete(uri)
-  }
-}
-
-/** Clear all active subscriptions (called on destroy). */
-export function clearAllSubscriptions(): void {
-  for (const [uri, cleanup] of activeSubscriptions) {
-    try {
-      cleanup()
-    } catch (err) {
-      log.warn(`Error cleaning up subscription '${uri}':`, err)
-    }
-  }
-  activeSubscriptions.clear()
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────

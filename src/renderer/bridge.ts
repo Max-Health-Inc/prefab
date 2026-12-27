@@ -18,47 +18,7 @@ import { availableDisplayModes, detectVsCodeApi, isBridgeMessage, isJsonRpcEnvel
 import { stringifyValue } from '../core/stringify.js'
 import { HostRequests, type HostReply, type HostRequestHandler } from './tools/host-requests.js'
 import { assertDownloadAccepted, hostFileCapabilities, resourceContents, type HostFileCapabilities } from './mcp/host-files.js'
-
-// ── Public types ─────────────────────────────────────────────────────────────
-
-export interface BridgeMessage<T extends string = string> {
-  type: T
-  id?: string
-  payload?: Record<string, unknown>
-}
-
-export interface AppCapabilities {
-  /** App-provided tools the host can list and call. */
-  tools?: { listChanged?: boolean }
-  toolInput?: boolean
-  partialInput?: boolean
-  displayModes?: DisplayMode[]
-  version?: string
-}
-
-export interface HostCapabilities {
-  toast?: boolean
-  clipboard?: boolean
-  navigation?: boolean
-  displayModes?: DisplayMode[]
-  messaging?: boolean
-}
-
-export interface HostContext {
-  hostName?: string
-  hostVersion?: string
-  capabilities: HostCapabilities
-  theme?: HostTheme
-  toolInput?: Record<string, unknown>
-  meta?: Record<string, unknown>
-}
-
-export interface HostTheme {
-  variables?: Record<string, string>
-  colorScheme?: 'light' | 'dark' | 'auto'
-  /** Raw CSS for @font-face / @import rules (from MCP Apps styles.css.fonts) */
-  fontCss?: string
-}
+import type { AppCapabilities, BridgeMessage, HostContext } from './host-context.js'
 
 // ── Bridge Class ─────────────────────────────────────────────────────────────
 

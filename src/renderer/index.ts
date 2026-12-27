@@ -34,7 +34,8 @@ import { DestroyRegistry } from './engine.js'
 import { registerAllComponents } from './components/index.js'
 import { applyTheme, applyKeyBindings, createThemeToggle, setThemeAttrs } from './theme.js'
 import type { ThemeToggleOptions } from './theme.js'
-import { dispatchActions, fireAndForget, clearAllIntervals, clearAllSubscriptions } from './actions.js'
+import { dispatchActions, fireAndForget, clearAllIntervals } from './actions.js'
+import { clearAllSubscriptions } from './subscriptions.js'
 import type { McpTransport, ToastEvent, ActionJSON } from './actions.js'
 import { createHttpTransport, createNoopTransport } from './transport.js'
 import type { McpTransportOptions } from './transport.js'
@@ -68,7 +69,7 @@ export type {
   HostContext,
   HostTheme,
   BridgeMessage,
-} from './bridge.js'
+} from './host-context.js'
 export { DISPLAY_MODES, isDisplayMode } from '../core/display-mode.js'
 export type { DisplayMode } from '../core/display-mode.js'
 export { createThemeToggle } from './theme.js'

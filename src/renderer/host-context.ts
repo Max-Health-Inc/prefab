@@ -1,6 +1,44 @@
 import { isRecord, optionalRecord, optionalString } from '../core/guards.js'
-import type { AppCapabilities, BridgeMessage, HostContext, HostTheme } from './bridge.js'
 import { DISPLAY_MODES, DISPLAY_MODES_META, declaredDisplayModes, type DisplayMode } from '../core/display-mode.js'
+
+export interface BridgeMessage<T extends string = string> {
+  type: T
+  id?: string
+  payload?: Record<string, unknown>
+}
+
+export interface AppCapabilities {
+  /** App-provided tools the host can list and call. */
+  tools?: { listChanged?: boolean }
+  toolInput?: boolean
+  partialInput?: boolean
+  displayModes?: DisplayMode[]
+  version?: string
+}
+
+export interface HostCapabilities {
+  toast?: boolean
+  clipboard?: boolean
+  navigation?: boolean
+  displayModes?: DisplayMode[]
+  messaging?: boolean
+}
+
+export interface HostContext {
+  hostName?: string
+  hostVersion?: string
+  capabilities: HostCapabilities
+  theme?: HostTheme
+  toolInput?: Record<string, unknown>
+  meta?: Record<string, unknown>
+}
+
+export interface HostTheme {
+  variables?: Record<string, string>
+  colorScheme?: 'light' | 'dark' | 'auto'
+  /** Raw CSS for @font-face / @import rules (from MCP Apps styles.css.fonts) */
+  fontCss?: string
+}
 
 const COLOR_SCHEMES: readonly NonNullable<HostTheme['colorScheme']>[] = ['light', 'dark', 'auto']
 
