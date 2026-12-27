@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/interfaces/OpenFilePickerOpts.md
 
 # Interface: OpenFilePickerOpts
 
-Defined in: [actions/client.ts:172](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L172)
+Defined in: [actions/client.ts:186](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L186)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [actions/client.ts:172](https://github.com/Max-Health-Inc/prefab/blo
 optional accept?: string;
 ```
 
-Defined in: [actions/client.ts:173](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L173)
+Defined in: [actions/client.ts:187](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L187)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [actions/client.ts:173](https://github.com/Max-Health-Inc/prefab/blo
 optional multiple?: boolean;
 ```
 
-Defined in: [actions/client.ts:174](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L174)
+Defined in: [actions/client.ts:188](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L188)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [actions/client.ts:174](https://github.com/Max-Health-Inc/prefab/blo
 optional resultKey?: string;
 ```
 
-Defined in: [actions/client.ts:175](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L175)
+Defined in: [actions/client.ts:189](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L189)
 
 ***
 
@@ -45,4 +45,4 @@ Defined in: [actions/client.ts:175](https://github.com/Max-Health-Inc/prefab/blo
 optional onSuccess?: Action | Action[];
 ```
 
-Defined in: [actions/client.ts:176](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L176)
+Defined in: [actions/client.ts:190](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L190)

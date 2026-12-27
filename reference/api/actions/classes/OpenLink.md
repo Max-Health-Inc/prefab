@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/OpenLink.md
 
 # Class: OpenLink
 
-Defined in: [actions/client.ts:113](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L113)
+Defined in: [actions/client.ts:127](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L127)
 
 Base interface all actions implement
 
@@ -21,7 +21,7 @@ Base interface all actions implement
 new OpenLink(url, target?): OpenLink;
 ```
 
-Defined in: [actions/client.ts:114](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L114)
+Defined in: [actions/client.ts:128](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L128)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [actions/client.ts:114](https://github.com/Max-Health-Inc/prefab/blo
 readonly url: string;
 ```
 
-Defined in: [actions/client.ts:115](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L115)
+Defined in: [actions/client.ts:129](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L129)
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [actions/client.ts:115](https://github.com/Max-Health-Inc/prefab/blo
 readonly target: string = '_blank';
 ```
 
-Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L116)
+Defined in: [actions/client.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L130)
 
 ## Methods
 
@@ -62,7 +62,7 @@ Defined in: [actions/client.ts:116](https://github.com/Max-Health-Inc/prefab/blo
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/client.ts:119](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L119)
+Defined in: [actions/client.ts:133](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L133)
 
 #### Returns
 

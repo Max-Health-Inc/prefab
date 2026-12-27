@@ -9,12 +9,14 @@ url: /prefab/reference/api/actions.md
 
 | Class | Description |
 | ------ | ------ |
+| [InvokeAppTool](classes/InvokeAppTool.md) | Prefer `appTool.invoke({ amount: 1 })`, which keeps the definition's identity until serialization. A string name serves JSON-authored interactions. The tool must be in the app's `appTools`. `onSuccess` sees its result as `$result`. |
 | [SetState](classes/SetState.md) | Base interface all actions implement |
 | [ToggleState](classes/ToggleState.md) | Base interface all actions implement |
 | [AppendState](classes/AppendState.md) | Base interface all actions implement |
 | [PopState](classes/PopState.md) | Base interface all actions implement |
 | [ShowToast](classes/ShowToast.md) | Base interface all actions implement |
 | [CloseOverlay](classes/CloseOverlay.md) | Base interface all actions implement |
+| [Focus](classes/Focus.md) | Move keyboard focus to a rendered control by its component `id`, such as after a validation error. |
 | [OpenLink](classes/OpenLink.md) | Base interface all actions implement |
 | [SetInterval](classes/SetInterval.md) | Base interface all actions implement |
 | [Fetch](classes/Fetch.md) | Base interface all actions implement |
@@ -23,6 +25,8 @@ url: /prefab/reference/api/actions.md
 | [CallTool](classes/CallTool.md) | Invoke an MCP tool from the UI. Used in Form.onSubmit or Button.onClick to call backend tools. |
 | [SendMessage](classes/SendMessage.md) | Base interface all actions implement |
 | [UpdateContext](classes/UpdateContext.md) | Base interface all actions implement |
+| [ReadResource](classes/ReadResource.md) | Read an MCP resource through the host. `$result` in `onSuccess` is the list of text and blob content blocks. Needs a host that proxies server resources; otherwise `onError` runs. |
+| [DownloadFile](classes/DownloadFile.md) | Ask the host to save a file from base64 data or an HTTPS link. A declined request runs `onError`. |
 | [RequestDisplayMode](classes/RequestDisplayMode.md) | Base interface all actions implement |
 | [Subscribe](classes/Subscribe.md) | Subscribe to a resource URI: push when the host supports resource subscriptions, otherwise poll `fallbackTool`. |
 | [Unsubscribe](classes/Unsubscribe.md) | Unsubscribe from a resource URI; the renderer also unsubscribes everything on destroy. |
@@ -31,12 +35,16 @@ url: /prefab/reference/api/actions.md
 
 | Interface | Description |
 | ------ | ------ |
+| [AppToolName](interfaces/AppToolName.md) | A tool definition whose final name is known only at serialization (an `AppTool`). |
+| [InvokeAppToolOpts](interfaces/InvokeAppToolOpts.md) | - |
 | [SetStateOpts](interfaces/SetStateOpts.md) | - |
 | [ShowToastOpts](interfaces/ShowToastOpts.md) | - |
 | [FetchOpts](interfaces/FetchOpts.md) | - |
 | [OpenFilePickerOpts](interfaces/OpenFilePickerOpts.md) | - |
 | [CallHandlerOpts](interfaces/CallHandlerOpts.md) | - |
 | [CallToolOpts](interfaces/CallToolOpts.md) | - |
+| [HostActionOpts](interfaces/HostActionOpts.md) | - |
+| [DownloadFileOpts](interfaces/DownloadFileOpts.md) | - |
 | [SubscribeOpts](interfaces/SubscribeOpts.md) | - |
 | [ActionJSON](interfaces/ActionJSON.md) | Serialized action JSON |
 | [Action](interfaces/Action.md) | Base interface all actions implement |
@@ -46,8 +54,8 @@ url: /prefab/reference/api/actions.md
 | Type Alias | Description |
 | ------ | ------ |
 | [ToastVariant](type-aliases/ToastVariant.md) | - |
-| [DisplayMode](type-aliases/DisplayMode.md) | - |
 | [StateTarget](type-aliases/StateTarget.md) | Anything that resolves to a state key: Signal, Collection, or raw string. |
+| [DisplayMode](type-aliases/DisplayMode.md) | - |
 
 ## Functions
 

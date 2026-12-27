@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/MountedApp.md
 
 # Interface: MountedApp
 
-Defined in: [renderer/index.ts:113](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L113)
+Defined in: [renderer/index.ts:128](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L128)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/index.ts:113](https://github.com/Max-Health-Inc/prefab/blo
 rerender: () => void;
 ```
 
-Defined in: [renderer/index.ts:115](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L115)
+Defined in: [renderer/index.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L130)
 
 Re-render the entire UI from current state.
 
@@ -31,7 +31,7 @@ Re-render the entire UI from current state.
 update: (data) => void;
 ```
 
-Defined in: [renderer/index.ts:117](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L117)
+Defined in: [renderer/index.ts:132](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L132)
 
 Apply a state update (from display\_update).
 
@@ -53,7 +53,7 @@ Apply a state update (from display\_update).
 store: Store;
 ```
 
-Defined in: [renderer/index.ts:119](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L119)
+Defined in: [renderer/index.ts:134](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L134)
 
 Get the reactive store.
 
@@ -65,7 +65,7 @@ Get the reactive store.
 destroy: () => void;
 ```
 
-Defined in: [renderer/index.ts:121](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L121)
+Defined in: [renderer/index.ts:136](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L136)
 
 Unmount and clean up.
 

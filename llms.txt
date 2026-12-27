@@ -24,6 +24,7 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [A2UI](/prefab/guide/a2ui.md): Emit A2UI from a prefab component tree — toA2UI(), the a2ui:// resource helper, the Basic-catalog mapping table, and what degrades on the way across.
 - [Browser Renderer](/prefab/guide/renderer.md): Mount $prefab wire JSON into the browser with the vanilla DOM renderer. Zero dependencies, works in any iframe or web page.
 - [PostMessage Bridge](/prefab/guide/bridge.md): PostMessage bridge connecting prefab iframes to MCP Apps hosts (VS Code, Claude, ChatGPT) via prefab:* and ui/* JSON-RPC protocols.
+- [App Tools](/prefab/guide/app-tools.md): App-provided tools — let the model list and call operations on a running prefab view, with the same definitions driving its buttons.
 
 ### Reference
 
@@ -43,12 +44,14 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 
 ##### Classes
 
+- [Class: InvokeAppTool](/reference/api/actions/classes/InvokeAppTool.md)
 - [Class: SetState](/reference/api/actions/classes/SetState.md)
 - [Class: ToggleState](/reference/api/actions/classes/ToggleState.md)
 - [Class: AppendState](/reference/api/actions/classes/AppendState.md)
 - [Class: PopState](/reference/api/actions/classes/PopState.md)
 - [Class: ShowToast](/reference/api/actions/classes/ShowToast.md)
 - [Class: CloseOverlay](/reference/api/actions/classes/CloseOverlay.md)
+- [Class: Focus](/reference/api/actions/classes/Focus.md)
 - [Class: OpenLink](/reference/api/actions/classes/OpenLink.md)
 - [Class: SetInterval](/reference/api/actions/classes/SetInterval.md)
 - [Class: Fetch](/reference/api/actions/classes/Fetch.md)
@@ -57,18 +60,24 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [Class: CallTool](/reference/api/actions/classes/CallTool.md)
 - [Class: SendMessage](/reference/api/actions/classes/SendMessage.md)
 - [Class: UpdateContext](/reference/api/actions/classes/UpdateContext.md)
+- [Class: ReadResource](/reference/api/actions/classes/ReadResource.md)
+- [Class: DownloadFile](/reference/api/actions/classes/DownloadFile.md)
 - [Class: RequestDisplayMode](/reference/api/actions/classes/RequestDisplayMode.md)
 - [Class: Subscribe](/reference/api/actions/classes/Subscribe.md)
 - [Class: Unsubscribe](/reference/api/actions/classes/Unsubscribe.md)
 
 ##### Interfaces
 
+- [Interface: AppToolName](/reference/api/actions/interfaces/AppToolName.md)
+- [Interface: InvokeAppToolOpts](/reference/api/actions/interfaces/InvokeAppToolOpts.md)
 - [Interface: SetStateOpts](/reference/api/actions/interfaces/SetStateOpts.md)
 - [Interface: ShowToastOpts](/reference/api/actions/interfaces/ShowToastOpts.md)
 - [Interface: FetchOpts](/reference/api/actions/interfaces/FetchOpts.md)
 - [Interface: OpenFilePickerOpts](/reference/api/actions/interfaces/OpenFilePickerOpts.md)
 - [Interface: CallHandlerOpts](/reference/api/actions/interfaces/CallHandlerOpts.md)
 - [Interface: CallToolOpts](/reference/api/actions/interfaces/CallToolOpts.md)
+- [Interface: HostActionOpts](/reference/api/actions/interfaces/HostActionOpts.md)
+- [Interface: DownloadFileOpts](/reference/api/actions/interfaces/DownloadFileOpts.md)
 - [Interface: SubscribeOpts](/reference/api/actions/interfaces/SubscribeOpts.md)
 - [Interface: ActionJSON](/reference/api/actions/interfaces/ActionJSON.md)
 - [Interface: Action](/reference/api/actions/interfaces/Action.md)
@@ -76,8 +85,8 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 ##### Type Aliases
 
 - [Type Alias: ToastVariant](/reference/api/actions/type-aliases/ToastVariant.md)
-- [Type Alias: DisplayMode](/reference/api/actions/type-aliases/DisplayMode.md)
 - [Type Alias: StateTarget](/reference/api/actions/type-aliases/StateTarget.md)
+- [Type Alias: DisplayMode](/reference/api/actions/type-aliases/DisplayMode.md)
 
 ##### Functions
 
@@ -159,6 +168,7 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [Type Alias: PrefabUpdateWire](/reference/api/mcp/type-aliases/PrefabUpdateWire.md)
 - [Type Alias: FormValue](/reference/api/mcp/type-aliases/FormValue.md)
 - [Type Alias: ResourceReadHandler](/reference/api/mcp/type-aliases/ResourceReadHandler.md)
+- [Type Alias: LeanResultOptions](/reference/api/mcp/type-aliases/LeanResultOptions.md)
 - [Type Alias: ThemeBridge](/reference/api/mcp/type-aliases/ThemeBridge.md)
 - [Type Alias: McpTextContent](/reference/api/mcp/type-aliases/McpTextContent.md)
 - [Type Alias: McpImageContent](/reference/api/mcp/type-aliases/McpImageContent.md)
@@ -221,7 +231,52 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [Function: resolveCache()](/reference/api/mcp/functions/resolveCache.md)
 - [Function: registerViewerResource()](/reference/api/mcp/functions/registerViewerResource.md)
 - [Function: toolResult()](/reference/api/mcp/functions/toolResult.md)
+- [Function: leanResult()](/reference/api/mcp/functions/leanResult.md)
 - [Function: themeBridgeCss()](/reference/api/mcp/functions/themeBridgeCss.md)
+
+#### renderer
+
+##### components
+
+###### pdf
+
+- [renderer/components/pdf/gestures](/reference/api/renderer/components/pdf/gestures.md)
+
+####### gestures
+
+######## Interfaces
+
+- [Interface: Point](/reference/api/renderer/components/pdf/gestures/interfaces/Point.md)
+- [Interface: ZoomAnchor](/reference/api/renderer/components/pdf/gestures/interfaces/ZoomAnchor.md)
+- [Interface: Tap](/reference/api/renderer/components/pdf/gestures/interfaces/Tap.md)
+- [Interface: KeyInput](/reference/api/renderer/components/pdf/gestures/interfaces/KeyInput.md)
+- [Interface: ScrollBox](/reference/api/renderer/components/pdf/gestures/interfaces/ScrollBox.md)
+- [Interface: GestureHost](/reference/api/renderer/components/pdf/gestures/interfaces/GestureHost.md)
+- [Interface: GestureController](/reference/api/renderer/components/pdf/gestures/interfaces/GestureController.md)
+- [Interface: GestureOptions](/reference/api/renderer/components/pdf/gestures/interfaces/GestureOptions.md)
+
+######## Type Aliases
+
+- [Type Alias: KeyCommand](/reference/api/renderer/components/pdf/gestures/type-aliases/KeyCommand.md)
+
+######## Variables
+
+- [Variable: ZOOM\_STEP](/reference/api/renderer/components/pdf/gestures/variables/ZOOM_STEP.md)
+- [Variable: MIN\_SCALE](/reference/api/renderer/components/pdf/gestures/variables/MIN_SCALE.md)
+- [Variable: MAX\_SCALE](/reference/api/renderer/components/pdf/gestures/variables/MAX_SCALE.md)
+- [Variable: KEY\_PAN\_STEP](/reference/api/renderer/components/pdf/gestures/variables/KEY_PAN_STEP.md)
+
+######## Functions
+
+- [Function: clampScale()](/reference/api/renderer/components/pdf/gestures/functions/clampScale.md)
+- [Function: clampScroll()](/reference/api/renderer/components/pdf/gestures/functions/clampScroll.md)
+- [Function: anchorAt()](/reference/api/renderer/components/pdf/gestures/functions/anchorAt.md)
+- [Function: anchorScrollDelta()](/reference/api/renderer/components/pdf/gestures/functions/anchorScrollDelta.md)
+- [Function: wheelZoomFactor()](/reference/api/renderer/components/pdf/gestures/functions/wheelZoomFactor.md)
+- [Function: isDoubleTap()](/reference/api/renderer/components/pdf/gestures/functions/isDoubleTap.md)
+- [Function: keyCommand()](/reference/api/renderer/components/pdf/gestures/functions/keyCommand.md)
+- [Function: overflows()](/reference/api/renderer/components/pdf/gestures/functions/overflows.md)
+- [Function: attachGestures()](/reference/api/renderer/components/pdf/gestures/functions/attachGestures.md)
 
 #### renderer
 
@@ -229,6 +284,8 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 
 - [Class: Bridge](/reference/api/renderer/classes/Bridge.md)
 - [Class: DestroyRegistry](/reference/api/renderer/classes/DestroyRegistry.md)
+- [Class: InactiveAppToolError](/reference/api/renderer/classes/InactiveAppToolError.md)
+- [Class: AppToolRegistry](/reference/api/renderer/classes/AppToolRegistry.md)
 
 ##### Interfaces
 
@@ -238,44 +295,51 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [Interface: AppOptions](/reference/api/renderer/interfaces/AppOptions.md)
 - [Interface: PrefabApp](/reference/api/renderer/interfaces/PrefabApp.md)
 - [Interface: MountHandle](/reference/api/renderer/interfaces/MountHandle.md)
+- [Interface: ComponentNode](/reference/api/renderer/interfaces/ComponentNode.md)
+- [Interface: RenderContext](/reference/api/renderer/interfaces/RenderContext.md)
+- [Interface: RenderResult](/reference/api/renderer/interfaces/RenderResult.md)
 - [Interface: BridgeMessage\<T>](/reference/api/renderer/interfaces/BridgeMessage.md)
 - [Interface: AppCapabilities](/reference/api/renderer/interfaces/AppCapabilities.md)
 - [Interface: HostCapabilities](/reference/api/renderer/interfaces/HostCapabilities.md)
 - [Interface: HostContext](/reference/api/renderer/interfaces/HostContext.md)
 - [Interface: HostTheme](/reference/api/renderer/interfaces/HostTheme.md)
-- [Interface: ComponentNode](/reference/api/renderer/interfaces/ComponentNode.md)
-- [Interface: RenderContext](/reference/api/renderer/interfaces/RenderContext.md)
-- [Interface: RenderResult](/reference/api/renderer/interfaces/RenderResult.md)
 - [Interface: PrefabWireData](/reference/api/renderer/interfaces/PrefabWireData.md)
 - [Interface: PrefabUpdateData](/reference/api/renderer/interfaces/PrefabUpdateData.md)
 - [Interface: MountOptions](/reference/api/renderer/interfaces/MountOptions.md)
 - [Interface: MountedApp](/reference/api/renderer/interfaces/MountedApp.md)
 - [Interface: ThemeToggleOptions](/reference/api/renderer/interfaces/ThemeToggleOptions.md)
+- [Interface: ToolDefinition](/reference/api/renderer/interfaces/ToolDefinition.md)
+- [Interface: ToolCallResult](/reference/api/renderer/interfaces/ToolCallResult.md)
+- [Interface: AppToolCallOptions](/reference/api/renderer/interfaces/AppToolCallOptions.md)
+- [Interface: AppToolInvoker](/reference/api/renderer/interfaces/AppToolInvoker.md)
 
 ##### Type Aliases
 
 - [Type Alias: LogLevel](/reference/api/renderer/type-aliases/LogLevel.md)
-- [Type Alias: DisplayMode](/reference/api/renderer/type-aliases/DisplayMode.md)
 - [Type Alias: RenderFnReturn](/reference/api/renderer/type-aliases/RenderFnReturn.md)
 - [Type Alias: RenderFn](/reference/api/renderer/type-aliases/RenderFn.md)
+- [Type Alias: DownloadContent](/reference/api/renderer/type-aliases/DownloadContent.md)
 
 ##### Variables
 
+- [Variable: DISPLAY\_MODES](/reference/api/renderer/variables/DISPLAY_MODES.md)
 - [Variable: log](/reference/api/renderer/variables/log.md)
 - [Variable: PrefabRenderer](/reference/api/renderer/variables/PrefabRenderer.md)
 
 ##### Functions
 
+- [Function: isDisplayMode()](/reference/api/renderer/functions/isDisplayMode.md)
 - [Function: setLogLevel()](/reference/api/renderer/functions/setLogLevel.md)
 - [Function: getLogLevel()](/reference/api/renderer/functions/getLogLevel.md)
 - [Function: createLogger()](/reference/api/renderer/functions/createLogger.md)
 - [Function: validateWireFormat()](/reference/api/renderer/functions/validateWireFormat.md)
 - [Function: isValidWireFormat()](/reference/api/renderer/functions/isValidWireFormat.md)
 - [Function: app()](/reference/api/renderer/functions/app.md)
+- [Function: registerComponent()](/reference/api/renderer/functions/registerComponent.md)
 - [Function: applyHostTheme()](/reference/api/renderer/functions/applyHostTheme.md)
 - [Function: isIframe()](/reference/api/renderer/functions/isIframe.md)
-- [Function: registerComponent()](/reference/api/renderer/functions/registerComponent.md)
 - [Function: createThemeToggle()](/reference/api/renderer/functions/createThemeToggle.md)
+- [Function: validateJsonSchema()](/reference/api/renderer/functions/validateJsonSchema.md)
 
 #### rx
 
@@ -302,6 +366,8 @@ Build the agent UI once, server-side. Emit A2UI for native rendering or $prefab 
 - [Variable: EVENT](/reference/api/rx/variables/EVENT.md)
 - [Variable: ERROR](/reference/api/rx/variables/ERROR.md)
 - [Variable: RESULT](/reference/api/rx/variables/RESULT.md)
+- [Variable: TODAY](/reference/api/rx/variables/TODAY.md)
+- [Variable: NOW](/reference/api/rx/variables/NOW.md)
 - [Variable: STATE](/reference/api/rx/variables/STATE.md)
 
 ##### Functions

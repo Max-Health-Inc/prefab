@@ -5,10 +5,14 @@ url: /prefab/reference/api/actions/classes/CallTool.md
 
 # Class: CallTool
 
-Defined in: [actions/mcp.ts:22](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/mcp.ts#L22)
+Defined in: [actions/mcp.ts:28](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L28)
 
 Invoke an MCP tool from the UI.
 Used in Form.onSubmit or Button.onClick to call backend tools.
+
+`tool` is a name or the registered function. A `toolResolver` passed to the
+app's `toJSON()` resolves either, and can route the call through a
+ToolGateway as one call to the gateway tool.
 
 ## Implements
 
@@ -22,13 +26,13 @@ Used in Form.onSubmit or Button.onClick to call backend tools.
 new CallTool(tool, opts?): CallTool;
 ```
 
-Defined in: [actions/mcp.ts:23](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/mcp.ts#L23)
+Defined in: [actions/mcp.ts:29](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L29)
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `tool` | `string` |
+| `tool` | `ToolRef` |
 | `opts?` | [`CallToolOpts`](../interfaces/CallToolOpts.md) |
 
 #### Returns
@@ -40,10 +44,10 @@ Defined in: [actions/mcp.ts:23](https://github.com/Max-Health-Inc/prefab/blob/4e
 ### tool
 
 ```ts
-readonly tool: string;
+readonly tool: ToolRef;
 ```
 
-Defined in: [actions/mcp.ts:24](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/mcp.ts#L24)
+Defined in: [actions/mcp.ts:30](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L30)
 
 ## Methods
 
@@ -53,7 +57,7 @@ Defined in: [actions/mcp.ts:24](https://github.com/Max-Health-Inc/prefab/blob/4e
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/mcp.ts:28](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/mcp.ts#L28)
+Defined in: [actions/mcp.ts:34](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/mcp.ts#L34)
 
 #### Returns
 

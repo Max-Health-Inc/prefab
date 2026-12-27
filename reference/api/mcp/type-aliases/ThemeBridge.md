@@ -9,6 +9,6 @@ url: /prefab/reference/api/mcp/type-aliases/ThemeBridge.md
 type ThemeBridge = "vscode";
 ```
 
-Defined in: [mcp/theme-bridge.ts:47](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/theme-bridge.ts#L47)
+Defined in: [mcp/theme-bridge.ts:47](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/theme-bridge.ts#L47)
 
 Supported theme bridges.

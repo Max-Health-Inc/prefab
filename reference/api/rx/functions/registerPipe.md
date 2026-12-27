@@ -9,7 +9,7 @@ url: /prefab/reference/api/rx/functions/registerPipe.md
 function registerPipe(name, fn): void;
 ```
 
-Defined in: [rx/pipes.ts:18](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/pipes.ts#L18)
+Defined in: [rx/pipes.ts:18](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/pipes.ts#L18)
 
 Register a custom pipe. Re-registering warns and overwrites; a built-in of the same name still wins.
 

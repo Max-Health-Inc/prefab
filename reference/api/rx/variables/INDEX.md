@@ -9,6 +9,6 @@ url: /prefab/reference/api/rx/variables/INDEX.md
 const INDEX: Rx;
 ```
 
-Defined in: [rx/rx.ts:232](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L232)
+Defined in: [rx/rx.ts:248](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L248)
 
 Current index in a ForEach loop

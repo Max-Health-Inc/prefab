@@ -9,7 +9,7 @@ url: /prefab/reference/api/auto/functions/fieldsFromJsonSchema.md
 function fieldsFromJsonSchema(schema, options?): AutoFormField[];
 ```
 
-Defined in: [auto/schema.ts:260](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/auto/schema.ts#L260)
+Defined in: [auto/schema.ts:260](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/auto/schema.ts#L260)
 
 Derive `autoForm` fields from a JSON Schema object.
 

@@ -9,6 +9,6 @@ url: /prefab/reference/api/mcp/variables/MCP_APP_MIME.md
 const MCP_APP_MIME: "text/html;profile=mcp-app" = 'text/html;profile=mcp-app';
 ```
 
-Defined in: [mcp/resource.ts:120](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L120)
+Defined in: [mcp/resource.ts:121](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L121)
 
 MIME type required by MCP Apps hosts.

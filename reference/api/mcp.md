@@ -35,6 +35,7 @@ url: /prefab/reference/api/mcp.md
 | [PrefabUpdateWire](type-aliases/PrefabUpdateWire.md) | The `$prefab` state-delta payload, sent as `structuredContent`. |
 | [FormValue](type-aliases/FormValue.md) | Values a client may return for one field. |
 | [ResourceReadHandler](type-aliases/ResourceReadHandler.md) | `resources/read` handler shape passed to the server — the viewer is always HTML text. |
+| [LeanResultOptions](type-aliases/LeanResultOptions.md) | What the model reads from a lean view result; at least one of the two is required. |
 | [ThemeBridge](type-aliases/ThemeBridge.md) | Supported theme bridges. |
 | [McpTextContent](type-aliases/McpTextContent.md) | MCP text content block (compatible with SDK's TextContent) |
 | [McpImageContent](type-aliases/McpImageContent.md) | MCP image content block (compatible with SDK's ImageContent) |
@@ -101,4 +102,5 @@ url: /prefab/reference/api/mcp.md
 | [resolveCache](functions/resolveCache.md) | Fill in and validate `CacheableResult` fields, throwing on values the SDK would silently replace with `ttlMs: 0`. |
 | [registerViewerResource](functions/registerViewerResource.md) | Register the prefab viewer as a `ui://` resource. The CSP admits jsDelivr and every origin the page loads from. |
 | [toolResult](functions/toolResult.md) | Wrap a JSON payload as an MCP tool result: serialized into `content[0].text` and passed through as `structuredContent`. |
+| [leanResult](functions/leanResult.md) | A lean view result: the model reads `summary` (or the JSON of `facts`), hosts that read `structuredContent` get `facts`, and the view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context. |
 | [themeBridgeCss](functions/themeBridgeCss.md) | The theme-bridge CSS, matching `prefab.css`'s host-driven selectors in both schemes. `[data-theme="dark"]` is left alone, so an app that pins it keeps its own palette. |

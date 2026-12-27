@@ -5,7 +5,7 @@ url: /prefab/reference/api/mcp/interfaces/McpServerLike.md
 
 # Interface: McpServerLike
 
-Defined in: [mcp/resource.ts:240](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L240)
+Defined in: [mcp/resource.ts:268](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L268)
 
 The server shape registerViewerResource needs, structural so any SDK fits; `resource` is the v1 fallback.
 
@@ -17,7 +17,7 @@ The server shape registerViewerResource needs, structural so any SDK fits; `reso
 optional server?: object;
 ```
 
-Defined in: [mcp/resource.ts:244](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L244)
+Defined in: [mcp/resource.ts:272](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L272)
 
 Low-level server, where both SDK generations expose capability registration.
 
@@ -49,7 +49,7 @@ optional registerResource(
    handler): unknown;
 ```
 
-Defined in: [mcp/resource.ts:241](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L241)
+Defined in: [mcp/resource.ts:269](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L269)
 
 #### Parameters
 
@@ -76,7 +76,7 @@ optional resource(
    handler): unknown;
 ```
 
-Defined in: [mcp/resource.ts:242](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L242)
+Defined in: [mcp/resource.ts:270](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L270)
 
 #### Parameters
 
@@ -99,7 +99,7 @@ Defined in: [mcp/resource.ts:242](https://github.com/Max-Health-Inc/prefab/blob/
 optional registerCapabilities(capabilities): void;
 ```
 
-Defined in: [mcp/resource.ts:246](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L246)
+Defined in: [mcp/resource.ts:274](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L274)
 
 Some wrappers expose capability registration directly.
 

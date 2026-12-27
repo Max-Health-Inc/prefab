@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/functions/registerViewerResource.md
 function registerViewerResource(server, options?): void;
 ```
 
-Defined in: [mcp/resource.ts:294](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L294)
+Defined in: [mcp/resource.ts:322](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L322)
 
 Register the prefab viewer as a `ui://` resource. The CSP admits jsDelivr and every origin the page loads from.
 

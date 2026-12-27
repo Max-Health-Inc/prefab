@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/type-aliases/PrefabUpdateWire.md
 type PrefabUpdateWire = object;
 ```
 
-Defined in: [mcp/display.ts:226](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/display.ts#L226)
+Defined in: [mcp/display.ts:226](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/display.ts#L226)
 
 The `$prefab` state-delta payload, sent as `structuredContent`.
 
@@ -27,7 +27,7 @@ interface here cannot be assigned to the SDK's
 $prefab: object;
 ```
 
-Defined in: [mcp/display.ts:227](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/display.ts#L227)
+Defined in: [mcp/display.ts:227](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/display.ts#L227)
 
 #### version
 
@@ -43,4 +43,4 @@ version: string;
 update: StateUpdate;
 ```
 
-Defined in: [mcp/display.ts:228](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/display.ts#L228)
+Defined in: [mcp/display.ts:228](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/display.ts#L228)

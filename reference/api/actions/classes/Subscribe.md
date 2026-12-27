@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/classes/Subscribe.md
 
 # Class: Subscribe
 
-Defined in: [actions/subscribe.ts:37](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/subscribe.ts#L37)
+Defined in: [actions/subscribe.ts:37](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/subscribe.ts#L37)
 
 Subscribe to a resource URI: push when the host supports resource subscriptions, otherwise poll `fallbackTool`.
 
@@ -33,7 +33,7 @@ new Subscribe('chess://game/abc123', {
 new Subscribe(uri, opts): Subscribe;
 ```
 
-Defined in: [actions/subscribe.ts:38](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/subscribe.ts#L38)
+Defined in: [actions/subscribe.ts:38](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/subscribe.ts#L38)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [actions/subscribe.ts:38](https://github.com/Max-Health-Inc/prefab/b
 readonly uri: string;
 ```
 
-Defined in: [actions/subscribe.ts:39](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/subscribe.ts#L39)
+Defined in: [actions/subscribe.ts:39](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/subscribe.ts#L39)
 
 ## Methods
 
@@ -64,7 +64,7 @@ Defined in: [actions/subscribe.ts:39](https://github.com/Max-Health-Inc/prefab/b
 toJSON(): ActionJSON;
 ```
 
-Defined in: [actions/subscribe.ts:43](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/subscribe.ts#L43)
+Defined in: [actions/subscribe.ts:43](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/subscribe.ts#L43)
 
 #### Returns
 

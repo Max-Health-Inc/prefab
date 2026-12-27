@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/variables/displayA2ui.md
 const displayA2ui: (viewOrApp, options?) => McpDisplayResult<A2uiMessageList> = display_a2ui;
 ```
 
-Defined in: [mcp/a2ui.ts:156](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/a2ui.ts#L156)
+Defined in: [mcp/a2ui.ts:156](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/a2ui.ts#L156)
 
 camelCase alias, matching the other display helpers.
 

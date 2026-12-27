@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/PrefabWireData.md
 
 # Interface: PrefabWireData
 
-Defined in: [renderer/index.ts:75](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L75)
+Defined in: [renderer/index.ts:84](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L84)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/index.ts:75](https://github.com/Max-Health-Inc/prefab/blob
 $prefab: object;
 ```
 
-Defined in: [renderer/index.ts:76](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L76)
+Defined in: [renderer/index.ts:85](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L85)
 
 #### version
 
@@ -31,7 +31,7 @@ version: string;
 view: ComponentNode;
 ```
 
-Defined in: [renderer/index.ts:77](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L77)
+Defined in: [renderer/index.ts:86](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L86)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [renderer/index.ts:77](https://github.com/Max-Health-Inc/prefab/blob
 optional state?: Record<string, unknown>;
 ```
 
-Defined in: [renderer/index.ts:78](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L78)
+Defined in: [renderer/index.ts:87](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L87)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: [renderer/index.ts:78](https://github.com/Max-Health-Inc/prefab/blob
 optional theme?: object;
 ```
 
-Defined in: [renderer/index.ts:80](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L80)
+Defined in: [renderer/index.ts:89](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L89)
 
 Legacy structured theme (protocol 0.2). Protocol 0.3 ships the theme in `css`.
 
@@ -75,7 +75,7 @@ optional dark?: Record<string, string>;
 optional defs?: Record<string, ComponentNode>;
 ```
 
-Defined in: [renderer/index.ts:81](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L81)
+Defined in: [renderer/index.ts:90](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L90)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [renderer/index.ts:81](https://github.com/Max-Health-Inc/prefab/blob
 optional keyBindings?: Record<string, ActionJSON | ActionJSON[]>;
 ```
 
-Defined in: [renderer/index.ts:82](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L82)
+Defined in: [renderer/index.ts:91](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L91)
 
 ***
 
@@ -95,7 +95,7 @@ Defined in: [renderer/index.ts:82](https://github.com/Max-Health-Inc/prefab/blob
 optional css?: string[];
 ```
 
-Defined in: [renderer/index.ts:84](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L84)
+Defined in: [renderer/index.ts:93](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L93)
 
 Inline CSS blocks injected as `<style>` (protocol 0.3).
 
@@ -107,7 +107,7 @@ Inline CSS blocks injected as `<style>` (protocol 0.3).
 optional stylesheets?: string[];
 ```
 
-Defined in: [renderer/index.ts:86](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L86)
+Defined in: [renderer/index.ts:95](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L95)
 
 External CSS URLs loaded as `<link rel="stylesheet">` (protocol 0.3).
 
@@ -119,9 +119,21 @@ External CSS URLs loaded as `<link rel="stylesheet">` (protocol 0.3).
 optional mode?: "light" | "dark";
 ```
 
-Defined in: [renderer/index.ts:88](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L88)
+Defined in: [renderer/index.ts:97](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L97)
 
 Forced color scheme, independent of OS preference (protocol 0.3).
+
+***
+
+### locale?
+
+```ts
+optional locale?: string;
+```
+
+Defined in: [renderer/index.ts:99](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L99)
+
+BCP 47 tag for the number, currency, date and time pipes (protocol 0.3).
 
 ***
 
@@ -131,7 +143,7 @@ Forced color scheme, independent of OS preference (protocol 0.3).
 optional pipes?: Record<string, string>;
 ```
 
-Defined in: [renderer/index.ts:90](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L90)
+Defined in: [renderer/index.ts:101](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L101)
 
 Custom pipe source code strings — hydrated by the renderer on mount.
 
@@ -143,7 +155,7 @@ Custom pipe source code strings — hydrated by the renderer on mount.
 optional layout?: object;
 ```
 
-Defined in: [renderer/index.ts:92](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L92)
+Defined in: [renderer/index.ts:103](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L103)
 
 Size hints for the host container.
 
@@ -173,6 +185,18 @@ optional maxHeight?: number;
 optional onMount?: ActionJSON | ActionJSON[];
 ```
 
-Defined in: [renderer/index.ts:94](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/index.ts#L94)
+Defined in: [renderer/index.ts:105](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L105)
 
 Runs once when this payload mounts or a tool result remounts it; never on a re-render.
+
+***
+
+### tools?
+
+```ts
+optional tools?: Record<string, unknown>[];
+```
+
+Defined in: [renderer/index.ts:107](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/index.ts#L107)
+
+App-provided tools: operations the host can list and call on this view.

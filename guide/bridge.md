@@ -20,7 +20,7 @@ You never choose between them. The bridge negotiates the right one during connec
 
 ## Connection lifecycle
 
-Every session opens with a short handshake. The app announces the capabilities it supports, the host replies with its own capabilities plus the active theme, and from there messages flow both ways for the life of the iframe. Tool input arrives, your app renders, tool calls go back out, and either side can tear the connection down cleanly when it's done. The host can also push updates mid-session — a theme switch or a fresh context payload (locale, access tokens, and the like) — which your handlers receive as they happen.
+Every session opens with a short handshake. The app announces the capabilities it supports (including the `tools` it can serve), the host replies with its own capabilities plus the active theme, and from there messages flow both ways for the life of the iframe. Requests flow both ways too: the host can list and call the view's [app tools](/guide/app-tools), which the bridge answers with `Bridge.serve()`. Tool input arrives, your app renders, tool calls go back out, and either side can tear the connection down cleanly when it's done. The host can also push updates mid-session — a theme switch or a fresh context payload (locale, access tokens, and the like) — which your handlers receive as they happen.
 
 ## High-level vs. low-level
 

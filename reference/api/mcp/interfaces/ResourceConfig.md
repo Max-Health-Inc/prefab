@@ -5,7 +5,7 @@ url: /prefab/reference/api/mcp/interfaces/ResourceConfig.md
 
 # Interface: ResourceConfig
 
-Defined in: [mcp/resource.ts:222](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L222)
+Defined in: [mcp/resource.ts:250](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L250)
 
 Registration config accepted by both SDK generations.
 
@@ -17,7 +17,7 @@ Registration config accepted by both SDK generations.
 optional title?: string;
 ```
 
-Defined in: [mcp/resource.ts:223](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L223)
+Defined in: [mcp/resource.ts:251](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L251)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: [mcp/resource.ts:223](https://github.com/Max-Health-Inc/prefab/blob/
 mimeType: string;
 ```
 
-Defined in: [mcp/resource.ts:224](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L224)
+Defined in: [mcp/resource.ts:252](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L252)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [mcp/resource.ts:224](https://github.com/Max-Health-Inc/prefab/blob/
 optional description?: string;
 ```
 
-Defined in: [mcp/resource.ts:225](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L225)
+Defined in: [mcp/resource.ts:253](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L253)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [mcp/resource.ts:225](https://github.com/Max-Health-Inc/prefab/blob/
 optional _meta?: Record<string, unknown>;
 ```
 
-Defined in: [mcp/resource.ts:226](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L226)
+Defined in: [mcp/resource.ts:254](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L254)
 
 ***
 
@@ -57,6 +57,6 @@ Defined in: [mcp/resource.ts:226](https://github.com/Max-Health-Inc/prefab/blob/
 optional cacheHint?: McpCacheHint;
 ```
 
-Defined in: [mcp/resource.ts:228](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/resource.ts#L228)
+Defined in: [mcp/resource.ts:256](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/resource.ts#L256)
 
 Per-resource cache hint (SDK v2; ignored by servers that do not read it).

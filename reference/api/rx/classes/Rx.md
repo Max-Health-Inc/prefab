@@ -5,7 +5,7 @@ url: /prefab/reference/api/rx/classes/Rx.md
 
 # Class: Rx
 
-Defined in: [rx/rx.ts:16](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L16)
+Defined in: [rx/rx.ts:16](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L16)
 
 Rx — Reactive expression builder.
 
@@ -28,7 +28,7 @@ rx('active').then('Yes', 'No') → "{{ active ? 'Yes' : 'No' }}"
 new Rx(expression): Rx;
 ```
 
-Defined in: [rx/rx.ts:19](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L19)
+Defined in: [rx/rx.ts:19](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L19)
 
 #### Parameters
 
@@ -50,7 +50,7 @@ Defined in: [rx/rx.ts:19](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 get expression(): string;
 ```
 
-Defined in: [rx/rx.ts:26](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L26)
+Defined in: [rx/rx.ts:26](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L26)
 
 Raw expression string without {{ }} wrapper
 
@@ -66,7 +66,7 @@ Raw expression string without {{ }} wrapper
 toString(): string;
 ```
 
-Defined in: [rx/rx.ts:31](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L31)
+Defined in: [rx/rx.ts:31](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L31)
 
 Serialize to "{{ expression }}" template string
 
@@ -82,7 +82,7 @@ Serialize to "{{ expression }}" template string
 toJSON(): string;
 ```
 
-Defined in: [rx/rx.ts:35](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L35)
+Defined in: [rx/rx.ts:35](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L35)
 
 #### Returns
 
@@ -96,7 +96,7 @@ Defined in: [rx/rx.ts:35](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 dot(key): Rx;
 ```
 
-Defined in: [rx/rx.ts:42](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L42)
+Defined in: [rx/rx.ts:42](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L42)
 
 Dot-path access: rx('user').dot('name') → "{{ user.name }}"
 
@@ -118,7 +118,7 @@ Dot-path access: rx('user').dot('name') → "{{ user.name }}"
 at(index): Rx;
 ```
 
-Defined in: [rx/rx.ts:47](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L47)
+Defined in: [rx/rx.ts:47](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L47)
 
 Index access: rx('items').at(0) → "{{ items.0 }}"
 
@@ -140,7 +140,7 @@ Index access: rx('items').at(0) → "{{ items.0 }}"
 add(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:54](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L54)
+Defined in: [rx/rx.ts:54](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L54)
 
 #### Parameters
 
@@ -160,7 +160,7 @@ Defined in: [rx/rx.ts:54](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 sub(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:58](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L58)
+Defined in: [rx/rx.ts:58](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L58)
 
 #### Parameters
 
@@ -180,7 +180,7 @@ Defined in: [rx/rx.ts:58](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 mul(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:62](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L62)
+Defined in: [rx/rx.ts:62](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L62)
 
 #### Parameters
 
@@ -200,7 +200,7 @@ Defined in: [rx/rx.ts:62](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 div(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:66](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L66)
+Defined in: [rx/rx.ts:66](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L66)
 
 #### Parameters
 
@@ -220,7 +220,7 @@ Defined in: [rx/rx.ts:66](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 mod(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:70](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L70)
+Defined in: [rx/rx.ts:70](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L70)
 
 #### Parameters
 
@@ -240,7 +240,7 @@ Defined in: [rx/rx.ts:70](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 eq(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:76](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L76)
+Defined in: [rx/rx.ts:76](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L76)
 
 #### Parameters
 
@@ -260,7 +260,7 @@ Defined in: [rx/rx.ts:76](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 neq(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:80](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L80)
+Defined in: [rx/rx.ts:80](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L80)
 
 #### Parameters
 
@@ -280,7 +280,7 @@ Defined in: [rx/rx.ts:80](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 gt(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:84](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L84)
+Defined in: [rx/rx.ts:84](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L84)
 
 #### Parameters
 
@@ -300,7 +300,7 @@ Defined in: [rx/rx.ts:84](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 gte(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:88](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L88)
+Defined in: [rx/rx.ts:88](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L88)
 
 #### Parameters
 
@@ -320,7 +320,7 @@ Defined in: [rx/rx.ts:88](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 lt(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:92](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L92)
+Defined in: [rx/rx.ts:92](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L92)
 
 #### Parameters
 
@@ -340,7 +340,7 @@ Defined in: [rx/rx.ts:92](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 lte(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:96](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L96)
+Defined in: [rx/rx.ts:96](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L96)
 
 #### Parameters
 
@@ -360,7 +360,7 @@ Defined in: [rx/rx.ts:96](https://github.com/Max-Health-Inc/prefab/blob/4e102b35
 and(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:102](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L102)
+Defined in: [rx/rx.ts:102](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L102)
 
 #### Parameters
 
@@ -380,7 +380,7 @@ Defined in: [rx/rx.ts:102](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 or(other): Rx;
 ```
 
-Defined in: [rx/rx.ts:106](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L106)
+Defined in: [rx/rx.ts:106](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L106)
 
 #### Parameters
 
@@ -400,7 +400,7 @@ Defined in: [rx/rx.ts:106](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 not(): Rx;
 ```
 
-Defined in: [rx/rx.ts:110](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L110)
+Defined in: [rx/rx.ts:110](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L110)
 
 #### Returns
 
@@ -414,7 +414,7 @@ Defined in: [rx/rx.ts:110](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 then(ifTrue, ifFalse): Rx;
 ```
 
-Defined in: [rx/rx.ts:116](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L116)
+Defined in: [rx/rx.ts:116](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L116)
 
 #### Parameters
 
@@ -435,7 +435,7 @@ Defined in: [rx/rx.ts:116](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 currency(code?): Rx;
 ```
 
-Defined in: [rx/rx.ts:122](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L122)
+Defined in: [rx/rx.ts:122](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L122)
 
 #### Parameters
 
@@ -455,7 +455,7 @@ Defined in: [rx/rx.ts:122](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 percent(decimals?): Rx;
 ```
 
-Defined in: [rx/rx.ts:126](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L126)
+Defined in: [rx/rx.ts:126](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L126)
 
 #### Parameters
 
@@ -475,7 +475,7 @@ Defined in: [rx/rx.ts:126](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 number(decimals?): Rx;
 ```
 
-Defined in: [rx/rx.ts:130](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L130)
+Defined in: [rx/rx.ts:130](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L130)
 
 #### Parameters
 
@@ -495,7 +495,7 @@ Defined in: [rx/rx.ts:130](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 round(decimals?): Rx;
 ```
 
-Defined in: [rx/rx.ts:134](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L134)
+Defined in: [rx/rx.ts:134](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L134)
 
 #### Parameters
 
@@ -515,7 +515,7 @@ Defined in: [rx/rx.ts:134](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 compact(decimals?): Rx;
 ```
 
-Defined in: [rx/rx.ts:138](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L138)
+Defined in: [rx/rx.ts:138](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L138)
 
 #### Parameters
 
@@ -535,7 +535,7 @@ Defined in: [rx/rx.ts:138](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 abs(): Rx;
 ```
 
-Defined in: [rx/rx.ts:142](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L142)
+Defined in: [rx/rx.ts:142](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L142)
 
 #### Returns
 
@@ -549,7 +549,7 @@ Defined in: [rx/rx.ts:142](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 date(format?): Rx;
 ```
 
-Defined in: [rx/rx.ts:146](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L146)
+Defined in: [rx/rx.ts:146](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L146)
 
 #### Parameters
 
@@ -569,7 +569,7 @@ Defined in: [rx/rx.ts:146](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 time(): Rx;
 ```
 
-Defined in: [rx/rx.ts:150](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L150)
+Defined in: [rx/rx.ts:150](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L150)
 
 #### Returns
 
@@ -583,7 +583,81 @@ Defined in: [rx/rx.ts:150](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 datetime(): Rx;
 ```
 
-Defined in: [rx/rx.ts:154](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L154)
+Defined in: [rx/rx.ts:154](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L154)
+
+#### Returns
+
+`Rx`
+
+***
+
+### localDate()
+
+```ts
+localDate(): Rx;
+```
+
+Defined in: [rx/rx.ts:159](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L159)
+
+The browser-local calendar day as `YYYY-MM-DD`.
+
+#### Returns
+
+`Rx`
+
+***
+
+### addDays()
+
+```ts
+addDays(days): Rx;
+```
+
+Defined in: [rx/rx.ts:164](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L164)
+
+Add whole days to a calendar date.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `days` | `number` |
+
+#### Returns
+
+`Rx`
+
+***
+
+### addMonths()
+
+```ts
+addMonths(months): Rx;
+```
+
+Defined in: [rx/rx.ts:169](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L169)
+
+Add whole months, clamping the day to the end of the target month.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `months` | `number` |
+
+#### Returns
+
+`Rx`
+
+***
+
+### startOfMonth()
+
+```ts
+startOfMonth(): Rx;
+```
+
+Defined in: [rx/rx.ts:173](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L173)
 
 #### Returns
 
@@ -597,7 +671,7 @@ Defined in: [rx/rx.ts:154](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 upper(): Rx;
 ```
 
-Defined in: [rx/rx.ts:158](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L158)
+Defined in: [rx/rx.ts:177](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L177)
 
 #### Returns
 
@@ -611,7 +685,7 @@ Defined in: [rx/rx.ts:158](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 lower(): Rx;
 ```
 
-Defined in: [rx/rx.ts:162](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L162)
+Defined in: [rx/rx.ts:181](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L181)
 
 #### Returns
 
@@ -625,7 +699,7 @@ Defined in: [rx/rx.ts:162](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 truncate(maxLength): Rx;
 ```
 
-Defined in: [rx/rx.ts:166](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L166)
+Defined in: [rx/rx.ts:185](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L185)
 
 #### Parameters
 
@@ -642,16 +716,17 @@ Defined in: [rx/rx.ts:166](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 ### pluralize()
 
 ```ts
-pluralize(word?): Rx;
+pluralize(word?, plural?): Rx;
 ```
 
-Defined in: [rx/rx.ts:170](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L170)
+Defined in: [rx/rx.ts:189](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L189)
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `word?` | `string` |
+| `plural?` | `string` |
 
 #### Returns
 
@@ -665,7 +740,7 @@ Defined in: [rx/rx.ts:170](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 length(): Rx;
 ```
 
-Defined in: [rx/rx.ts:174](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L174)
+Defined in: [rx/rx.ts:193](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L193)
 
 #### Returns
 
@@ -679,7 +754,7 @@ Defined in: [rx/rx.ts:174](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 join(separator?): Rx;
 ```
 
-Defined in: [rx/rx.ts:178](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L178)
+Defined in: [rx/rx.ts:197](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L197)
 
 #### Parameters
 
@@ -699,7 +774,7 @@ Defined in: [rx/rx.ts:178](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 first(): Rx;
 ```
 
-Defined in: [rx/rx.ts:182](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L182)
+Defined in: [rx/rx.ts:201](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L201)
 
 #### Returns
 
@@ -713,7 +788,7 @@ Defined in: [rx/rx.ts:182](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 last(): Rx;
 ```
 
-Defined in: [rx/rx.ts:186](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L186)
+Defined in: [rx/rx.ts:205](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L205)
 
 #### Returns
 
@@ -727,7 +802,7 @@ Defined in: [rx/rx.ts:186](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 selectattr(attr): Rx;
 ```
 
-Defined in: [rx/rx.ts:190](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L190)
+Defined in: [rx/rx.ts:209](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L209)
 
 #### Parameters
 
@@ -747,7 +822,7 @@ Defined in: [rx/rx.ts:190](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 rejectattr(attr): Rx;
 ```
 
-Defined in: [rx/rx.ts:194](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L194)
+Defined in: [rx/rx.ts:213](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L213)
 
 #### Parameters
 
@@ -767,7 +842,7 @@ Defined in: [rx/rx.ts:194](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 default(value): Rx;
 ```
 
-Defined in: [rx/rx.ts:198](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L198)
+Defined in: [rx/rx.ts:217](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L217)
 
 #### Parameters
 
@@ -787,11 +862,11 @@ Defined in: [rx/rx.ts:198](https://github.com/Max-Health-Inc/prefab/blob/4e102b3
 pipe(name, ...args): Rx;
 ```
 
-Defined in: [rx/rx.ts:210](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/rx/rx.ts#L210)
+Defined in: [rx/rx.ts:229](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/rx/rx.ts#L229)
 
 Append an arbitrary pipe filter: `rx('x').pipe('humanName')` → `{{ x | humanName }}`
 
-Supports variadic args: `.pipe('date', 'long')` → `{{ x | date:'long' }}`
+Each argument follows a colon: `.pipe('pluralize', 'mouse', 'mice')` → `{{ x | pluralize:'mouse':'mice' }}`.
 Use this for custom pipes registered via `registerPipe()`.
 
 #### Parameters

@@ -5,7 +5,7 @@ url: /prefab/reference/api/actions/interfaces/FetchOpts.md
 
 # Interface: FetchOpts
 
-Defined in: [actions/client.ts:143](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L143)
+Defined in: [actions/client.ts:157](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L157)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [actions/client.ts:143](https://github.com/Max-Health-Inc/prefab/blo
 optional method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 ```
 
-Defined in: [actions/client.ts:144](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L144)
+Defined in: [actions/client.ts:158](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L158)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [actions/client.ts:144](https://github.com/Max-Health-Inc/prefab/blo
 optional headers?: Record<string, string>;
 ```
 
-Defined in: [actions/client.ts:145](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L145)
+Defined in: [actions/client.ts:159](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L159)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [actions/client.ts:145](https://github.com/Max-Health-Inc/prefab/blo
 optional body?: unknown;
 ```
 
-Defined in: [actions/client.ts:146](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L146)
+Defined in: [actions/client.ts:160](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L160)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [actions/client.ts:146](https://github.com/Max-Health-Inc/prefab/blo
 optional resultKey?: string;
 ```
 
-Defined in: [actions/client.ts:147](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L147)
+Defined in: [actions/client.ts:161](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L161)
 
 ***
 
@@ -55,7 +55,7 @@ Defined in: [actions/client.ts:147](https://github.com/Max-Health-Inc/prefab/blo
 optional onSuccess?: Action | Action[];
 ```
 
-Defined in: [actions/client.ts:148](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L148)
+Defined in: [actions/client.ts:162](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L162)
 
 ***
 
@@ -65,4 +65,4 @@ Defined in: [actions/client.ts:148](https://github.com/Max-Health-Inc/prefab/blo
 optional onError?: Action | Action[];
 ```
 
-Defined in: [actions/client.ts:149](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/client.ts#L149)
+Defined in: [actions/client.ts:163](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/client.ts#L163)

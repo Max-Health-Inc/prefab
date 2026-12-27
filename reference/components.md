@@ -254,8 +254,25 @@ DataTable({
 | `rows` | `unknown[] \| RxStr` | Array of row objects (or reactive expression) |
 | `columns` | `DataTableColumnDef[]` | Column definitions (use `col()`) |
 | `search` | `boolean` | Enable search |
+| `searchPlaceholder` | `RxStr` | Placeholder text in the search input |
+| `expandLabel` | `string` | Accessible name of each row's expand toggle, read as "Expand …" / "Collapse …"; `{{ field }}` resolves against the row (default `row`) |
 | `from` | `Collection` | Derive rows from a Collection (mutually exclusive with `rows`) |
 | `selected` | `Signal` | Signal tracking selected row key (requires `from`) |
+
+#### Expandable Rows
+
+A row that carries a `_detail` component gets a toggle button that shows the detail under it:
+
+```ts
+DataTable({
+  columns: [col('name', 'Name'), col('email', 'Email')],
+  rows: [
+    { name: 'Alice', email: 'alice@example.com', _detail: Text('Joined in 2021') },
+    { name: 'Bob', email: 'bob@example.com' },
+  ],
+  expandLabel: '{{ name }}',
+})
+```
 
 #### Row Selection with Signal/Collection
 
@@ -557,6 +574,56 @@ Dialog({ title: 'Confirm', trigger: Button('Delete'), children: [
 
 Overlay components.
 
+### `DropdownMenu(props?)` / `DropdownMenuItem(label, props?)`
+
+A button-triggered menu of contextual actions. The first child is the trigger, followed by the items. Enter, Space, Down Arrow or Up Arrow opens it; the arrows move between items, a letter jumps to the next item starting with it, Enter selects, and Escape closes the menu and returns focus to the trigger. Selecting an item runs its `onClick` and closes the menu.
+
+```ts
+DropdownMenu({ side: 'bottom', children: [
+  Button('Document actions', { variant: 'outline' }),
+  DropdownMenuItem('Rename', { icon: 'edit', onClick: new SetState('status', 'Renaming') }),
+  DropdownMenuItem('Archive', { onClick: new SetState('status', 'Archived') }),
+  DropdownMenuItem('Publish', { disabled: '{{ !canPublish }}' }),
+] })
+```
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | Preferred side of the trigger (default `bottom`) |
+| `icon` (item) | `string` | Icon name |
+| `disabled` (item) | `boolean \| RxStr` | Whether the item can be activated |
+| `onClick` (item) | `Action \| Action[]` | Actions run when the item is selected |
+
+### `Tree(props)`
+
+Browse a hierarchy of records and select one by ID. Nodes are a flat list linked by `parentId`, in any order. Arrow keys move, Right opens a branch or enters it, Left closes it or goes to the parent, Home and End jump, Enter or Space selects, and typing a letter jumps to the next matching row. Open branches and the selection survive re-renders, also when `nodes` is replaced by a new list with the same IDs.
+
+```ts
+Tree({
+  name: 'team',
+  nodes: [
+    { id: 'eng', label: 'Engineering', icon: 'folder' },
+    { id: 'infra', label: 'Infrastructure', parentId: 'eng' },
+    { id: 'ops', label: 'Operations', selectable: false },
+  ],
+  defaultExpanded: ['eng'],
+  onChange: new ShowToast('{{ $event }}'),
+})
+```
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `nodes` | `TreeNode[] \| RxStr` | `{ id, label, parentId?, icon?, selectable? }` records, or a reactive list |
+| `name` | `string` | State key holding the selected ID |
+| `value` | `RxStr` | Initial selected ID |
+| `defaultExpanded` | `string[]` | Branches open on first render |
+| `collapsible` | `boolean` | `false` keeps every branch open |
+| `showCarets` | `boolean` | Show expansion carets; without them, activating a branch toggles it |
+| `showIcons` / `showLines` | `boolean` | Hide icons or the connecting lines |
+| `onChange` | `Action \| Action[]` | Runs on selection; `$event` is the ID |
+
+Duplicate IDs, unknown parents and cycles throw when the tree is authored. Rows like that in a reactive list are left out and the tree says it holds invalid items.
+
 ### `Carousel(props?)`
 
 Image/content carousel with prev/next buttons.
@@ -581,13 +648,14 @@ BarChart({
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `data` | `object[]` | Data array |
-| `series` | `ChartSeries[]` | Series definitions (see below) |
+| `data` | `object[] \| RxStr` | Data array or a reactive reference; reactive data turns `animate` off unless you set it |
+| `series` | `ChartSeries[]` | Series definitions (see below); `LineChart` also takes a `{{ … }}` reference |
 | `xAxis` | `string` | Data key for X axis labels |
+| `xAxisLabel` / `yAxisLabel` | `RxStr` | Axis titles (`BarChart`, `LineChart`); the value title hides with `showYAxis: false` |
 | `xAxisFormat` | `string` | Pipe applied to X axis tick labels (e.g. `'date'`, `'truncate:10'`) |
 | `tooltipXKey` | `string` | Data key for tooltip category label (defaults to `xAxis`) |
 | `tooltipXFormat` | `string` | Pipe applied to tooltip category label (e.g. `'datetime'`, `'upper'`) |
-| `height` | `number` | Chart height in px |
+| `height` | `number \| RxStr` | Chart height in px, or a reactive expression |
 | `showTooltip` | `boolean` | Show tooltip on hover (default `true`) |
 | `showGrid` | `boolean` | Show horizontal grid lines |
 | `showYAxis` | `boolean` | Show Y axis labels (default `true`) |
@@ -598,6 +666,17 @@ BarChart({
 | `showLegend` | `boolean` | Show legend below chart |
 
 `PieChart` takes `dataKey` (numeric value) + `nameKey` (slice label) instead of `series`/`xAxis` (the legacy series form is still accepted), plus `innerRadius`, `showLabel`, `paddingAngle`, and `valueFormat`.
+
+A busy pie can fold small slices into one `Other` slice, keeping the total. `aggregateBelow: 0.2` groups slices under 20% of the original total (a slice at exactly 20% stays); `aggregateExcept: ['US', 'MX']` keeps those labels and groups the rest, and also takes a reactive list such as `'{{ picked }}'`. The two options exclude each other, and grouping needs non-negative numeric values and distinct `dataKey` and `nameKey`.
+
+```ts
+PieChart({
+  data: [{ country: 'US', revenue: 70 }, { country: 'MX', revenue: 20 }, { country: 'IN', revenue: 10 }],
+  dataKey: 'revenue',
+  nameKey: 'country',
+  aggregateBelow: 0.2,
+})
+```
 
 #### `ChartSeries`
 
@@ -655,6 +734,34 @@ ScatterChart({
   zAxis: 'age',   // optional — sizes each point (bubble chart)
 })
 ```
+
+### `WaterfallChart(props)`
+
+Floating bars that build a running total from signed changes. Rows flagged by `totalKey` show a total and reset the running sum. Increases, decreases and totals take their own colors, and dashed connectors join each bar to the next.
+
+```ts
+WaterfallChart({
+  data: [
+    { label: 'Start', value: 5000, total: true },
+    { label: 'Sales', value: 3200 },
+    { label: 'Marketing', value: -1200 },
+    { label: 'End', value: 7000, total: true },
+  ],
+  dataKey: 'value',
+  nameKey: 'label',
+  totalKey: 'total',
+  valueFormat: 'currency',
+})
+```
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `dataKey` / `nameKey` | `string` | Change (or total) field and category label |
+| `totalKey` | `string` | Boolean field marking total rows |
+| `increaseColor` / `decreaseColor` / `totalColor` | `string` | Bar colors (theme success, destructive and info by default) |
+| `barRadius` | `number` | Corner radius (default 4) |
+| `showConnectors`, `showLegend`, `showTooltip`, `showGrid`, `showYAxis` | `boolean` | All default `true` |
+| `valueFormat`, `height`, `animate` | | As on the other charts |
 
 ### `Sparkline(props)`
 
@@ -729,6 +836,61 @@ Mermaid diagram (rendered by the browser if `mermaid` library is available).
 
 ```ts
 Mermaid('graph TD; A-->B; B-->C;')
+```
+
+### `PdfViewer(src, opts?)` / `PdfViewer(props)`
+
+Renders one PDF page at a time with PDF.js, loaded from jsDelivr, so list `cdn.jsdelivr.net` in `resourceDomains` and a `src` URL's origin in `connectDomains`.
+
+```ts
+PdfViewer('https://example.com/plan.pdf', { zoom: 'fit-page', height: 'min(720px, 75dvh)' })
+PdfViewer({ data: 'JVBERi0xLjQK', toolbar: false, height: 480 })
+```
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `src` | `string` | URL of the PDF |
+| `data` | `string` | Base64-encoded PDF, used when there is no `src` |
+| `page` | `number` | First page shown, 1-based. Defaults to `1` |
+| `zoom` | `'fit-width' \| 'fit-page' \| number` | Initial zoom mode or scale. Defaults to `'fit-width'` |
+| `toolbar` | `boolean` | Show page navigation and zoom controls. Defaults to `true` |
+| `height` | `number \| string` | Viewer height. A number is pixels; a string is any CSS length, such as `'60dvh'` or `'min(720px, 75vh)'`. Defaults to `600` |
+
+Interaction:
+
+* **Pan** by dragging with a mouse or pen when the page is larger than the viewer, or by swiping on touch screens. Panning scrolls the viewer, so its scrollbars stay in step.
+* **Zoom** with Ctrl/⌘ + wheel or a trackpad pinch around the pointer, or with a two-finger pinch around its midpoint. A plain wheel keeps scrolling. The point under the pointer stays in place.
+* **Double-click or double-tap** zooms in a step at that point; the next one returns to the fit mode.
+* **Keyboard**, once the page has focus: arrows pan, `+` and `-` zoom, `0` fits, PageUp and PageDown change pages, Home and End jump to the first and last page.
+
+The same handling is exported on its own as `@maxhealth.tech/prefab/gestures`. It imports nothing else from Prefab, so a page with its own zoomable view bundles only that module. `attachGestures` previews a pinch or wheel zoom as a CSS transform on `canvas()` and calls `zoomTo` once the gesture settles; `anchorScrollDelta` gives the scroll that keeps the anchored point in place after the redraw.
+
+```ts
+import { anchorScrollDelta, attachGestures } from '@maxhealth.tech/prefab/gestures'
+
+const scroller = document.createElement('div')
+const page = document.createElement('div')
+scroller.append(page)
+let scale = 1
+
+function draw(next: number): void {
+  scale = next
+  page.style.width = `${String(600 * next)}px`
+}
+
+const gestures = attachGestures(scroller, {
+  canvas: () => page,
+  renderedScale: () => scale,
+  preview: () => undefined,
+  zoomTo: (next, anchor) => {
+    draw(next)
+    const d = anchorScrollDelta(anchor, page.getBoundingClientRect(), next)
+    scroller.scrollBy(d.x, d.y)
+    gestures.refresh()
+  },
+  doubleTap: () => { gestures.zoomBy(1.25) },
+  command: (cmd) => { if (cmd.kind === 'fit') draw(1) },
+}, { pannableClass: 'can-pan', panningClass: 'is-panning' })
 ```
 
 ***

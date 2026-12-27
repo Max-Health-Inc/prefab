@@ -12,7 +12,7 @@ function registerA2uiResource(
    options?): void;
 ```
 
-Defined in: [mcp/a2ui.ts:110](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/a2ui.ts#L110)
+Defined in: [mcp/a2ui.ts:110](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/a2ui.ts#L110)
 
 Register an A2UI surface that does not depend on the conversation as an `a2ui://` resource; `builder` runs on every read.
 Per-call views belong in [display\_a2ui](display_a2ui.md).

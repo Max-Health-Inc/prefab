@@ -9,7 +9,7 @@ url: /prefab/reference/api/mcp/functions/display_a2ui.md
 function display_a2ui(viewOrApp, options?): McpDisplayResult<A2uiMessageList>;
 ```
 
-Defined in: [mcp/a2ui.ts:65](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/mcp/a2ui.ts#L65)
+Defined in: [mcp/a2ui.ts:65](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/mcp/a2ui.ts#L65)
 
 A view as an A2UI tool result: an `EmbeddedResource` in `content`, and the same payload as `structuredContent`.
 

@@ -5,7 +5,7 @@ url: /prefab/reference/api/renderer/interfaces/PrefabApp.md
 
 # Interface: PrefabApp
 
-Defined in: [renderer/app.ts:56](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L56)
+Defined in: [renderer/app.ts:59](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L59)
 
 ## Properties
 
@@ -15,7 +15,7 @@ Defined in: [renderer/app.ts:56](https://github.com/Max-Health-Inc/prefab/blob/4
 callTool: (name, args?) => Promise<unknown>;
 ```
 
-Defined in: [renderer/app.ts:58](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L58)
+Defined in: [renderer/app.ts:61](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L61)
 
 Call an MCP tool through the transport.
 
@@ -38,7 +38,7 @@ Call an MCP tool through the transport.
 sendMessage: (message) => Promise<void>;
 ```
 
-Defined in: [renderer/app.ts:60](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L60)
+Defined in: [renderer/app.ts:63](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L63)
 
 Send a message through the transport.
 
@@ -60,7 +60,7 @@ Send a message through the transport.
 onToolInput: (handler) => void;
 ```
 
-Defined in: [renderer/app.ts:62](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L62)
+Defined in: [renderer/app.ts:65](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L65)
 
 Register a handler for tool input from the host.
 
@@ -82,7 +82,7 @@ Register a handler for tool input from the host.
 onToolResult: (handler) => void;
 ```
 
-Defined in: [renderer/app.ts:64](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L64)
+Defined in: [renderer/app.ts:67](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L67)
 
 Register a handler for tool results from the host.
 
@@ -104,7 +104,7 @@ Register a handler for tool results from the host.
 onToolCancelled: (handler) => void;
 ```
 
-Defined in: [renderer/app.ts:66](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L66)
+Defined in: [renderer/app.ts:69](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L69)
 
 Register a handler for tool cancellation.
 
@@ -126,7 +126,7 @@ Register a handler for tool cancellation.
 onToolInputPartial: (handler) => void;
 ```
 
-Defined in: [renderer/app.ts:68](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L68)
+Defined in: [renderer/app.ts:71](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L71)
 
 Register a handler for partial/streaming tool input.
 
@@ -148,7 +148,7 @@ Register a handler for partial/streaming tool input.
 onHostContextChanged: (handler) => void;
 ```
 
-Defined in: [renderer/app.ts:70](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L70)
+Defined in: [renderer/app.ts:73](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L73)
 
 Register a handler for host context changes (full params from host-context-changed).
 
@@ -170,7 +170,7 @@ Register a handler for host context changes (full params from host-context-chang
 render: (target, ...components) => MountHandle;
 ```
 
-Defined in: [renderer/app.ts:72](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L72)
+Defined in: [renderer/app.ts:75](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L75)
 
 Render a component tree into a DOM element.
 
@@ -193,7 +193,7 @@ Render a component tree into a DOM element.
 mount: (target, data, opts?) => MountedApp;
 ```
 
-Defined in: [renderer/app.ts:74](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L74)
+Defined in: [renderer/app.ts:77](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L77)
 
 Mount full wire-format data (legacy API).
 
@@ -217,7 +217,7 @@ Mount full wire-format data (legacy API).
 requestMode: (mode) => void;
 ```
 
-Defined in: [renderer/app.ts:76](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L76)
+Defined in: [renderer/app.ts:79](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L79)
 
 Request a display mode change.
 
@@ -225,7 +225,7 @@ Request a display mode change.
 
 | Parameter | Type |
 | ------ | ------ |
-| `mode` | [`DisplayMode`](../type-aliases/DisplayMode.md) |
+| `mode` | `"inline"` | `"fullscreen"` | `"pip"` |
 
 #### Returns
 
@@ -239,7 +239,7 @@ Request a display mode change.
 openLink: (url, target?) => void;
 ```
 
-Defined in: [renderer/app.ts:78](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L78)
+Defined in: [renderer/app.ts:81](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L81)
 
 Request the host to open a URL.
 
@@ -262,7 +262,7 @@ Request the host to open a URL.
 updateContext: (context) => void;
 ```
 
-Defined in: [renderer/app.ts:80](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L80)
+Defined in: [renderer/app.ts:83](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L83)
 
 Send context updates.
 
@@ -284,7 +284,7 @@ Send context updates.
 setupAutoResize: (target) => () => void;
 ```
 
-Defined in: [renderer/app.ts:86](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L86)
+Defined in: [renderer/app.ts:89](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L89)
 
 Observe an element and notify the host whenever it resizes.
 Mirrors the ext-apps SDK `autoResize: true` behaviour.
@@ -308,7 +308,7 @@ Returns a teardown function that disconnects the observer.
 notifyPreferredSize: (layout) => void;
 ```
 
-Defined in: [renderer/app.ts:91](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L91)
+Defined in: [renderer/app.ts:94](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L94)
 
 Notify the host of declarative layout/size preferences from the wire format.
 Called automatically when mounting wire data with a `layout` field.
@@ -334,7 +334,7 @@ Called automatically when mounting wire data with a `layout` field.
 host: HostContext;
 ```
 
-Defined in: [renderer/app.ts:93](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L93)
+Defined in: [renderer/app.ts:96](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L96)
 
 Host context from initialization.
 
@@ -346,7 +346,7 @@ Host context from initialization.
 capabilities: HostCapabilities;
 ```
 
-Defined in: [renderer/app.ts:95](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L95)
+Defined in: [renderer/app.ts:98](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L98)
 
 Host capabilities.
 
@@ -358,7 +358,7 @@ Host capabilities.
 theme: HostTheme | undefined;
 ```
 
-Defined in: [renderer/app.ts:97](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L97)
+Defined in: [renderer/app.ts:100](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L100)
 
 Host theme (if provided).
 
@@ -370,9 +370,21 @@ Host theme (if provided).
 transport: McpTransport;
 ```
 
-Defined in: [renderer/app.ts:99](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L99)
+Defined in: [renderer/app.ts:102](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L102)
 
 The underlying MCP transport.
+
+***
+
+### appTools
+
+```ts
+appTools: AppToolRegistry;
+```
+
+Defined in: [renderer/app.ts:104](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L104)
+
+The tools of the mounted view, as the host lists and calls them.
 
 ***
 
@@ -382,7 +394,7 @@ The underlying MCP transport.
 destroy: () => void;
 ```
 
-Defined in: [renderer/app.ts:101](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/app.ts#L101)
+Defined in: [renderer/app.ts:106](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/app.ts#L106)
 
 Destroy the app and clean up.
 

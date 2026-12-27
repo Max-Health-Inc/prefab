@@ -36,6 +36,8 @@ url: /prefab/reference/api/rx.md
 | [EVENT](variables/EVENT.md) | Value from an interaction event (input value, checkbox state, etc.) |
 | [ERROR](variables/ERROR.md) | Error message available in on\_error callbacks |
 | [RESULT](variables/RESULT.md) | Return value available in on\_success callbacks |
+| [TODAY](variables/TODAY.md) | The browser's current calendar date as `YYYY-MM-DD`, read when the expression evaluates. |
+| [NOW](variables/NOW.md) | The current instant as a UTC ISO timestamp, read when the expression evaluates. |
 | [STATE](variables/STATE.md) | STATE proxy — convenience for accessing state keys. Usage: STATE.foo → rx('foo'), STATE.user.name → rx('user.name') |
 
 ## Functions

@@ -12,7 +12,7 @@ function set(
    opts?): SetState;
 ```
 
-Defined in: [actions/sugar.ts:33](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/actions/sugar.ts#L33)
+Defined in: [actions/sugar.ts:33](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/actions/sugar.ts#L33)
 
 Set a state value. `set(signal, value)` → `new SetState(signal.key, value)`
 

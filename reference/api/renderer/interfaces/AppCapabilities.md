@@ -5,9 +5,27 @@ url: /prefab/reference/api/renderer/interfaces/AppCapabilities.md
 
 # Interface: AppCapabilities
 
-Defined in: [renderer/bridge.ts:41](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/bridge.ts#L41)
+Defined in: [renderer/host-context.ts:10](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L10)
 
 ## Properties
+
+### tools?
+
+```ts
+optional tools?: object;
+```
+
+Defined in: [renderer/host-context.ts:12](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L12)
+
+App-provided tools the host can list and call.
+
+#### listChanged?
+
+```ts
+optional listChanged?: boolean;
+```
+
+***
 
 ### toolInput?
 
@@ -15,7 +33,7 @@ Defined in: [renderer/bridge.ts:41](https://github.com/Max-Health-Inc/prefab/blo
 optional toolInput?: boolean;
 ```
 
-Defined in: [renderer/bridge.ts:42](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/bridge.ts#L42)
+Defined in: [renderer/host-context.ts:13](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L13)
 
 ***
 
@@ -25,17 +43,17 @@ Defined in: [renderer/bridge.ts:42](https://github.com/Max-Health-Inc/prefab/blo
 optional partialInput?: boolean;
 ```
 
-Defined in: [renderer/bridge.ts:43](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/bridge.ts#L43)
+Defined in: [renderer/host-context.ts:14](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L14)
 
 ***
 
 ### displayModes?
 
 ```ts
-optional displayModes?: DisplayMode[];
+optional displayModes?: ("inline" | "fullscreen" | "pip")[];
 ```
 
-Defined in: [renderer/bridge.ts:44](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/bridge.ts#L44)
+Defined in: [renderer/host-context.ts:15](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L15)
 
 ***
 
@@ -45,4 +63,4 @@ Defined in: [renderer/bridge.ts:44](https://github.com/Max-Health-Inc/prefab/blo
 optional version?: string;
 ```
 
-Defined in: [renderer/bridge.ts:45](https://github.com/Max-Health-Inc/prefab/blob/4e102b3517c5a62f380fd91b75fb8c49a1f96cec/src/renderer/bridge.ts#L45)
+Defined in: [renderer/host-context.ts:16](https://github.com/Max-Health-Inc/prefab/blob/ea9eb8731d07e59a6db5f1f1fc0f28d42cc7aaec/src/renderer/host-context.ts#L16)
