@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+## [0.3.29] — 2026-12-27
+
 ### Changed
 
 - **Lean results follow the MCP result rules.** The view's `_meta` key is now `tech.maxhealth.prefab/view`, since MCP asks `_meta` prefixes to use reverse DNS. When `facts` are given, `content` carries the summary and a text block with the facts as JSON, as MCP asks of a result with structured content; hosts that show the model only `content` now see the facts too.
