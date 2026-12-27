@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 <!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
 
+## [0.3.28] — 2026-12-27
+
 ### Fixed
 
 - **`UpdateContext` reaches the model.** The action only merged its values into view state, so a view could never tell the model what the user did without posting a chat message. It now sends `ui/update-model-context` (or `prefab:update-context`) with `content` and `structuredContent`, the fields upstream uses, resolving `{{ }}` templates in both; a refused update runs `onError`, and a host without model context leaves the action a no-op. Python-generated `updateContext` actions, which carry those fields, did nothing before.
