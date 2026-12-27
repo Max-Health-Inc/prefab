@@ -15,14 +15,8 @@ import type { Store } from './state.js'
 import { getCustomPipe } from '../rx/pipes.js'
 import { stringifyValue } from '../core/stringify.js'
 import { isRecord } from '../core/guards.js'
-
-/** `value` formatted as a date, or unchanged when it is not one. */
-function formatDate(value: unknown, format: (date: Date) => string): unknown {
-  const date = value instanceof Date ? value
-    : typeof value === 'string' || typeof value === 'number' ? new Date(value)
-    : undefined
-  return date && !Number.isNaN(date.getTime()) ? format(date) : value
-}
+import { FORMAT_PIPES } from './format/pipes.js'
+import { clockValue } from './format/calendar.js'
 
 /** Scope for expression evaluation (loop variables, event data, etc.) */
 export interface EvalScope {
@@ -73,6 +67,16 @@ export function evaluateTemplate(
     const val = evaluateExpression(expr.trim(), store, scope)
     return stringifyValue(val)
   })
+}
+
+/** A copy of `value` with every `{{ }}` string inside its arrays and objects evaluated; results are not evaluated again. */
+export function evaluateNested(value: unknown, store: Store, scope?: EvalScope): unknown {
+  if (isRxExpression(value)) return evaluateTemplate(value, store, scope)
+  if (Array.isArray(value)) return value.map(item => evaluateNested(item, store, scope))
+  if (!isRecord(value)) return value
+  const out: Record<string, unknown> = {}
+  for (const [key, item] of Object.entries(value)) out[key] = evaluateNested(item, store, scope)
+  return out
 }
 
 /**
@@ -154,6 +158,9 @@ function evaluateCore(expr: string, store: Store, scope?: EvalScope): unknown {
     if (idx >= 0) {
       const left = evaluateCore(expr.slice(0, idx).trim(), store, scope)
       const right = evaluateCore(expr.slice(idx + op.length).trim(), store, scope)
+      if (op === ' + ' && (typeof left === 'string' || typeof right === 'string')) {
+        return stringifyValue(left) + stringifyValue(right)
+      }
       return fn(Number(left), Number(right))
     }
   }
@@ -166,6 +173,9 @@ function evaluateCore(expr: string, store: Store, scope?: EvalScope): unknown {
   if ((expr.startsWith("'") && expr.endsWith("'")) || (expr.startsWith('"') && expr.endsWith('"'))) {
     return expr.slice(1, -1)
   }
+
+  const clock = clockValue(expr)
+  if (clock !== undefined) return clock
 
   // Scope variables ($item, $index, etc.)
   if (scope && expr.startsWith('$')) {
@@ -195,16 +205,19 @@ function evaluateCore(expr: string, store: Store, scope?: EvalScope): unknown {
 /** Pipe names `applyFilter` implements; wire and custom pipes never shadow them. */
 export const BUILTIN_PIPES: ReadonlySet<string> = new Set([
   'find', 'dot', 'length', 'upper', 'lower', 'truncate', 'join',
-  'first', 'last', 'abs', 'round', 'number', 'currency', 'percent',
-  'compact', 'date', 'time', 'datetime', 'pluralize', 'default',
-  'selectattr', 'rejectattr',
+  'first', 'last', 'abs', 'round', 'percent', 'pluralize', 'default',
+  'selectattr', 'rejectattr', ...Object.keys(FORMAT_PIPES),
 ])
 
-function applyFilter(filterStr: string, value: unknown, store?: Store, scope?: EvalScope): unknown {
+function applyFilter(filterStr: string, value: unknown, store: Store, scope?: EvalScope): unknown {
   const colonIdx = filterStr.indexOf(':')
   const name = colonIdx >= 0 ? filterStr.slice(0, colonIdx).trim() : filterStr
   const argStr = colonIdx >= 0 ? filterStr.slice(colonIdx + 1).trim() : undefined
-  const arg = argStr ? parseLiteral(argStr) : undefined
+  const args = argStr ? splitFilterArgs(argStr).map(parseLiteral) : []
+  const arg = args[0]
+
+  const format = Object.hasOwn(FORMAT_PIPES, name) ? FORMAT_PIPES[name] : undefined
+  if (format) return format(value, args, store.locale)
 
   switch (name) {
     case 'find': {
@@ -218,7 +231,7 @@ function applyFilter(filterStr: string, value: unknown, store?: Store, scope?: E
       let keyVal: unknown
       if ((keyRef.startsWith("'") && keyRef.endsWith("'")) || (keyRef.startsWith('"') && keyRef.endsWith('"'))) {
         keyVal = keyRef.slice(1, -1)
-      } else if (store) {
+      } else {
         // Resolve scope variables including dot-paths ($item.field)
         if (scope && keyRef.startsWith('$')) {
           const dotIdx = keyRef.indexOf('.')
@@ -242,13 +255,11 @@ function applyFilter(filterStr: string, value: unknown, store?: Store, scope?: E
             keyVal = store.get(keyRef)
           }
         }
-      } else {
-        keyVal = keyRef
       }
       if (keyVal == null) return undefined
 
       // Invalidate cache if store has mutated since last build
-      const gen = store?.generation ?? 0
+      const gen = store.generation
       if (gen !== findCacheGeneration) {
         findFieldCache = new Map()
         findCacheGeneration = gen
@@ -297,34 +308,14 @@ function applyFilter(filterStr: string, value: unknown, store?: Store, scope?: E
       return Math.abs(Number(value))
     case 'round':
       return typeof arg === 'number' ? Number(Number(value).toFixed(arg)) : Math.round(Number(value))
-    case 'number':
-      return typeof arg === 'number' ? Number(Number(value).toFixed(arg)) : Number(value)
-    case 'currency': {
-      const code = typeof arg === 'string' ? arg : 'USD'
-      try {
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(Number(value))
-      } catch { return value }
-    }
     case 'percent':
       return typeof arg === 'number'
         ? `${(Number(value) * 100).toFixed(arg)}%`
         : `${Math.round(Number(value) * 100)}%`
-    case 'compact': {
-      const digits = typeof arg === 'number' ? arg : 1
-      try {
-        return new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: digits }).format(Number(value))
-      } catch { return value }
-    }
-    case 'date':
-      return formatDate(value, date => date.toLocaleDateString())
-    case 'time':
-      return formatDate(value, date => date.toLocaleTimeString())
-    case 'datetime':
-      return formatDate(value, date => date.toLocaleString())
     case 'pluralize': {
-      const n = Number(value)
       const word = typeof arg === 'string' ? arg : ''
-      return n === 1 ? word : `${word}s`
+      if (Number(value) === 1) return word
+      return args.length > 1 ? stringifyValue(args[1]) : `${word}s`
     }
     case 'default':
       return value == null || value === '' ? arg : value
@@ -342,10 +333,7 @@ function applyFilter(filterStr: string, value: unknown, store?: Store, scope?: E
         : value
     default: {
       const customPipe = getCustomPipe(name)
-      if (customPipe) {
-        const args = argStr ? splitFilterArgs(argStr).map(parseLiteral) : []
-        return customPipe(value, ...args)
-      }
+      if (customPipe) return customPipe(value, ...args)
       return value
     }
   }
@@ -447,15 +435,17 @@ function splitPipes(expr: string): string[] {
   return parts
 }
 
-function parseLiteral(s: string): string | number | boolean {
-  const trimmed = s.replace(/^['"]|['"]$/g, '')
-  if (trimmed === 'true') return true
-  if (trimmed === 'false') return false
-  const n = Number(trimmed)
-  return isNaN(n) ? trimmed : n
+function parseLiteral(s: string): string | number | boolean | null {
+  const raw = s.trim()
+  if (/^(['"]).*\1$/s.test(raw)) return raw.slice(1, -1)
+  if (raw === 'true') return true
+  if (raw === 'false') return false
+  if (raw === 'null') return null
+  const n = Number(raw)
+  return raw === '' || isNaN(n) ? raw : n
 }
 
-/** Split filter arguments on comma, respecting quoted strings. */
+/** Split pipe arguments on `:` (or the older `,`), respecting quoted strings. */
 function splitFilterArgs(argStr: string): string[] {
   const parts: string[] = []
   let current = ''
@@ -464,7 +454,7 @@ function splitFilterArgs(argStr: string): string[] {
     if (ch === "'" || ch === '"') {
       inQuote = inQuote === ch ? null : (inQuote ?? ch)
     }
-    if (ch === ',' && !inQuote) {
+    if ((ch === ',' || ch === ':') && !inQuote) {
       parts.push(current)
       current = ''
     } else {

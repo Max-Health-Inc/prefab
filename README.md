@@ -191,7 +191,9 @@ Text(rx('name').upper().truncate(20)) // → "{{ name | upper | truncate:20 }}"
 Text(STATE.count)                    // → "{{ count }}"
 ```
 
-**Built-in pipes:** `upper`, `lower`, `truncate`, `currency`, `number`, `percent`, `date`, `time`, `datetime`, `length`, `default`, `first`, `last`, `find`, `dot`, `join`, `abs`, `round`, `compact`, `pluralize`, `selectattr`, `rejectattr`
+**Built-in pipes:** `upper`, `lower`, `truncate`, `currency`, `number`, `percent`, `date`, `time`, `datetime`, `length`, `default`, `first`, `last`, `find`, `dot`, `join`, `abs`, `round`, `compact`, `pluralize`, `selectattr`, `rejectattr`, `localDate`, `addDays`, `addMonths`, `startOfMonth`
+
+Number, currency, date and time pipes format in `en-US` unless the app sets `locale` (for example `new PrefabApp({ view, locale: 'es-CL' })`). A date-only value such as `2031-03-08` keeps its calendar day in every time zone. `TODAY` (`$today`) and `NOW` (`$now`) read the browser clock: `TODAY.addDays(7)` is a week from the day the app opens.
 
 ## Signals, Collections & Selection
 
@@ -284,7 +286,9 @@ Button('Save', { onClick: new ShowToast('Saved!', { variant: 'success' }) })
 
 **Client actions:** `SetState`, `ToggleState`, `AppendState`, `PopState`, `ShowToast`, `CloseOverlay`, `OpenLink`, `SetInterval`, `Fetch`, `OpenFilePicker`, `CallHandler`
 
-**MCP actions:** `CallTool`, `SendMessage`, `UpdateContext`, `RequestDisplayMode`
+**MCP actions:** `CallTool`, `SendMessage`, `UpdateContext`, `RequestDisplayMode`, `InvokeAppTool`
+
+**App tools:** `AppTool` exposes an operation the model can list and call on the running view (MCP Apps `tools/list` / `tools/call`), and `appTool.invoke(args)` drives the same definition from a button. See [App Tools](https://maxhealth.tech/prefab/guide/app-tools).
 
 **Real-time:** `Subscribe`, `Unsubscribe` — resource subscriptions with automatic polling fallback
 

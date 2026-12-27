@@ -88,7 +88,7 @@ describe('Rx.pipe() builder', () => {
   })
 
   test('multiple args', () => {
-    expect(rx('val').pipe('between', 1, 10).toString()).toBe("{{ val | between:1,10 }}")
+    expect(rx('val').pipe('between', 1, 10).toString()).toBe("{{ val | between:1:10 }}")
   })
 
   test('undefined args are filtered out', () => {
@@ -147,6 +147,6 @@ describe('date pipes', () => {
 
   test('format a real date', () => {
     const store = new Store({ when: '2026-03-27T16:00:00Z' })
-    expect(evaluateExpression('when | date', store)).toBe(new Date('2026-03-27T16:00:00Z').toLocaleDateString())
+    expect(evaluateExpression('when | date', store)).toBe('Mar 27, 2026')
   })
 })

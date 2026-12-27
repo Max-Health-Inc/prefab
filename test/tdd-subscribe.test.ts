@@ -7,7 +7,8 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'bun:test'
-import { dispatchActions, clearAllSubscriptions } from '../src/renderer/actions'
+import { dispatchActions } from '../src/renderer/actions'
+import { clearAllSubscriptions } from '../src/renderer/subscriptions'
 import type { McpTransport } from '../src/renderer/actions'
 import { makeDispatchCtx, mockTransport, mockSubscriptionTransport } from './helpers/render'
 

@@ -1,4 +1,4 @@
-export { Rx, rx, ITEM, INDEX, EVENT, ERROR, RESULT, STATE } from './rx.js'
+export { Rx, rx, ITEM, INDEX, EVENT, ERROR, RESULT, TODAY, NOW, STATE } from './rx.js'
 export { Signal, signal } from './signal.js'
 export type { SignalValue, SignalOptions } from './signal.js'
 export { Collection, collection, Ref } from './collection.js'

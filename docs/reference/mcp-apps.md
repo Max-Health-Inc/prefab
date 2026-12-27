@@ -81,6 +81,28 @@ mcp.registerTool(
 `ui/notifications/tool-result`. The text in `content[]` is the LLM
 fallback for hosts without UI rendering.
 
+#### Lean results: keep the view out of model context
+
+The host forwards the whole result to the iframe, `_meta` included, and the
+spec keeps `_meta` out of model context. What each host's model reads differs:
+`content` only (spec hosts, claude.ai), `structuredContent` instead of
+`content` (Claude Code), or both (ChatGPT). A view in `content` or
+`structuredContent` is therefore re-read on every later turn.
+
+`toMcpResult({ summary, facts })` (or `leanResult(wire, …)` from
+`@maxhealth.tech/prefab/mcp`) puts the view in `_meta["prefab/view"]`, the
+`summary` (or the JSON of `facts`) in `content`, and `facts` in
+`structuredContent`. The renderer mounts from `_meta`, and an `onSuccess`
+after a `CallTool` sees `facts` as `$result`. What the model reads no longer
+grows with the view.
+
+```ts
+async ({ gameId }) => app.toMcpResult({
+  summary: `Board shown. ${turn === 'w' ? 'White' : 'Black'} to move.`,
+  facts: { gameId, turn, lastMove },
+})
+```
+
 ### 2. Renderer resource — declare CSP on both, the content item wins
 
 > Per the MCP Apps spec: "When `_meta.ui` is present on **both**, the
@@ -466,6 +488,27 @@ window.prefab.registerComponent('Preview', (node, ctx) => {
 `content` is what the model reads; `structuredContent` is optional machine-readable data. Over
 the `prefab:*` protocol the same update travels as `prefab:update-context`.
 
+### Tools the view provides
+
+A view can expose its own tools, which the host lists and calls on the agent's behalf. The view
+declares `appCapabilities.tools` in `ui/initialize`, then answers host requests:
+
+```js
+// Host → View
+{ jsonrpc: '2.0', id: 7, method: 'tools/list', params: {} }
+{ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'increment', arguments: { amount: 1 } } }
+// View → Host
+{ jsonrpc: '2.0', id: 8, result: { content: [{ type: 'text', text: '{"count":1}' }], structuredContent: { count: 1 } } }
+{ jsonrpc: '2.0', method: 'notifications/tools/list_changed', params: {} }
+```
+
+`prefab.app()` and `renderer.auto.min.js` do this for you from the payload's `tools`: they
+advertise `{ tools: { listChanged: true } }` before any payload arrives, send
+`notifications/tools/list_changed` when a payload mounts or unmounts, and abort a call when the
+host sends `notifications/cancelled` for it. Failures return `isError: true`. Over the
+`prefab:*` protocol the requests are `prefab:tools-list` and `prefab:tools-call`, answered by
+`-response` messages with the same id. See [App Tools](/guide/app-tools).
+
 ## Working adapter — renderer HTML
 
 Two options for rendering `@maxhealth.tech/prefab` `$prefab` JSON
@@ -733,7 +776,9 @@ has the details.
 - **`_meta.ui.domain`**: a stable sandbox origin, for OAuth callbacks or CORS allowlists. The format is host-specific, such as `{hash}.claudemcpcontent.com` or `www-example-com.oaiusercontent.com`. It sits on the resource next to `csp`.
 - **`_meta.ui.prefersBorder`**: `true` asks the host for a border and background, `false` for none. Set it explicitly, since host defaults differ.
 - **Capability negotiation**: a client announces MCP Apps support under `capabilities.extensions["io.modelcontextprotocol/ui"]`, and ext-apps' `getUiCapability()` reads it. On the server side, `registerViewerResource` declares the extension for you (opt out with `declareCapability: false`).
-- **Newer than `2026-01-26`**: the ext-apps SDK and the draft spec add `ui/download-file` (host-mediated downloads, since a sandboxed iframe cannot download) and `sampling/createMessage` (behind `hostCapabilities.sampling`). Check the host's capabilities before using them.
+- **Startup display modes, title and icon**: `rendererHtml({ displayModes: ['inline', 'fullscreen'], title: 'Sales dashboard', icon: 'data:image/svg+xml,…' })` (also on `registerViewerResource`) writes them into the page head. The renderer announces the modes in `ui/initialize` before the first tool result; hosts that label views from the head read the title and icon. The icon must be an image data URI.
+- **Reading resources and saving files**: the `readResource` action sends `resources/read` when the host lists `hostCapabilities.serverResources`, and `downloadFile` sends `ui/download-file` (an embedded base64 resource or an HTTPS `resource_link`) when it lists `hostCapabilities.downloadFile`. Without the capability, or when the user declines, the action's `onError` runs.
+- **Newer than `2026-01-26`**: the draft spec also adds `sampling/createMessage` (behind `hostCapabilities.sampling`). Check the host's capabilities before using it.
 
 ## Reference
 

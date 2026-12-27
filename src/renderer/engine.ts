@@ -9,9 +9,10 @@
 import type { Store } from './state.js'
 import type { EvalScope } from './rx.js'
 import type { DispatchContext, McpTransport, ToastEvent, ActionJSON } from './actions.js'
+import type { AppToolInvoker } from './tools/registry.js'
 import { evaluateTemplate, isRxExpression } from './rx.js'
 import { log } from '../core/logger.js'
-import { dispatchActions, fireAndForget } from './actions.js'
+import { dispatchActions, fireAndForget, isCallbackKey } from './actions.js'
 import { toCamelCase } from '../core/component.js'
 import { stringifyValue } from '../core/stringify.js'
 import { isRecord, optionalString } from '../core/guards.js'
@@ -19,16 +20,22 @@ import { isActionValue, nodeList } from './node-guard.js'
 
 // ── Key normalisation ────────────────────────────────────────────────────────
 
+/** Props holding the app's own records, whose keys are data and stay as written. */
+const RECORD_PROPS = new Set(['data', 'rows'])
+
 /**
  * Recursively normalise object keys from snake_case to camelCase.
  * Accepts both formats so the renderer works with TS and Python output.
- * Keys starting with '$' are left unchanged.
+ * Keys starting with '$' or '_' and the records under `data` and `rows` are left unchanged. Actions (`onClick`, ...) pass
+ * through as written: the dispatcher normalises their own keys, not their data.
  */
 export function normalizeNode(node: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(node)) {
-    const key = k.startsWith('$') ? k : toCamelCase(k)
-    if (Array.isArray(v)) {
+    const key = k.startsWith('$') || k.startsWith('_') ? k : toCamelCase(k)
+    if (isCallbackKey(key) || RECORD_PROPS.has(key)) {
+      result[key] = v
+    } else if (Array.isArray(v)) {
       result[key] = v.map((item: unknown) =>
         isRecord(item) ? normalizeNode(item) : item,
       )
@@ -74,6 +81,8 @@ export interface RenderContext {
   templates?: Record<string, ComponentNode[]>
   slots?: Record<string, ComponentNode[]>
   destroyRegistry?: DestroyRegistry
+  /** The app tools of this view, for `invokeAppTool`. */
+  appTools?: AppToolInvoker
 }
 
 /** Result of a render function that includes a cleanup callback. */
@@ -210,20 +219,23 @@ export function renderNode(node: ComponentNode, ctx: RenderContext): HTMLElement
 
   // Apply common props
   if (el instanceof HTMLElement) {
-    if (n.id) el.id = n.id
+    const target = semanticTarget(n.type, el)
+    if (n.id) target.id = n.id
+    applyAccessibleName(target, n, ctx)
     if (n.cssClass) {
       const cls = resolveStr(n.cssClass, ctx)
       if (cls) el.className = (el.className ? el.className + ' ' : '') + cls
     }
     if (n.onClick != null) {
       el.addEventListener('click', () => {
+        if (el.getAttribute('aria-disabled') === 'true') return
         fireAndForget(dispatchActions(n.onClick, makeDispatchCtx(ctx)), 'onClick')
       })
       if (el.tagName !== 'BUTTON' && el.tagName !== 'A') {
         el.setAttribute('role', 'button')
         el.setAttribute('tabindex', '0')
         el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+          if ((e.key === 'Enter' || e.key === ' ') && el.getAttribute('aria-disabled') !== 'true') {
             e.preventDefault()
             fireAndForget(dispatchActions(n.onClick, makeDispatchCtx(ctx)), 'onClick')
           }
@@ -357,6 +369,30 @@ export function resolveValue(value: unknown, ctx: RenderContext): unknown {
   return value
 }
 
+/** Resolve a boolean prop that may be a literal or an expression such as `{{ locked }}`. */
+export function resolveFlag(value: unknown, ctx: RenderContext): boolean {
+  const resolved = resolveValue(value, ctx)
+  return typeof resolved === 'string' ? resolved === 'true' : Boolean(resolved)
+}
+
+/** Components whose `id` and accessible name belong on the native control they wrap. */
+export const FORM_CONTROL_TYPES: ReadonlySet<string> = new Set([
+  'Input', 'Textarea', 'Checkbox', 'Switch', 'Radio', 'Select', 'Combobox', 'Slider', 'DatePicker', 'Calendar',
+])
+
+export const NATIVE_CONTROLS = 'input, select, textarea'
+
+function semanticTarget(type: string, element: HTMLElement): HTMLElement {
+  if (!FORM_CONTROL_TYPES.has(type) || element.matches(NATIVE_CONTROLS)) return element
+  return element.querySelector<HTMLElement>(NATIVE_CONTROLS) ?? element
+}
+
+function applyAccessibleName(target: HTMLElement, node: ComponentNode, ctx: RenderContext): void {
+  if (node.ariaLabel != null) target.setAttribute('aria-label', resolveStr(node.ariaLabel, ctx))
+  const labelledBy = node.ariaLabelledBy ?? node.ariaLabelledby
+  if (labelledBy != null) target.setAttribute('aria-labelledby', resolveStr(labelledBy, ctx))
+}
+
 /** Create a DispatchContext from RenderContext */
 export function makeDispatchCtx(ctx: RenderContext): DispatchContext {
   return {
@@ -366,6 +402,7 @@ export function makeDispatchCtx(ctx: RenderContext): DispatchContext {
     rerender: ctx.rerender,
     onToast: ctx.onToast,
     remount: ctx.remount,
+    appTools: ctx.appTools,
   }
 }
 

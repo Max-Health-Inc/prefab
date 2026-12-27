@@ -30,13 +30,9 @@ import {
 } from '../src/index'
 import type { McpToolResult, PrefabWireFormat, PrefabUpdateWire } from '../src/index'
 import { Store } from '../src/renderer/state'
-import {
-  dispatchActions,
-  extractPrefabPayload,
-  extractPrefabUpdate,
-  clearAllSubscriptions,
-  clearAllIntervals,
-} from '../src/renderer/actions'
+import { dispatchActions, clearAllIntervals } from '../src/renderer/actions'
+import { clearAllSubscriptions } from '../src/renderer/subscriptions'
+import { extractPrefabPayload, extractPrefabUpdate } from '../src/renderer/tools/result'
 import type { DispatchContext, McpTransport } from '../src/renderer/actions'
 import { makeDispatchCtx, mockTransport } from './helpers/render'
 

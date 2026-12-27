@@ -30,6 +30,13 @@ export interface DataTableProps extends ComponentProps {
   rows?: unknown[] | RxStr
   columns: DataTableColumnDef[]
   search?: boolean
+  /** Placeholder text in the search input. */
+  searchPlaceholder?: RxStr
+  /**
+   * Accessible name of each row's expand toggle, read as "Expand <label>" / "Collapse <label>".
+   * `{{ field }}` resolves against the row. Defaults to "row". Rows expand when they carry a `_detail` component.
+   */
+  expandLabel?: string
   /** Collection to derive rows from. Mutually exclusive with `rows`. */
   from?: Collection
   /** Signal whose value matches the selected row's key. Auto-generates onRowClick → SetState. */
@@ -56,6 +63,8 @@ export function DataTable(props: DataTableProps): Component {
         return def
       }),
       search: props.search ?? false,
+      ...(props.searchPlaceholder !== undefined && { searchPlaceholder: props.searchPlaceholder }),
+      ...(props.expandLabel !== undefined && { expandLabel: props.expandLabel }),
       paginated: false,
       pageSize: 10,
     }

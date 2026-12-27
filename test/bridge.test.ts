@@ -7,8 +7,9 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'bun:test'
-import { Bridge, isIframe, applyHostTheme } from '../src/renderer/bridge'
-import type { HostTheme, BridgeMessage } from '../src/renderer/bridge'
+import { Bridge } from '../src/renderer/bridge'
+import { isIframe, applyHostTheme } from '../src/renderer/host-context'
+import type { HostTheme, BridgeMessage } from '../src/renderer/host-context'
 import { app } from '../src/renderer/app'
 import { VERSION } from '../src/core/version'
 import { dispatchActions } from '../src/renderer/actions'

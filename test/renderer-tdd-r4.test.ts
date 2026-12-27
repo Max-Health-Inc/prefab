@@ -420,10 +420,9 @@ describe('createHttpTransport', () => {
 })
 
 describe('createNoopTransport', () => {
-  test('callTool should return null', async () => {
+  test('callTool rejects so the action reports the missing host', async () => {
     const transport = createNoopTransport()
-    const result = await transport.callTool('tool', {})
-    expect(result).toBeNull()
+    expect(transport.callTool('tool', {})).rejects.toThrow('requires an MCP host connection')
   })
 
   test('sendMessage should resolve', async () => {
@@ -611,7 +610,7 @@ describe('Slot fallback behavior', () => {
 describe('Rx pipe filters', () => {
   test('number filter with precision', () => {
     const store = new Store({ val: 3.14159 })
-    expect(evaluateTemplate('{{ val | number:2 }}', store)).toBe(3.14)
+    expect(evaluateTemplate('{{ val | number:2 }}', store)).toBe('3.14')
   })
 
   test('compact filter', () => {

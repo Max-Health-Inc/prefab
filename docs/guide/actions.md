@@ -29,6 +29,32 @@ Button('Save & Notify', {
 })
 ```
 
+A tool resolver passed to `toJSON()` can address `CallTool` by the registered server function instead of its name, and route every call through one dispatcher tool. `InvokeAppTool` (usually `appTool.invoke(args)`) runs one of the view's own [app tools](/guide/app-tools). In a list, the first action that fails stops the rest.
+
+## Validation and focus
+
+A `Field` with `invalid` marks its controls with `aria-invalid`, links them to its `FieldError` messages through `aria-describedby`, and shows those messages only while it is invalid. `disabled` on a `Field` disables every control inside it. After showing an error, `Focus` moves keyboard focus to the control that needs attention; give that control an `id`:
+
+```ts
+import { Button, Column, Field, FieldError, Focus, Label, SetState, Textarea, rx } from '@maxhealth.tech/prefab'
+
+Column({
+  children: [
+    Field({
+      invalid: rx('show_reason_error'),
+      children: [
+        Label('Reason', { forId: 'reason' }),
+        Textarea({ name: 'reason', id: 'reason' }),
+        FieldError('Enter a reason before submitting.'),
+      ],
+    }),
+    Button('Submit', { onClick: [new SetState('show_reason_error', true), new Focus('reason')] }),
+  ],
+})
+```
+
+A missing, hidden or disabled target leaves focus where it is, and the remaining actions still run.
+
 ## Lifecycle: running on mount
 
 Actions are not limited to user gestures. Pass `onMount` to `display()` to run an action the moment the UI first renders — perfect for loading initial data or opening a real-time subscription so the view arrives already populated.

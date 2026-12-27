@@ -34,17 +34,20 @@ import { DestroyRegistry } from './engine.js'
 import { registerAllComponents } from './components/index.js'
 import { applyTheme, applyKeyBindings, createThemeToggle, setThemeAttrs } from './theme.js'
 import type { ThemeToggleOptions } from './theme.js'
-import { dispatchActions, fireAndForget, clearAllIntervals, clearAllSubscriptions } from './actions.js'
+import { dispatchActions, fireAndForget, clearAllIntervals } from './actions.js'
+import { clearAllSubscriptions } from './subscriptions.js'
 import type { McpTransport, ToastEvent, ActionJSON } from './actions.js'
 import { createHttpTransport, createNoopTransport } from './transport.js'
 import type { McpTransportOptions } from './transport.js'
 import { app } from './app.js'
-import { Bridge, isIframe } from './bridge.js'
+import { Bridge } from './bridge.js'
+import { isIframe } from './host-context.js'
 import { registerPipe, unregisterPipe, listPipes, getCustomPipe, isPipeFn } from '../rx/pipes.js'
 import { BUILTIN_PIPES } from './rx.js'
 import { registerComponent } from './engine.js'
 import { validateWireFormat } from '../core/validate.js'
 import { log, setLogLevel } from '../core/logger.js'
+import { AppToolRegistry } from './tools/registry.js'
 
 // Re-export new APIs
 export { validateWireFormat, isValidWireFormat } from '../core/validate.js'
@@ -52,24 +55,29 @@ export { createLogger, log, setLogLevel, getLogLevel } from '../core/logger.js'
 export type { LogLevel, Logger } from '../core/logger.js'
 export { app } from './app.js'
 export type { AppOptions, PrefabApp, MountHandle } from './app.js'
-export { Bridge, isIframe, applyHostTheme } from './bridge.js'
+export { Bridge } from './bridge.js'
+export { isIframe, applyHostTheme } from './host-context.js'
 export { registerPipe, unregisterPipe, listPipes } from '../rx/pipes.js'
 export type { PipeFn } from '../rx/pipes.js'
 export { registerComponent } from './engine.js'
 export type { RenderFn, RenderResult, RenderFnReturn, ComponentNode, RenderContext } from './engine.js'
 export { DestroyRegistry } from './engine.js'
+export type { DownloadContent } from './mcp/host-files.js'
 export type {
   AppCapabilities,
   HostCapabilities,
   HostContext,
   HostTheme,
   BridgeMessage,
-} from './bridge.js'
+} from './host-context.js'
 export { DISPLAY_MODES, isDisplayMode } from '../core/display-mode.js'
 export type { DisplayMode } from '../core/display-mode.js'
 export { createThemeToggle } from './theme.js'
 export type { ThemeToggleOptions } from './theme.js'
 export type { McpTransport, ModelContextUpdate } from './actions.js'
+export { AppToolRegistry, InactiveAppToolError } from './tools/registry.js'
+export type { AppToolCallOptions, AppToolInvoker, ToolCallResult, ToolDefinition } from './tools/registry.js'
+export { validateJsonSchema } from './tools/json-schema.js'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -87,12 +95,16 @@ export interface PrefabWireData {
   stylesheets?: string[]
   /** Forced color scheme, independent of OS preference (protocol 0.3). */
   mode?: 'light' | 'dark'
+  /** BCP 47 tag for the number, currency, date and time pipes (protocol 0.3). */
+  locale?: string
   /** Custom pipe source code strings — hydrated by the renderer on mount. */
   pipes?: Record<string, string>
   /** Size hints for the host container. */
   layout?: { preferredHeight?: number; minHeight?: number; maxHeight?: number }
   /** Runs once when this payload mounts or a tool result remounts it; never on a re-render. */
   onMount?: ActionJSON | ActionJSON[]
+  /** App-provided tools: operations the host can list and call on this view. */
+  tools?: Record<string, unknown>[]
 }
 
 export interface PrefabUpdateData {
@@ -109,6 +121,8 @@ export interface MountOptions {
   themeToggle?: boolean | ThemeToggleOptions
   /** Warn (console) on wire-format problems before rendering. Default: true. Non-fatal. */
   validate?: boolean
+  /** Registry that serves this view's `tools` to the host. Default: a local one, so `invokeAppTool` works without a host. */
+  appTools?: AppToolRegistry
 }
 
 export interface MountedApp {
@@ -160,6 +174,7 @@ export const PrefabRenderer = {
 
     // Initialize state store
     const store = new Store(data.state)
+    store.setLocale(data.locale)
 
     const transportOption = options?.transport
     let transport: McpTransport
@@ -176,6 +191,7 @@ export const PrefabRenderer = {
 
     // Destroy registry — tracks component cleanup callbacks
     const destroyRegistry = new DestroyRegistry()
+    const appTools = options?.appTools ?? new AppToolRegistry()
 
     // Remount function — replaces current view with a new wire payload
     function remount(wireData: Record<string, unknown>): void {
@@ -185,6 +201,7 @@ export const PrefabRenderer = {
       data = newData
       // Merge new state into existing store (preserves transport-set keys)
       if (newData.state) store.merge(newData.state)
+      store.setLocale(newData.locale)
       // Update defs if provided
       if (newData.defs) ctx.defs = newData.defs
       // Re-apply theme / mode if changed
@@ -212,11 +229,12 @@ export const PrefabRenderer = {
       if (newData.keyBindings) {
         cleanupKeys = applyKeyBindings(newData.keyBindings, (actions) => {
           fireAndForget(dispatchActions(actions, {
-            store, transport, scope: {}, rerender: () => render(), remount, onToast,
+            store, transport, scope: {}, rerender: () => render(), remount, onToast, appTools,
           }), 'keyBinding')
         })
       }
 
+      appTools.replace(newData.tools, ctx)
       render()
       runPayloadMount(newData)
     }
@@ -235,7 +253,9 @@ export const PrefabRenderer = {
       onToast,
       defs: data.defs,
       destroyRegistry,
+      appTools,
     }
+    appTools.replace(data.tools, ctx)
 
     // Apply legacy structured theme (protocol 0.2 back-compat; 0.3 ships theme in `css`)
     applyTheme(root, data.theme)
@@ -260,6 +280,7 @@ export const PrefabRenderer = {
           rerender: () => render(),
           remount,
           onToast,
+          appTools,
         }), 'keyBinding')
       })
     }
@@ -300,6 +321,7 @@ export const PrefabRenderer = {
       },
       store,
       destroy() {
+        appTools.clear()
         destroyRegistry.flush()
         cleanupToggle?.()
         cleanupKeys?.()
