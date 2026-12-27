@@ -90,9 +90,12 @@ spec keeps `_meta` out of model context. What each host's model reads differs:
 `structuredContent` is therefore re-read on every later turn.
 
 `toMcpResult({ summary, facts })` (or `leanResult(wire, …)` from
-`@maxhealth.tech/prefab/mcp`) puts the view in `_meta["prefab/view"]`, the
-`summary` (or the JSON of `facts`) in `content`, and `facts` in
-`structuredContent`. The renderer mounts from `_meta`, and an `onSuccess`
+`@maxhealth.tech/prefab/mcp`) puts the view in
+`_meta["tech.maxhealth.prefab/view"]` (a reverse-DNS key, as the MCP `_meta`
+rules ask), the `summary` and the serialized `facts` in `content` (MCP asks
+for the JSON of structured content in a text block, and some hosts read only
+`content`), and `facts` in `structuredContent`, which must match the tool's
+`outputSchema` if it declares one. The renderer mounts from `_meta`, and an `onSuccess`
 after a `CallTool` sees `facts` as `$result`. What the model reads no longer
 grows with the view.
 

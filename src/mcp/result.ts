@@ -33,8 +33,8 @@ export type LeanResultOptions = ToolResultOptions &
   ({ summary: string; facts?: Record<string, unknown> } | { summary?: string; facts: Record<string, unknown> })
 
 /**
- * A lean view result: the model reads `summary` (or the JSON of `facts`), hosts that read `structuredContent` get `facts`,
- * and the view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context.
+ * A lean view result: `content` holds `summary` and the serialized `facts`, `structuredContent` holds `facts`, and the
+ * view travels in `_meta`, which MCP Apps hosts hand to the iframe but keep out of model context.
  *
  * @example
  * ```ts
@@ -42,8 +42,9 @@ export type LeanResultOptions = ToolResultOptions &
  * ```
  */
 export function leanResult(wire: unknown, options: LeanResultOptions): McpToolResult<Record<string, unknown>> {
+  const texts = [options.summary, options.facts && JSON.stringify(options.facts)].filter(text => text !== undefined)
   const result: McpToolResult<Record<string, unknown>> = {
-    content: [{ type: 'text', text: options.summary ?? JSON.stringify(options.facts) }],
+    content: texts.map(text => ({ type: 'text', text })),
     _meta: { [PREFAB_VIEW_META_KEY]: wire },
   }
   if (options.facts) result.structuredContent = options.facts
