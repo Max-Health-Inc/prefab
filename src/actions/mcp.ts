@@ -46,20 +46,31 @@ export class CallTool implements Action {
 // ── SendMessage ──────────────────────────────────────────────────────────────
 
 export class SendMessage implements Action {
-  constructor(readonly message: string) {}
+  constructor(readonly content: RxStr) {}
 
   toJSON(): ActionJSON {
-    return { action: 'sendMessage', message: this.message }
+    return { action: 'sendMessage', content: serializeValue(this.content) }
   }
 }
 
 // ── UpdateContext ─────────────────────────────────────────────────────────────
 
+export interface UpdateContextOpts {
+  /** Text the model reads on its next turn. */
+  content?: RxStr
+  /** Data the host keeps in the model's context. */
+  structuredContent?: Record<string, unknown>
+}
+
+/** Replace what this view has told the model, without starting a turn (MCP Apps `ui/update-model-context`). */
 export class UpdateContext implements Action {
-  constructor(readonly context: Record<string, unknown>) {}
+  constructor(readonly opts: UpdateContextOpts) {}
 
   toJSON(): ActionJSON {
-    return { action: 'updateContext', context: serializeValue(this.context) }
+    const json: ActionJSON = { action: 'updateContext' }
+    if (this.opts.content !== undefined) json.content = serializeValue(this.opts.content)
+    if (this.opts.structuredContent !== undefined) json.structuredContent = serializeValue(this.opts.structuredContent)
+    return json
   }
 }
 

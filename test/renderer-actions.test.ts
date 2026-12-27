@@ -111,7 +111,7 @@ describe('sendMessage action', () => {
 
     await dispatchActions({
       action: 'sendMessage',
-      message: 'Hello from prefab',
+      content: 'Hello from prefab',
     }, ctx)
 
     expect(transport.messages).toEqual(['Hello from prefab'])
@@ -123,7 +123,7 @@ describe('sendMessage action', () => {
 
     await dispatchActions({
       action: 'sendMessage',
-      message: 'Hello {{ user }}',
+      content: 'Hello {{ user }}',
     }, ctx)
 
     expect(transport.messages).toEqual(['Hello Bob'])
@@ -171,28 +171,57 @@ describe('callHandler action', () => {
 // ── updateContext action ─────────────────────────────────────────────────────
 
 describe('updateContext action', () => {
-  it('merges context into state', async () => {
-    const ctx = makeDispatchCtx({ existing: 'keep' })
+  it('hands text and data to the host for the model', async () => {
+    const transport = mockTransport()
+    const ctx = makeDispatchCtx({ turn: 'b', move: 'e4' }, transport)
 
     await dispatchActions({
       action: 'updateContext',
-      context: { newKey: 'hello', another: 42 },
+      content: 'White played {{ move }}.',
+      structuredContent: { turn: '{{ turn }}', fixed: 1 },
     }, ctx)
 
-    expect(ctx.store.get('newKey')).toBe('hello')
-    expect(ctx.store.get('another')).toBe(42)
+    expect(transport.contexts).toEqual([{
+      content: [{ type: 'text', text: 'White played e4.' }],
+      structuredContent: { turn: 'b', fixed: 1 },
+    }])
+  })
+
+  it('leaves view state alone', async () => {
+    const ctx = makeDispatchCtx({ existing: 'keep' }, mockTransport())
+
+    await dispatchActions({ action: 'updateContext', structuredContent: { newKey: 'x' } }, ctx)
+
+    expect(ctx.store.get('newKey')).toBeUndefined()
     expect(ctx.store.get('existing')).toBe('keep')
   })
 
-  it('triggers rerender', async () => {
-    const ctx = makeDispatchCtx({})
+  it('succeeds without a host that takes model context', async () => {
+    const ctx = makeDispatchCtx({}, { callTool: () => Promise.resolve(null), sendMessage: () => Promise.resolve() })
+    const ok = await dispatchActions([
+      { action: 'updateContext', content: 'ignored' },
+      { action: 'setState', key: 'after', value: true },
+    ], ctx)
+
+    expect(ok).toBe(true)
+    expect(ctx.store.get('after')).toBe(true)
+  })
+
+  it('runs onError when the host refuses the update', async () => {
+    const transport: McpTransport = {
+      callTool: () => Promise.resolve(null),
+      sendMessage: () => Promise.resolve(),
+      updateModelContext: () => Promise.reject(new Error('refused')),
+    }
+    const ctx = makeDispatchCtx({}, transport)
 
     await dispatchActions({
       action: 'updateContext',
-      context: { x: 1 },
+      content: 'x',
+      onError: { action: 'setState', key: 'err', value: '{{ $error.message }}' },
     }, ctx)
 
-    expect(ctx.rerendered).toBe(1)
+    expect(ctx.store.get('err')).toBe('refused')
   })
 })
 
